@@ -7,16 +7,17 @@ public class timer : MonoBehaviour
 { 
     //starting timer value
     [SerializeField] float startTime;
-
+    
     //current Time
     float currentTime;
 
+    string[] phases = { "Building", "Training", "Battle" };
     //How many times the timer has started
     int timerStarted = 0;
 
     //UI text
-[SerializeField] TMP_Text timerText;
-
+    [SerializeField] TMP_Text timerText;
+    [SerializeField] TMP_Text phaseText;
 // Start is called before the first frame update
 void Start()
 {
@@ -27,20 +28,13 @@ void Start()
 // Update is called once per frame
 void Update()
 {
-
-    if (Input.GetKeyDown(KeyCode.Space)){
-        timerStarted++;
-    }
-
-    if (timerStarted > 0)
-    {
         currentTime -= Time.deltaTime;
         if (currentTime <= 0)
         {
             currentTime = startTime;
-            timerStarted = 0;
+            timerStarted++;
         }
         timerText.text = currentTime.ToString("f2");
-    }
+        phaseText.text = phases[timerStarted % 3];
 }
 }
