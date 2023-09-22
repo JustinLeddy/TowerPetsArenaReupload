@@ -8,6 +8,6 @@ public class ExitPanel : MonoBehaviour
     // Start is called before the first frame update
     public void buttonPressed()
     {
-        panel.SetActive(false);
+        panel.SetActiveRecursively(false);
     }
 }

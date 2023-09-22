@@ -9,11 +9,12 @@ public class EditArmyButton : MonoBehaviour
     public GameObject armyBuilderPanel;
     public GameObject editArmyButton;
     public GameObject exitArmyBuilderButton;
-
+    public GameObject armyUnitScroller;
     // Start is called before the first frame update
     void Start()
     {
-        armyBuilderPanel.SetActive(false);
+        armyBuilderPanel.SetActiveRecursively(false);
+        armyUnitScroller.SetActiveRecursively(false);
     }
     void Update()
     {
@@ -25,11 +26,11 @@ public class EditArmyButton : MonoBehaviour
     {
         if (armyBuilderPanel.active == false)
         {
-            armyBuilderPanel.SetActive(true);
+            armyBuilderPanel.SetActiveRecursively(true);
         }
         else
         {
-            armyBuilderPanel.SetActive(false);
+            armyBuilderPanel.SetActiveRecursively(false);
         }
 
     }

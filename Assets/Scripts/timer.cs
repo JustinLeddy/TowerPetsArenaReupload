@@ -49,14 +49,14 @@ public class timer : MonoBehaviour
         {
             foreach (GameObject o in trainings)
             {
-                o.SetActive(true);
+                o.SetActiveRecursively(true);
             }
         }
         else if (timerStarted % 3 != 1)
         {
             foreach (GameObject o in GameObject.FindGameObjectsWithTag("Training"))
             {
-                o.SetActive(false);
+                o.SetActiveRecursively(false);
             }
         }
     }
