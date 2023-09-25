@@ -26,7 +26,6 @@ public class timer : MonoBehaviour
     {
         //gets all training phase objects
         trainings = GameObject.FindGameObjectsWithTag("Training");
-        Debug.Log(trainings.ToString());
         currentTime = startTime;
 
     }
@@ -44,7 +43,7 @@ public class timer : MonoBehaviour
         }
         timerText.text = currentTime.ToString("f2");
         phaseText.text = phases[timerStarted % 3];
-        //if we are in training phase
+        //if we are now in training phase
         if (phaseChanged && timerStarted % 3 == 1)
         {
             foreach (GameObject o in trainings)

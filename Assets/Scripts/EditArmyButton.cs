@@ -18,7 +18,11 @@ public class EditArmyButton : MonoBehaviour
     }
     void Update()
     {
-
+        if (editArmyButton.active == false)
+        {
+            armyBuilderPanel.SetActiveRecursively(false);
+            armyUnitScroller.SetActiveRecursively(false);
+        }
     }
 
     [System.Obsolete]
