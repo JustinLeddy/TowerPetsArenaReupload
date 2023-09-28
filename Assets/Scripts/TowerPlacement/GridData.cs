@@ -36,12 +36,25 @@ public class GridData
         return returnVal;
     }
 
+    private bool InGridBounds(Vector3Int gridPos)
+    {
+        int top = 2;
+        int leftPlaneLeft = -14;
+        int leftPlaneRight = -8;
+        int rightPlaneLeft = -4;
+        int rightPlaneRight = 2;
+
+        return
+            (leftPlaneLeft < gridPos.x  && gridPos.x < leftPlaneRight && gridPos.z < top) ||
+            (rightPlaneLeft < gridPos.x && gridPos.x < rightPlaneRight && gridPos.z < top);
+    }
+
     public bool CanPlaceObjectAt(Vector3Int gridPosition, Vector2Int objectSize)
     {
         List<Vector3Int> positionToOccupy = CalculatePositions(gridPosition, objectSize);
         foreach (var pos in positionToOccupy)
         {
-            if (placedObjects.ContainsKey(pos))
+            if (placedObjects.ContainsKey(pos) || !InGridBounds(pos))
             {
                 return false;
             }

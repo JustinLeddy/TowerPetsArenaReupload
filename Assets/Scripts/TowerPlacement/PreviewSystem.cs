@@ -50,7 +50,7 @@ public class PreviewSystem : MonoBehaviour
             Material[] materials = renderer.materials;
             for (int i = 0; i < materials.Length; i++)
             {
-                materials[i] = previewMaterialInstance;
+                //materials[i] = previewMaterialInstance;
             }
             renderer.materials = materials;
         }
@@ -74,7 +74,7 @@ public class PreviewSystem : MonoBehaviour
         Color c = validity ? Color.green : Color.red;
         c.a = 0.5f;
         cellIndicatorRenderer.material.color = c;
-        previewMaterialInstance.color = c;
+        //previewMaterialInstance.color = c;
     }
 
     private void MoveCursor(Vector3 position)
