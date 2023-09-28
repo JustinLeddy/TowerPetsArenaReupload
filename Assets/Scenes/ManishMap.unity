@@ -5953,6 +5953,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d06cc908f80109428802491306c2203, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  towerBuyingPanel: {fileID: 1674460227}
   mouseIndicator: {fileID: 788428387}
   inputManager: {fileID: 1967121990}
   grid: {fileID: 2109859291}
