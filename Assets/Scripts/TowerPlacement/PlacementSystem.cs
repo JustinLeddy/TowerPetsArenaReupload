@@ -57,7 +57,7 @@ public class PlacementSystem : MonoBehaviour
             return;
         Vector3 mousePosition = inputManager.GetSelectedMapPosition();
         Vector3Int gridPosition = grid.WorldToCell(mousePosition);
-
+        //print("Grid pos: " + gridPosition);
         bool placementValidity = CheckPlacementValidity(gridPosition, selectedObjectIndex, false);
         if (placementValidity == false)
             return;
