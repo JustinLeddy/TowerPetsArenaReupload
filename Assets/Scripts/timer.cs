@@ -8,7 +8,7 @@ public class timer : MonoBehaviour
 
 
     GameObject[] trainings;
-
+    GameObject[] buildings;
     //starting timer value
     [SerializeField] float startTime;
 
@@ -25,9 +25,13 @@ public class timer : MonoBehaviour
     void Start()
     {
         //gets all training phase objects
+        buildings = GameObject.FindGameObjectsWithTag("Building");
         trainings = GameObject.FindGameObjectsWithTag("Training");
         currentTime = startTime;
-
+        foreach (GameObject o in GameObject.FindGameObjectsWithTag("Training"))
+        {
+            o.SetActive(false);
+        }
     }
 
     // Update is called once per frame
@@ -43,19 +47,43 @@ public class timer : MonoBehaviour
         }
         timerText.text = currentTime.ToString("f2");
         phaseText.text = phases[timerStarted % 3];
-        //if we are now in training phase
-        if (phaseChanged && timerStarted % 3 == 1)
+        if (phaseChanged)
         {
-            foreach (GameObject o in trainings)
+            //if we are now in training phase
+            if (timerStarted % 3 == 1)
             {
-                o.SetActiveRecursively(true);
+                foreach (GameObject o in trainings)
+                {
+                    o.SetActive(true);
+                }
+                foreach (GameObject o in GameObject.FindGameObjectsWithTag("Building"))
+                {
+                    o.SetActive(false);
+                }
             }
-        }
-        else if (timerStarted % 3 != 1)
-        {
-            foreach (GameObject o in GameObject.FindGameObjectsWithTag("Training"))
+            //if we are now in the building phase
+            else if (timerStarted % 3 == 0)
             {
-                o.SetActiveRecursively(false);
+                foreach (GameObject o in buildings)
+                {
+                    o.SetActive(true);
+                }
+                foreach (GameObject o in GameObject.FindGameObjectsWithTag("Training"))
+                {
+                    o.SetActive(false);
+                }
+            }
+            //if we are now in the battle phase
+            else if (timerStarted % 3 == 2)
+            {
+                foreach (GameObject o in GameObject.FindGameObjectsWithTag("Training"))
+                {
+                    o.SetActive(false);
+                }
+                foreach (GameObject o in GameObject.FindGameObjectsWithTag("Building"))
+                {
+                    o.SetActive(false);
+                }
             }
         }
     }

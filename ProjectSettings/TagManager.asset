@@ -5,8 +5,8 @@ TagManager:
   serializedVersion: 2
   tags:
   - Training
-  tags:
   - Waypoints
+  - Building
   layers:
   - Default
   - TransparentFX

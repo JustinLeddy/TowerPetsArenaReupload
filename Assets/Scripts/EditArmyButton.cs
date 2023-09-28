@@ -25,7 +25,6 @@ public class EditArmyButton : MonoBehaviour
         }
     }
 
-    [System.Obsolete]
     public void buttonPressed()
     {
         if (armyBuilderPanel.active == false)
