@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class PlacementSystem : MonoBehaviour
 {
+    public GameObject towerBuyingPanel;
     [SerializeField]
     GameObject mouseIndicator;
     [SerializeField]
@@ -100,6 +101,10 @@ public class PlacementSystem : MonoBehaviour
             mouseIndicator.transform.position = mousePosition;
             preview.UpdatePosition(grid.CellToWorld(gridPosition), placementValidity);
             lastDetectedPosition = gridPosition;
-        } 
+        }
+        if (towerBuyingPanel.active == false)
+        {
+            StopPlacement();
+        }
     }
 }
