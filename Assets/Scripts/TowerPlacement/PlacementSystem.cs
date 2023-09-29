@@ -29,6 +29,11 @@ public class PlacementSystem : MonoBehaviour
 
     private Vector3Int lastDetectedPosition = Vector3Int.zero;
 
+    [SerializeField]
+    private PlayerVariables playerVariables;
+    [SerializeField]
+    private GameObject goldCounter;
+
     private void Start()
     {
         StopPlacement();
@@ -58,8 +63,8 @@ public class PlacementSystem : MonoBehaviour
         Vector3 mousePosition = inputManager.GetSelectedMapPosition();
         Vector3Int gridPosition = grid.WorldToCell(mousePosition);
         //print("Grid pos: " + gridPosition);
-        bool placementValidity = CheckPlacementValidity(gridPosition, selectedObjectIndex, false);
-        if (placementValidity == false)
+        PreviewSystem.Validity placementValidity = CheckPlacementValidity(gridPosition, selectedObjectIndex, false);
+        if (placementValidity != PreviewSystem.Validity.OPEN)
             return;
 
         GameObject newObject = Instantiate(database.objectsData[selectedObjectIndex].Prefab);
@@ -69,13 +74,21 @@ public class PlacementSystem : MonoBehaviour
             database.objectsData[selectedObjectIndex].Size,
             database.objectsData[selectedObjectIndex].ID,
             placedGameObjects.Count - 1);
-        preview.UpdatePosition(grid.CellToWorld(gridPosition), false);
+        
+        //Update resources
+        playerVariables.resources -= database.objectsData[selectedObjectIndex].Cost;
+        goldCounter.GetComponentInChildren<GoldCounter>().UpdateDisplay();
+
+        preview.UpdatePosition(grid.CellToWorld(gridPosition), CheckPlacementValidity(gridPosition, selectedObjectIndex, false));
     }
 
-    private bool CheckPlacementValidity(Vector3Int gridPosition, int selectedObjectIndex, bool v)
+    private PreviewSystem.Validity CheckPlacementValidity(Vector3Int gridPosition, int selectedObjectIndex, bool v)
     {
+        if (playerVariables.resources < database.objectsData[selectedObjectIndex].Cost)
+            return PreviewSystem.Validity.NOFUNDS;
+
         GridData selectedData = gridData;
-        return selectedData.CanPlaceObjectAt(gridPosition, database.objectsData[selectedObjectIndex].Size);
+        return selectedData.CanPlaceObjectAt(gridPosition, database.objectsData[selectedObjectIndex].Size) ? PreviewSystem.Validity.OPEN : PreviewSystem.Validity.TAKEN;
     }
 
     public void StopPlacement()
@@ -96,7 +109,7 @@ public class PlacementSystem : MonoBehaviour
         Vector3Int gridPosition = grid.WorldToCell(mousePosition);
         if (lastDetectedPosition != gridPosition && selectedObjectIndex != -1)
         {
-            bool placementValidity = CheckPlacementValidity(gridPosition, selectedObjectIndex, false);
+            PreviewSystem.Validity placementValidity = CheckPlacementValidity(gridPosition, selectedObjectIndex, false);
 
             mouseIndicator.transform.position = mousePosition;
             preview.UpdatePosition(grid.CellToWorld(gridPosition), placementValidity);
