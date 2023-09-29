@@ -18,6 +18,13 @@ public class PreviewSystem : MonoBehaviour
 
     private Renderer cellIndicatorRenderer;
 
+    public enum Validity
+    {
+        OPEN,
+        TAKEN,
+        NOFUNDS
+    }
+
     private void Start()
     {
         previewMaterialInstance = new Material(previewMaterialsPrefab);
@@ -50,7 +57,7 @@ public class PreviewSystem : MonoBehaviour
             Material[] materials = renderer.materials;
             for (int i = 0; i < materials.Length; i++)
             {
-                materials[i] = previewMaterialInstance;
+                //materials[i] = previewMaterialInstance;
             }
             renderer.materials = materials;
         }
@@ -62,19 +69,33 @@ public class PreviewSystem : MonoBehaviour
         Destroy(previewObject);
     }
 
-    public void UpdatePosition(Vector3 position, bool validity)
+    public void UpdatePosition(Vector3 position, Validity validity)
     {
         MovePreview(position);
         MoveCursor(position);
         ApplyFeedBack(validity);
     }
 
-    private void ApplyFeedBack(bool validity)
+    private void ApplyFeedBack(Validity validity)
     {
-        Color c = validity ? Color.green : Color.red;
+        Color c;
         c.a = 0.5f;
+        if (validity == Validity.OPEN)
+        {
+            c = Color.green;
+        }
+        else if (validity == Validity.TAKEN)
+        {
+            c = Color.gray;
+            previewMaterialInstance.color = c;
+        }
+        else
+        {
+            c = Color.red;
+            previewMaterialInstance.color = c;
+        }
+
         cellIndicatorRenderer.material.color = c;
-        previewMaterialInstance.color = c;
     }
 
     private void MoveCursor(Vector3 position)
