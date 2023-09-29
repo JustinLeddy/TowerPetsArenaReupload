@@ -17,7 +17,9 @@ MonoBehaviour:
     <ID>k__BackingField: 0
     <Size>k__BackingField: {x: 1, y: 1}
     <Prefab>k__BackingField: {fileID: 3999109606805444544, guid: 1b6e2d948950ba54aa860a7b1005744d, type: 3}
+    <Cost>k__BackingField: 50
   - <Name>k__BackingField: BasicTower2
     <ID>k__BackingField: 1
     <Size>k__BackingField: {x: 1, y: 2}
     <Prefab>k__BackingField: {fileID: 7341741297561178988, guid: 805755a6e4ca40d4d88e15d83a45ccfe, type: 3}
+    <Cost>k__BackingField: 80
