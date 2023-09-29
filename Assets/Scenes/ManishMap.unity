@@ -4182,6 +4182,7 @@ GameObject:
   - component: {fileID: 1461205646}
   - component: {fileID: 1461205645}
   - component: {fileID: 1461205644}
+  - component: {fileID: 1461205647}
   m_Layer: 5
   m_Name: PigButton
   m_TagString: Untagged
@@ -4253,7 +4254,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1461205645}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1461205647}
+        m_TargetAssemblyTypeName: AddTroopToArmy, Assembly-CSharp
+        m_MethodName: ButtonPressed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1461205645
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4292,6 +4305,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1461205642}
   m_CullTransparentMesh: 1
+--- !u!114 &1461205647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1461205642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e9594affd69e644ea31ef244da6270c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ContentContainer: {fileID: 1938646383}
+  m_ItemPrefab: {fileID: 5846724173225243463, guid: 68567807326fc0246ae376719b178a56, type: 3}
+  troopName: Pig
 --- !u!1 &1463700072
 GameObject:
   m_ObjectHideFlags: 0
@@ -4476,6 +4504,7 @@ GameObject:
   - component: {fileID: 1493817648}
   - component: {fileID: 1493817647}
   - component: {fileID: 1493817646}
+  - component: {fileID: 1493817649}
   m_Layer: 5
   m_Name: CowButton
   m_TagString: Untagged
@@ -4547,7 +4576,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1493817647}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1493817649}
+        m_TargetAssemblyTypeName: AddTroopToArmy, Assembly-CSharp
+        m_MethodName: ButtonPressed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1493817647
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4586,6 +4627,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1493817644}
   m_CullTransparentMesh: 1
+--- !u!114 &1493817649
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1493817644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e9594affd69e644ea31ef244da6270c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ContentContainer: {fileID: 1938646383}
+  m_ItemPrefab: {fileID: 5846724173225243463, guid: 68567807326fc0246ae376719b178a56, type: 3}
+  troopName: Cow
 --- !u!1 &1506988518
 GameObject:
   m_ObjectHideFlags: 0
@@ -5381,7 +5437,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d231bdb3864524d4487b2a591517e3d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  startTime: 100
+  startTime: 5
   timerText: {fileID: 687855604}
   phaseText: {fileID: 615577864}
 --- !u!4 &1914079206
@@ -5570,6 +5626,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1938646383}
+  - component: {fileID: 1938646385}
+  - component: {fileID: 1938646384}
   m_Layer: 5
   m_Name: Content
   m_TagString: Untagged
@@ -5595,8 +5653,48 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: -0.0007503719}
-  m_SizeDelta: {x: 0, y: 300}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
+--- !u!114 &1938646384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1938646382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HorizontalFit: 0
+  m_VerticalFit: 2
+--- !u!114 &1938646385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1938646382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 0
+  m_Spacing: 0
+  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 0
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!1 &1956266564
 GameObject:
   m_ObjectHideFlags: 0
