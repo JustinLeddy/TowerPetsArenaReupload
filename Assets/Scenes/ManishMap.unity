@@ -6638,6 +6638,14 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1270913819}
     m_Modifications:
+    - target: {fileID: 224435059018645134, guid: b48ede2b2c17f01498736eee658021a8, type: 3}
+      propertyPath: outlineColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 224435059018645134, guid: b48ede2b2c17f01498736eee658021a8, type: 3}
+      propertyPath: outlineColor.g
+      value: 0.72156864
+      objectReference: {fileID: 0}
     - target: {fileID: 8150695319837075094, guid: b48ede2b2c17f01498736eee658021a8, type: 3}
       propertyPath: m_Name
       value: TowerPlacementSystem

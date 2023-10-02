@@ -32,6 +32,9 @@ public class PlacementSystem : MonoBehaviour
     [SerializeField]
     private ObjectPlacer objectPlacer;
 
+    [SerializeField]
+    private GameObject outlineSelection;
+
     IBuildingState buildingState;
 
     private void Start()
@@ -44,6 +47,7 @@ public class PlacementSystem : MonoBehaviour
     public void StartPlacement(int ID)
     {
         StopPlacement();
+        outlineSelection.SetActive(false);
         gridVisualization.SetActive(true);
         buildingState = new PlacementState(ID,
                                            grid,
@@ -78,6 +82,7 @@ public class PlacementSystem : MonoBehaviour
     {
         if (buildingState == null)
             return;
+        outlineSelection.SetActive(true);
         gridVisualization.SetActive(false);
         buildingState.EndState();
         inputManager.OnClicked -= PlaceStructure;
