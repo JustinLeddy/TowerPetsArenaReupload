@@ -4953,7 +4953,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -6, y: 31.399994}
+  m_AnchoredPosition: {x: -6, y: 31.400024}
   m_SizeDelta: {x: 2574.3, y: 74.7}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1674460230
@@ -6361,7 +6361,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -120.45001, y: -1.9999695}
+  m_AnchoredPosition: {x: -120.45001, y: -1.9998169}
   m_SizeDelta: {x: 1498.87, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2128688392
@@ -6686,10 +6686,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8150695320238023854, guid: b48ede2b2c17f01498736eee658021a8, type: 3}
-      propertyPath: previewMaterialsPrefab
-      value: 
-      objectReference: {fileID: 2100000, guid: b6ac6a3725512374b8d18fe3d6604ed9, type: 2}
     - target: {fileID: 8150695321679079468, guid: b48ede2b2c17f01498736eee658021a8, type: 3}
       propertyPath: goldCounter
       value: 
