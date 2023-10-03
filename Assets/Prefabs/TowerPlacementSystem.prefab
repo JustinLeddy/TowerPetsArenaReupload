@@ -89,6 +89,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff00eb515d912ac4caf8fd7d3dc24109, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  selection: {fileID: 0}
   outlineColor: {r: 0, g: 0.72156864, b: 1, a: 0}
   towerPanel: {fileID: 0}
 --- !u!1 &8150695319837075094

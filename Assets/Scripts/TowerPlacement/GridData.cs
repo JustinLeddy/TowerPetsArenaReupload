@@ -36,6 +36,23 @@ public class GridData
         return returnVal;
     }
 
+    internal void RemoveObjectAt(Vector3Int gridPosition)
+    {
+        foreach (var pos in placedObjects[gridPosition].occupiedPositions)
+        {
+            placedObjects.Remove(pos);
+        }
+    }
+
+    internal int GetRepresentationIndex(Vector3Int gridPosition)
+    {
+        if (placedObjects.ContainsKey(gridPosition) == false)
+        {
+            return -1;
+        }
+       return placedObjects[gridPosition].PlacedObjectIndex;
+    }
+
     private bool InGridBounds(Vector3Int gridPos)
     {
         int top = 2;

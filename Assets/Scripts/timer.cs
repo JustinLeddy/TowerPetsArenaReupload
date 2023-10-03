@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class timer : MonoBehaviour
 {
@@ -21,6 +22,11 @@ public class timer : MonoBehaviour
     //UI text
     [SerializeField] TMP_Text timerText;
     [SerializeField] TMP_Text phaseText;
+
+    //References to Building Phase objects
+    [SerializeField] GameObject outlineSelection;
+    [SerializeField] GameObject towerPanel;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -60,6 +66,13 @@ public class timer : MonoBehaviour
                 {
                     o.SetActive(false);
                 }
+
+                //Disable Upgrading and Selling
+                Button[] buttons =  towerPanel.GetComponentsInChildren<Button>();
+                foreach (var b in buttons)
+                {
+                    b.interactable = false;
+                }
             }
             //if we are now in the building phase
             else if (timerStarted % 3 == 0)
@@ -71,6 +84,13 @@ public class timer : MonoBehaviour
                 foreach (GameObject o in GameObject.FindGameObjectsWithTag("Training"))
                 {
                     o.SetActive(false);
+                }
+
+                //Enable Upgrading and Selling
+                Button[] buttons = towerPanel.GetComponentsInChildren<Button>();
+                foreach (var b in buttons)
+                {
+                    b.interactable = true;
                 }
             }
             //if we are now in the battle phase
@@ -86,5 +106,10 @@ public class timer : MonoBehaviour
                 }
             }
         }
+    }
+
+    public string GetPhase()
+    {
+        return phaseText.ToString();
     }
 }

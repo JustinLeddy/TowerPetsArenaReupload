@@ -59,6 +59,20 @@ public class PlacementSystem : MonoBehaviour
         inputManager.OnExit += StopPlacement;
     }
 
+    public void StartRemoving()
+    {
+        StopPlacement();
+        gridVisualization.SetActive(false);
+        buildingState = new RemovingState(grid, preview, gridData, objectPlacer);
+        Vector3Int gridPosition = grid.WorldToCell(outlineSelection.GetComponent<OutlineSelection>().selection.position);
+        buildingState.OnAction(gridPosition, playerVariables, goldCounter);
+        outlineSelection.GetComponent<OutlineSelection>().DisableTowerPanel();
+        //Update resources
+        playerVariables.resources += 100; //Arbitrary amount for now, change later
+        goldCounter.GetComponentInChildren<GoldCounter>().UpdateDisplay();
+        StopPlacement();
+    }
+
     private void PlaceStructure()
     {
         if (inputManager.IsPointerOverUI())

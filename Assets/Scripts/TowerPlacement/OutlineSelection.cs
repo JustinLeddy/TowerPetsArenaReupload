@@ -7,7 +7,7 @@ using TMPro;
 public class OutlineSelection : MonoBehaviour
 {
     private Transform highlight;
-    private Transform selection;
+    public Transform selection;
     private RaycastHit raycastHit;
     [SerializeField]
     private Color outlineColor;
@@ -101,4 +101,8 @@ public class OutlineSelection : MonoBehaviour
         towerPanel.SetActive(true);
     }
 
+    public void DisableTowerPanel()
+    {
+        towerPanel.SetActive(false);
+    }
 }
