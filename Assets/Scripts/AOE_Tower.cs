@@ -14,7 +14,7 @@ public class AOE_Tower : MonoBehaviour
     private float lastAttackTime = 0.0f;
 
     public int cost = 80;
-    private void Update()
+   /*  private void Update()
     {
         // Check if it's time to attack
         if (Time.time - lastAttackTime >= attackCooldown)
@@ -33,7 +33,7 @@ public class AOE_Tower : MonoBehaviour
 
             lastAttackTime = Time.time;
         }
-    }
+    } */
 
     public void UpgradeDamage()
     {
@@ -60,13 +60,13 @@ public class AOE_Tower : MonoBehaviour
         if (speedUpgradeLevel < 5)
         {
             speedUpgradeLevel++;
-            attackCooldown -= (int)(attackCooldown * 0.05f * speedUpgradeLevel);
+            attackCooldown -= (attackCooldown * 0.05f * speedUpgradeLevel);
             cost += speedUpgradeLevel * 50;
         }
     }
 
-    public float getSellValue() {
-        return (int) cost * .65;
+    public int getSellValue() {
+        return (int)(cost * .65);
     }
 
     public int getSpeedLevel() {
@@ -97,9 +97,9 @@ public class AOE_Tower : MonoBehaviour
     {
         // Draw attack range and AOE radius in the Unity editor
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, attackRange);
+        Gizmos.DrawWireSphere(transform.position, range);
 
         Gizmos.color = Color.blue;
-        Gizmos.DrawWireSphere(transform.position, AOE_Radius);
+        Gizmos.DrawWireSphere(transform.position, range);
     }
 }
