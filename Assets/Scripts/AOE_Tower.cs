@@ -41,7 +41,7 @@ public class AOE_Tower : MonoBehaviour
         {
             damageUpgradeLevel++;
             damage += (int)(damage * 0.05f * damageUpgradeLevel);
-            cost += damageUpgradeLevel * 50
+            cost += damageUpgradeLevel * 50;
         }
     }
 
@@ -61,7 +61,7 @@ public class AOE_Tower : MonoBehaviour
         {
             speedUpgradeLevel++;
             attackCooldown -= (int)(attackCooldown * 0.05f * speedUpgradeLevel);
-            cost += speedUpgradeLevel * 50
+            cost += speedUpgradeLevel * 50;
         }
     }
 
