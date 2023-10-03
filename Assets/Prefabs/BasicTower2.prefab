@@ -13,8 +13,8 @@ GameObject:
   - component: {fileID: 3037917732730168957}
   - component: {fileID: 2726493155887456245}
   m_Layer: 0
-  m_Name: Cube
-  m_TagString: Untagged
+  m_Name: BasicTower2
+  m_TagString: Selectable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
