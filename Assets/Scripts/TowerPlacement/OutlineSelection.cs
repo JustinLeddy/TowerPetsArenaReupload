@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using TMPro;
 
 public class OutlineSelection : MonoBehaviour
 {
@@ -10,6 +11,14 @@ public class OutlineSelection : MonoBehaviour
     private RaycastHit raycastHit;
     [SerializeField]
     private Color outlineColor;
+
+    [SerializeField]
+    private GameObject towerPanel;
+
+    private void Start()
+    {
+        towerPanel.SetActive(false);
+    }
 
     void Update()
     {
@@ -42,11 +51,20 @@ public class OutlineSelection : MonoBehaviour
             {
                 highlight = null;
             }
+        } else
+        {
+            return;
         }
 
         // Selection
         if (Input.GetMouseButtonDown(0))
         {
+            //print(highlight);
+            //if (highlight && highlight.gameObject.layer == 5)
+            //{
+            //    return;
+            //}
+            
             if (highlight)
             {
                 if (selection != null)
@@ -65,7 +83,22 @@ public class OutlineSelection : MonoBehaviour
                     selection = null;
                 }
             }
+            SelectTower();
         }
+    }
+
+    public void SelectTower()
+    {
+        if (selection == null)
+        {
+            towerPanel.SetActive(false);
+            return;
+        }
+
+        GameObject tower = selection.gameObject;
+        TextMeshProUGUI text = towerPanel.GetComponentInChildren<TextMeshProUGUI>();
+        text.SetText(tower.name);
+        towerPanel.SetActive(true);
     }
 
 }

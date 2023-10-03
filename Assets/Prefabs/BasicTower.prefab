@@ -45,7 +45,7 @@ GameObject:
   - component: {fileID: 8993900972449832937}
   - component: {fileID: 6434332394175550785}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: BasicTower
   m_TagString: Selectable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
