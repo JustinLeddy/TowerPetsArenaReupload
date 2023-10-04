@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-<<<<<<< HEAD
 using System;
 
 //MonoBehaviour to attach to Troop objects, but complicated(though hopefully easier to relate back to game)
