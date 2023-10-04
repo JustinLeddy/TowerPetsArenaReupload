@@ -6,11 +6,15 @@ TagManager:
   tags:
   - Tower
   - Troop
+  - Training
+  - Waypoints
+  - Building
+  - Selectable
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Placement
   - Water
   - UI
   - 

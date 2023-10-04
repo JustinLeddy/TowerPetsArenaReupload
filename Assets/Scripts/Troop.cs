@@ -1,26 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+<<<<<<< HEAD
 using System;
 
 //MonoBehaviour to attach to Troop objects, but complicated(though hopefully easier to relate back to game)
 public class Troop : MonoBehaviour, IComparable<Troop>
 {
 
-
-    //int target_priority = 0;
-    TroopObject thisTroop;
-
-    void Start() {
-        thisTroop = new TroopObject(0);
-    }
-
-
-    /**Troop(int priority) {
-        thisTroop = this;
-    }*/
-
-
+	//Ben's code to be targetable
     public Troop GetTroop() {
         print("getting troop");
         return this;
@@ -29,12 +17,12 @@ public class Troop : MonoBehaviour, IComparable<Troop>
 
     //Below if all troop done in this class
 
-     int target_priority;
+     int target_priority = 0;
 
    
 
     public int getPriority() {
-        return target_priority = 0;
+        return target_priority;
     }
 
 
@@ -48,6 +36,32 @@ public class Troop : MonoBehaviour, IComparable<Troop>
 
         return 0; //same priority
     }
+
+
+    // Justin's code for troop movement
+    public float speed;
+    private Waypoints path;
+    private int waypointIndex = 0;
+    void Start(){
+        path = GameObject.FindGameObjectWithTag("Waypoints").GetComponent<Waypoints>();
+    }
+    
+    void Update() {
+
+        //moves the troop along its path
+        transform.position = Vector3.MoveTowards(transform.position, path.waypoints[waypointIndex].position, speed * Time.deltaTime);
+        
+        if(Vector3.Distance(transform.position, path.waypoints[waypointIndex].position) < 0.1f) {
+            if(waypointIndex < path.waypoints.Length - 1) {
+                waypointIndex++;
+            } else {
+                //TODO: add damage to base health upon reaching the base 
+                //(Dont think they should just sit and attack)
+                Destroy(gameObject);
+            }
+        }
+    }
+
+
 }
 
-    
