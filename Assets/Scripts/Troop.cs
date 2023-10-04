@@ -8,11 +8,11 @@ public class Troop : MonoBehaviour, IComparable<Troop>
 {
 
 
-    int target_priority = 0;
-    [SerializeField] Troop thisTroop;
+    //int target_priority = 0;
+    TroopObject thisTroop;
 
     void Start() {
-        thisTroop = this;
+        thisTroop = new TroopObject(0);
     }
 
 
@@ -20,9 +20,23 @@ public class Troop : MonoBehaviour, IComparable<Troop>
         thisTroop = this;
     }*/
 
+
+    public Troop GetTroop() {
+        print("getting troop");
+        return this;
+    } 
+
+
+    //Below if all troop done in this class
+
+     int target_priority;
+
+   
+
     public int getPriority() {
-        return target_priority;
+        return target_priority = 0;
     }
+
 
     public int CompareTo(Troop other) {
 
@@ -34,5 +48,6 @@ public class Troop : MonoBehaviour, IComparable<Troop>
 
         return 0; //same priority
     }
-
 }
+
+    

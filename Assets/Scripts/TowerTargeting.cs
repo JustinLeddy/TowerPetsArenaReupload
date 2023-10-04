@@ -15,7 +15,7 @@ public class TowerTargeting : MonoBehaviour
 
 
     private void Start() {
-        target_list = new List<Troop>(0);
+        target_list = new List<Troop>();
 
     }
 
@@ -24,20 +24,32 @@ public class TowerTargeting : MonoBehaviour
         if(delay_value > attack_delay) {
             SetTarget(GetTarget());
             delay_value = 0; //reset delay value
+            SetRange(20); //test range expansion
+        }
+        if (Time.time > 7) {
+            try {
+                print(GetTarget());
+                print("Target obtained");
+            }
+            catch {
+                print("list undefined");
+            }
         }
     }
 
     //track troop as target (when target zone entered)
     private void OnTriggerEnter(Collider other) {
         if(other.gameObject.CompareTag("Troop")) {
-            target_list.Add(other.gameObject.GetComponent<Troop>());      // highest prio =  first enetered 
-        }
+            print("Enter troop - ");
+            print(other.gameObject.GetComponent<Troop>().GetTroop());
+            target_list.Add(other.gameObject.GetComponent<Troop>().GetTroop());      // highest prio =  first enetered 
+        } 
     }
 
     //remove troop as target (when target zone left behind)
     private void OnTriggerExit(Collider other) {
         if(other.gameObject.CompareTag("Troop")) {
-            target_list.Remove(other.gameObject.GetComponent<Troop>()); //remove the exiting Troop from being targeted        
+            target_list.Remove(other.gameObject.GetComponent<Troop>().GetTroop()); //remove the exiting Troop from being targeted        
         }
     }
 
@@ -53,7 +65,15 @@ public class TowerTargeting : MonoBehaviour
     }
 
     public void SetTarget(Troop troop) {
-        print("Hit! - \n"); //test print
+        if (troop != null) {
+            print("Hit! - \n"); //test print
+        }
     }
+
+    public void SetRange(float range) {
+        CapsuleCollider capsule = GetComponent<CapsuleCollider>();
+        capsule.radius = range;
+    }
+
 
 }
