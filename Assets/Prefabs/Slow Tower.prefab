@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9123967913549322339}
   - component: {fileID: 1268259951541365949}
-  - component: {fileID: 6822807320576186605}
+  - component: {fileID: 1712429815595580508}
   m_Layer: 0
   m_Name: Attack Area
   m_TagString: Tower
@@ -47,7 +47,7 @@ CapsuleCollider:
   m_Height: 5
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &6822807320576186605
+--- !u!114 &1712429815595580508
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -56,12 +56,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1445402765545128291}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d4b752fa5536b9d46bd7eb78342d0702, type: 3}
+  m_Script: {fileID: 11500000, guid: 1414d51d760cf9341b05f29b10d5482a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  attack_delay: 3
-  damage_value: 200
-  range: 5
+  attack_delay: 1
+  damage_value: 50
+  range: 4
 --- !u!1 &4865081109840305362
 GameObject:
   m_ObjectHideFlags: 0
@@ -75,7 +75,7 @@ GameObject:
   - component: {fileID: 3037917732730168957}
   - component: {fileID: 2726493155887456245}
   m_Layer: 0
-  m_Name: BasicTower2
+  m_Name: Slow Tower
   m_TagString: Selectable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -124,7 +124,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 5bfe4482d131d444984469a935269218, type: 2}
+  - {fileID: 2100000, guid: e32087c27f5b9984ca30c32145894b7e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -169,7 +169,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7173466352601087321}
   m_Layer: 0
-  m_Name: BasicTower2(Slow,Strong)
+  m_Name: Slow Tower
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
