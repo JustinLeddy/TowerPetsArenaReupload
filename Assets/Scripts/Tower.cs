@@ -150,6 +150,12 @@ public int Upgrade1(int upgrade_val){
 public string Upgrade1Type(){
     return "damage increase";   
 }
+public int NextUpgrade1Cost(){
+    return (damageUpgradeLevel+1) * 50;
+}
+public int Upgrade1Level() {
+    return damageUpgradeLevel;
+}
 
     //default cooldown
 public int Upgrade2(double upgrade_val){
@@ -158,6 +164,12 @@ public int Upgrade2(double upgrade_val){
 public string Upgrade2Type(){
     return "speed increase";
 }
+public int NextUpgrade2Cost(){
+    return (speedUpgradeLevel+1) * 50;
+}
+public int Upgrade2Level() {
+    return speedUpgradeLevel;    
+}
 
     //default range
 public int Upgrade3(float upgrade_val) {
@@ -165,6 +177,12 @@ public int Upgrade3(float upgrade_val) {
 }
 public string Upgrade3Type(){
     return "range increase";
+}
+public int NextUpgrade3Cost(){
+    return (rangeUpgradeLevel+1) * 50;
+}
+public int Upgrade3Level() {
+    return rangeUpgradeLevel;
 }
 
 

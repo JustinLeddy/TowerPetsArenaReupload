@@ -12,4 +12,15 @@ public class PlayerVariables : MonoBehaviour
     public ArrayList playerArmy = new ArrayList();
     [SerializeField]
     public int resources { get; set; } = 300;
+    public int health {get; set; } = 100;
+
+
+    [SerializeField]
+    private GameObject goldCounter;
+
+    public void AddResources(int amount)
+    {
+        resources += amount;
+        goldCounter.GetComponentInChildren<GoldCounter>().UpdateDisplay();
+    }
 }
