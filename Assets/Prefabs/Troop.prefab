@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2963093806203661349}
   - component: {fileID: 2963093806203661350}
   - component: {fileID: 2963093806203661351}
+  - component: {fileID: 7296699170391493942}
   m_Layer: 0
   m_Name: Troop
   m_TagString: Troop
@@ -113,3 +114,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hp: 100
   speed: 1
+--- !u!54 &7296699170391493942
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2963093806203661344}
+  serializedVersion: 2
+  m_Mass: 0.0000001
+  m_Drag: 0
+  m_AngularDrag: 0
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
