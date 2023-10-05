@@ -8,6 +8,8 @@ public class Troop : MonoBehaviour, IComparable<Troop>
 {
 
 	//Ben's code to be targetable
+
+    //In case script is different from object
     public Troop GetTroop() {
         print("getting troop");
         return this;
@@ -17,8 +19,6 @@ public class Troop : MonoBehaviour, IComparable<Troop>
     //Below if all troop done in this class
 
      int target_priority = 0;
-
-   
 
     public int getPriority() {
         return target_priority;
@@ -36,6 +36,25 @@ public class Troop : MonoBehaviour, IComparable<Troop>
         return 0; //same priority
     }
 
+    //Ben's quick damage code
+
+    [SerializeField] int hp = 100;
+
+    public int GetHealth() {
+        return hp;
+    }
+
+    //returns boolean: troop died 
+    public int SetHealth(int new_health) {
+        hp = new_health;
+        if(hp <= 0) return 1; //dead
+        return 0; //alive
+    }
+
+    //returns boolean: troop died
+    public int DamageTroop(int damage) {
+        return SetHealth(hp - damage);
+    }
 
     // Justin's code for troop movement
     public float speed;

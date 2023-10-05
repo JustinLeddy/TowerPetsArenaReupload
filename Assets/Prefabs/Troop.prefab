@@ -111,4 +111,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f1e40c68afd795448d6b96dfed1da60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  hp: 100
   speed: 1
