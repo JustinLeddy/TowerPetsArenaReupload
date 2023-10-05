@@ -12,7 +12,8 @@ public class PlayerVariables : MonoBehaviour
     public ArrayList playerArmy = new ArrayList();
     [SerializeField]
     public int resources { get; set; } = 300;
-    public int health {get; set; } = 100;
+    [SerializeField]
+    public int health  = 100;
 
 
     [SerializeField]

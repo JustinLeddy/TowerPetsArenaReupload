@@ -16,6 +16,7 @@ public class Troop : MonoBehaviour, IComparable<Troop>
 
 
     //Movement Fields
+    public string pathTag = "PathToPlayer";
     public float speed = 1.0f;
     private Waypoints path;
     private int waypointIndex = 0;
@@ -112,9 +113,9 @@ public class Troop : MonoBehaviour, IComparable<Troop>
         //print("Damage Display:");
         //print(damage_display);
         original_speed = speed;
+        path = GameObject.FindGameObjectWithTag(pathTag).GetComponent<Waypoints>();
 
-        //check the path the troop belongs to
-        path = GameObject.FindGameObjectWithTag("PathToPlayer").GetComponent<Waypoints>();
+        transform.position = path.waypoints[waypointIndex].position;
     }
     
     void Update() {
@@ -122,18 +123,23 @@ public class Troop : MonoBehaviour, IComparable<Troop>
         //moves the troop along its path
         transform.position = Vector3.MoveTowards(transform.position, path.waypoints[waypointIndex].position, speed * Time.deltaTime);
         
+        //checks if we've reached a waypoint, if so, go to the next one
         if(Vector3.Distance(transform.position, path.waypoints[waypointIndex].position) < 0.1f) {
             if(waypointIndex < path.waypoints.Length - 1) {
                 waypointIndex++;
             } else {
-                //TODO: add damage to base health upon reaching the base 
-                //(Dont think they should just sit and attack)
-                
+                //damage health based on total attack
+                playerVariables.health = playerVariables.health - this.attackDamage;
                 
                 Destroy(gameObject);
             }
         }
-        
+
+        //checks if the troop's hp is at 0, if so, delete the mofo
+        if(this.SetHealth(hp)) {
+            Destroy(gameObject);
+        }
+
         //reset damage_shown to neutral state
         if (Time.time >= show_damaged_time_start + damage_display_duration) {
             //DisableDamageDisplay();

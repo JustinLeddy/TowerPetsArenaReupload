@@ -10,6 +10,8 @@ TagManager:
   - Waypoints
   - Building
   - Selectable
+  - PathToPlayer
+  - PathToEnemy
   layers:
   - Default
   - TransparentFX
