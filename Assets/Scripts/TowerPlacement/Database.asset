@@ -35,6 +35,6 @@ MonoBehaviour:
     <Cost>k__BackingField: 50
   - <Name>k__BackingField: Slow
     <ID>k__BackingField: 4
-    <Size>k__BackingField: {x: 1, y: 1}
+    <Size>k__BackingField: {x: 1, y: 2}
     <Prefab>k__BackingField: {fileID: 7341741297561178988, guid: 16d09fb539b84154fb2ec2daedfa5d92, type: 3}
     <Cost>k__BackingField: 120

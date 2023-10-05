@@ -7224,7 +7224,7 @@ PrefabInstance:
     m_TransformParent: {fileID: 1270913819}
     m_Modifications:
     - target: {fileID: 224435059018645134, guid: b48ede2b2c17f01498736eee658021a8, type: 3}
-      propertyPath: towerPanel
+      propertyPath: upgradeSellPanel
       value: 
       objectReference: {fileID: 1135977464}
     - target: {fileID: 8150695319837075094, guid: b48ede2b2c17f01498736eee658021a8, type: 3}
