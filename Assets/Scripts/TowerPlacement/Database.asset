@@ -28,3 +28,13 @@ MonoBehaviour:
     <Size>k__BackingField: {x: 1, y: 1}
     <Prefab>k__BackingField: {fileID: 5806717363022525308, guid: 78acb5429a4ba4a4fa315052233f7827, type: 3}
     <Cost>k__BackingField: 80
+  - <Name>k__BackingField: Fast
+    <ID>k__BackingField: 3
+    <Size>k__BackingField: {x: 1, y: 1}
+    <Prefab>k__BackingField: {fileID: 3999109606805444544, guid: b9833c32afc766f45bbeec37dce99d1e, type: 3}
+    <Cost>k__BackingField: 50
+  - <Name>k__BackingField: Slow
+    <ID>k__BackingField: 4
+    <Size>k__BackingField: {x: 1, y: 1}
+    <Prefab>k__BackingField: {fileID: 7341741297561178988, guid: 16d09fb539b84154fb2ec2daedfa5d92, type: 3}
+    <Cost>k__BackingField: 120
