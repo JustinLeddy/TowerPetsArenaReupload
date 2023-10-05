@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using TMPro;
+using UnityEngine.UI;
 
 public class OutlineSelection : MonoBehaviour
 {
@@ -14,6 +15,8 @@ public class OutlineSelection : MonoBehaviour
 
     [SerializeField]
     private GameObject upgradeSellPanel;
+    [SerializeField]
+    private PlayerVariables playerVariables;
 
     private void Start()
     {
@@ -95,12 +98,24 @@ public class OutlineSelection : MonoBehaviour
             return;
         }
 
+        UpdateUpgradePanel();
+        upgradeSellPanel.SetActive(true);
+    }
+
+    public void DisableTowerPanel()
+    {
+        upgradeSellPanel.SetActive(false);
+    }
+
+    public void UpdateUpgradePanel()
+    {
         GameObject tower = selection.gameObject;
         TextMeshProUGUI text = upgradeSellPanel.GetComponentInChildren<TextMeshProUGUI>();
         text.SetText(tower.name);
         Transform upRow1 = upgradeSellPanel.transform.GetChild(2).GetChild(0);
         Transform upRow2 = upgradeSellPanel.transform.GetChild(2).GetChild(1);
         Transform upRow3 = upgradeSellPanel.transform.GetChild(2).GetChild(2);
+        Transform sellRow = upgradeSellPanel.transform.GetChild(3);
 
         IUpgradable upgradeScript = tower.transform.parent.GetChild(1).GetComponent<IUpgradable>();
         if (upgradeScript != null)
@@ -108,14 +123,44 @@ public class OutlineSelection : MonoBehaviour
             upRow1.GetChild(0).GetComponent<TextMeshProUGUI>().SetText(upgradeScript.Upgrade1Type());
             upRow2.GetChild(0).GetComponent<TextMeshProUGUI>().SetText(upgradeScript.Upgrade2Type());
             upRow3.GetChild(0).GetComponent<TextMeshProUGUI>().SetText(upgradeScript.Upgrade3Type());
-            
+
+            upRow1.GetChild(1).GetComponent<TextMeshProUGUI>().SetText("Lvl: " + upgradeScript.Upgrade1Level() + "/5");
+            upRow2.GetChild(1).GetComponent<TextMeshProUGUI>().SetText("Lvl: " + upgradeScript.Upgrade2Level() + "/5");
+            upRow3.GetChild(1).GetComponent<TextMeshProUGUI>().SetText("Lvl: " + upgradeScript.Upgrade3Level() + "/5");
+
+            upRow1.GetChild(2).GetComponentInChildren<TextMeshProUGUI>().SetText("$" + upgradeScript.NextUpgrade1Cost());
+            upRow2.GetChild(2).GetComponentInChildren<TextMeshProUGUI>().SetText("$" + upgradeScript.NextUpgrade2Cost());
+            upRow3.GetChild(2).GetComponentInChildren<TextMeshProUGUI>().SetText("$" + upgradeScript.NextUpgrade3Cost());
+
+            upRow1.GetChild(2).GetComponent<Button>().onClick.RemoveAllListeners();
+            upRow1.GetChild(2).GetComponent<Button>().onClick.AddListener(() => { 
+                if (playerVariables.resources >= upgradeScript.NextUpgrade1Cost())
+                {
+                    playerVariables.AddResources(-upgradeScript.NextUpgrade1Cost());
+                    upgradeScript.Upgrade1(0);
+                    UpdateUpgradePanel();
+                }
+            });
+            upRow2.GetChild(2).GetComponent<Button>().onClick.RemoveAllListeners();
+            upRow2.GetChild(2).GetComponent<Button>().onClick.AddListener(() => {
+                if (playerVariables.resources >= upgradeScript.NextUpgrade2Cost())
+                {
+                    playerVariables.AddResources(-upgradeScript.NextUpgrade2Cost());
+                    upgradeScript.Upgrade2(0);
+                    UpdateUpgradePanel();
+                }
+            });
+            upRow3.GetChild(2).GetComponent<Button>().onClick.RemoveAllListeners();
+            upRow3.GetChild(2).GetComponent<Button>().onClick.AddListener(() => {
+                if (playerVariables.resources >= upgradeScript.NextUpgrade3Cost())
+                {
+                    playerVariables.AddResources(-upgradeScript.NextUpgrade3Cost());
+                    upgradeScript.Upgrade3(0);
+                    UpdateUpgradePanel();
+                }
+            });
+
+            sellRow.GetChild(0).GetComponent<TextMeshProUGUI>().SetText("$" + upgradeScript.getSellValue());
         }
-
-        upgradeSellPanel.SetActive(true);
-    }
-
-    public void DisableTowerPanel()
-    {
-        upgradeSellPanel.SetActive(false);
     }
 }
