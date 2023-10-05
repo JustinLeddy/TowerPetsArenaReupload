@@ -68,7 +68,7 @@ public class timer : MonoBehaviour
                 }
 
                 //Disable Upgrading and Selling
-                Button[] buttons =  towerPanel.GetComponentsInChildren<Button>();
+                Button[] buttons = towerPanel.GetComponentsInChildren<Button>();
                 foreach (var b in buttons)
                 {
                     b.interactable = false;
