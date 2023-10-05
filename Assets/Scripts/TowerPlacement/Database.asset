@@ -23,3 +23,8 @@ MonoBehaviour:
     <Size>k__BackingField: {x: 1, y: 2}
     <Prefab>k__BackingField: {fileID: 7341741297561178988, guid: 805755a6e4ca40d4d88e15d83a45ccfe, type: 3}
     <Cost>k__BackingField: 80
+  - <Name>k__BackingField: AOE
+    <ID>k__BackingField: 2
+    <Size>k__BackingField: {x: 1, y: 1}
+    <Prefab>k__BackingField: {fileID: 5806717363022525308, guid: 78acb5429a4ba4a4fa315052233f7827, type: 3}
+    <Cost>k__BackingField: 80
