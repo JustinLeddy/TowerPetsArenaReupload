@@ -40,8 +40,15 @@ public class Troop : MonoBehaviour, IComparable<Troop>
     public float speed = 1.0f;
     private Waypoints path;
     private int waypointIndex = 0;
+    //show damage
+    private float show_damaged_time_start = -0.4f; 
+    GameObject damage_display; 
+    [SerializeField] float damage_display_duration = .35f; 
 
     void Start(){
+        //damage_display = this.gameObject.transform.GetChild(0).gameObject;
+        //print("Damage Display:");
+        //print(damage_display);
         original_speed = speed;
         path = GameObject.FindGameObjectWithTag("Waypoints").GetComponent<Waypoints>();
     }
@@ -59,6 +66,11 @@ public class Troop : MonoBehaviour, IComparable<Troop>
                 //(Dont think they should just sit and attack)
                 Destroy(gameObject);
             }
+        }
+        
+        //reset damage_shown to neutral state
+        if (Time.time >= show_damaged_time_start + damage_display_duration) {
+            //DisableDamageDisplay();
         }
     }
 
@@ -78,6 +90,7 @@ public class Troop : MonoBehaviour, IComparable<Troop>
     public bool SetHealth(int new_health) {
         hp = new_health;
         if(hp <= 0) return true; //dead
+        //ShowTheDamage();
         return false; //alive
     }
 
@@ -102,4 +115,15 @@ public class Troop : MonoBehaviour, IComparable<Troop>
         return speed;
     }
 
+    //Damage affecting visuals and movement
+
+    public void ShowTheDamage() {
+        damage_display.GetComponent<MeshRenderer>().enabled=true;
+        show_damaged_time_start = Time.time;
+    }
+
+    public void DisableDamageDisplay() {
+        GameObject damage_display = this.gameObject.transform.GetChild(0).gameObject;
+        damage_display.GetComponent<MeshRenderer>().enabled=false;
+    }
 }

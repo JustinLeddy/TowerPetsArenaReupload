@@ -25,24 +25,30 @@ public string Upgrade1Type(){
     [SerializeField] float increase_range_factor = .5f;
 
     public int damageUpgradeLevel = 0;
-    public int speedUpgradeLevel = 0;
+    public int effectUpgradeLevel = 0;
     public int rangeUpgradeLevel = 0;
  
 public int Upgrade1(int upgrade_val) {
     return 0;
 }
 public string Upgrade1Type() {
-    return null;
+    return "";
+}
+public int NextUpgrade1Cost(){
+    return -1;
+}
+public int Upgrade1Level() {
+    return -1;
 }
 
     //default cooldown - Effect slowness increase
 public int Upgrade2(double upgrade_val){
        int upCost = 0;
-        if (speedUpgradeLevel < 5)
+        if (effectUpgradeLevel < 5)
         {
-            speedUpgradeLevel++;
-            slow_factor -= (slow_factor * increase_effect_factor * speedUpgradeLevel);
-            upCost += speedUpgradeLevel * 50;
+            effectUpgradeLevel++;
+            slow_factor -= (slow_factor * increase_effect_factor * effectUpgradeLevel);
+            upCost += effectUpgradeLevel * 50;
             cost += upCost;
         }
         return upCost;
@@ -50,6 +56,14 @@ public int Upgrade2(double upgrade_val){
 public string Upgrade2Type(){
     return "effect increase";
 }
+public int NextUpgrade2Cost(){
+    return (effectUpgradeLevel+1) * 50;
+}
+public int Upgrade2Level() {
+    return effectUpgradeLevel;    
+}
+
+
 
     //default range
 public int Upgrade3(float upgrade_val) {
@@ -69,7 +83,16 @@ public string Upgrade3Type(){
     return "range increase";
 }
 
+public int NextUpgrade3Cost(){
+    return (rangeUpgradeLevel+1) * 50;
+}
+public int Upgrade3Level() {
+    return rangeUpgradeLevel;
+}
 
+public int getSellValue() {
+    return cost;
+}
 
     //update collider radius
 public void SetRange(float new_range) {
