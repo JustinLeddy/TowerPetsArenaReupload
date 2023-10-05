@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 //script associated with a tower to track and choose a single target to attack
-public class Tower : MonoBehaviour, IUpgradable
+public class Tower : MonoBehaviour, IUpgradable, ISupportable
 {
 
     //upgrade support
@@ -12,38 +12,12 @@ public class Tower : MonoBehaviour, IUpgradable
     [SerializeField] int damage_value = 50;
     [SerializeField] float range = 4.0f;
 
-        //default damage
-public void Upgrade1(int upgrade_val){
-    damage_value = upgrade_val;
-}
-public string Upgrade1Type(){
-    return "damage increase";   
-}
-
-    //default cooldown
-public void Upgrade2(double upgrade_val){
-    attack_delay = upgrade_val;
-}
-public string Upgrade2Type(){
-    return "speed increase";
-}
-
-    //default range
-public void Upgrade3(float upgrade_val) {
-    range = upgrade_val;
-    SetRange(upgrade_val);
-}
-public string Upgrade3Type(){
-    return "range increase";
-}
-
-
-
-    //update collider radius
-public void SetRange(float range) {
-    CapsuleCollider capsule = GetComponent<CapsuleCollider>();
-    capsule.radius = range;
-}
+    //support tower fields
+        //values chosen for clarity, not game 
+        bool support = false;
+    [SerializeField] int damage_support_buff = 250;
+    [SerializeField] double cooldown_support_reduction_factor = .5f;
+    [SerializeField] float range_support_multiplier = 1;
 
 //Targeting feature        
     private List<Troop> target_list; 
@@ -57,7 +31,8 @@ public void SetRange(float range) {
     //Shoot
     private void Update() {
         delay_value += Time.deltaTime; //increase time since attack
-        if(delay_value > attack_delay) {
+        //cooldown passed, or reduced cooldown passed
+        if(delay_value > attack_delay || (delay_value > attack_delay * cooldown_support_reduction_factor && support)) {
             SetTarget(GetTarget());
             delay_value = 0; //reset delay value
         }
@@ -96,12 +71,114 @@ public void SetRange(float range) {
 
     public void SetTarget(Troop troop) {
         if (troop != null) {
+            if (support) {
+                print("supported");
+                print (troop.DamageTroop(damage_value + damage_support_buff));
+                return;
+            }
             print("Killed?: ");
             print(troop.DamageTroop(damage_value));
         }
     }
 
+    public void ReceiveSupport(int level) {
+        support = true;
+    }
 
+    public void LoseSupport() {
+        support = false;
+    }
+
+//Upgrades - Some code from Greg + cost
+
+  //fields for Upgrades
+    [SerializeField] int cost = 100;
+    [SerializeField] float increase_damage_factor = .5f;
+    [SerializeField] float increase_speed_factor = .8f;
+    [SerializeField] float increase_range_factor = .5f;
+
+    public int damageUpgradeLevel = 0;
+    public int speedUpgradeLevel = 0;
+    public int rangeUpgradeLevel = 0;
+ 
+    //methods for upgrades
+    public int UpgradeDamage()
+    {
+        int upCost = 0;
+        if (damageUpgradeLevel < 5)
+        {
+            damageUpgradeLevel++;
+            damage += (int)(damage * increase_damage_factor * damageUpgradeLevel); //each subsequent level is a higher percentage change
+            upCost = damageUpgradeLevel * 50;
+            cost += upCost;
+        }
+        return upCost;
+    }
+
+    public int UpgradeRange()
+    {
+        int upCost = 0;
+        if (rangeUpgradeLevel < 5)
+        {
+            rangeUpgradeLevel++;
+            range += range * increase_range_factor * rangeUpgradeLevel;
+            SetRange(range); //apply range to collider
+            upCost = rangeUpgradeLevel * 50;
+            cost += upCost;
+
+        }
+        return upCost;
+    }
+
+    public int UpgradeSpeed()
+    {
+        int upCost = 0;
+        if (speedUpgradeLevel < 5)
+        {
+            speedUpgradeLevel++;
+            attackCooldown -= (attackCooldown * increase_speed_factor * speedUpgradeLevel);
+            upCost += speedUpgradeLevel * 50;
+            cost += upCost;
+        }
+        return upCost;
+    }
+
+        //default damage
+public int Upgrade1(int upgrade_val){
+    return UpgradeDamage();
+}
+public string Upgrade1Type(){
+    return "damage increase";   
+}
+
+    //default cooldown
+public int Upgrade2(double upgrade_val){
+    return UpgradeSpeed();
+}
+public string Upgrade2Type(){
+    return "speed increase";
+}
+
+    //default range
+public int Upgrade3(float upgrade_val) {
+    return UpgradeRange();
+}
+public string Upgrade3Type(){
+    return "range increase";
+}
+
+
+
+    //update collider radius
+public void SetRange(float range) {
+    CapsuleCollider capsule = GetComponent<CapsuleCollider>();
+    capsule.radius = range;
+}
+
+//sell value
+    public int getSellValue() {
+        return (int)(cost * .65);
+    }
 
 
 }
