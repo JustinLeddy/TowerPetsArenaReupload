@@ -92,6 +92,7 @@ MonoBehaviour:
   selection: {fileID: 0}
   outlineColor: {r: 0, g: 0.72156864, b: 1, a: 0}
   upgradeSellPanel: {fileID: 0}
+  playerVariables: {fileID: 0}
 --- !u!1 &8150695319837075094
 GameObject:
   m_ObjectHideFlags: 0
