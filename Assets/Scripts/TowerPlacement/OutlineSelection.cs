@@ -13,11 +13,12 @@ public class OutlineSelection : MonoBehaviour
     private Color outlineColor;
 
     [SerializeField]
-    private GameObject towerPanel;
+    private GameObject upgradeSellPanel;
+
 
     private void Start()
     {
-        towerPanel.SetActive(false);
+        upgradeSellPanel.SetActive(false);
     }
 
     void Update()
@@ -91,18 +92,32 @@ public class OutlineSelection : MonoBehaviour
     {
         if (selection == null)
         {
-            towerPanel.SetActive(false);
+            upgradeSellPanel.SetActive(false);
             return;
         }
 
         GameObject tower = selection.gameObject;
-        TextMeshProUGUI text = towerPanel.GetComponentInChildren<TextMeshProUGUI>();
+        TextMeshProUGUI text = upgradeSellPanel.GetComponentInChildren<TextMeshProUGUI>();
         text.SetText(tower.name);
-        towerPanel.SetActive(true);
+        
+        Transform upRow1 = upgradeSellPanel.transform.GetChild(2).GetChild(0);
+        Transform upRow2 = upgradeSellPanel.transform.GetChild(2).GetChild(1);
+        Transform upRow3 = upgradeSellPanel.transform.GetChild(2).GetChild(2);
+        int sellPrice;
+
+
+        if (tower.name == "AOE Tower" || tower.name == "Fast Tower" || tower.name == "Slow Tower") {
+            upRow1.GetChild(0).GetComponent<TextMeshProUGUI>().SetText("Damage");
+            upRow2.GetChild(0).GetComponent<TextMeshProUGUI>().SetText("Speed");
+            upRow3.GetChild(0).GetComponent<TextMeshProUGUI>().SetText("Range");
+            //upRow1.GetChild(1).GetComponent<TextMeshProUGUI>().SetText("Lvl. " + tower.getDamageLevel() + "/5");
+        }
+
+        upgradeSellPanel.SetActive(true);
     }
 
     public void DisableTowerPanel()
     {
-        towerPanel.SetActive(false);
+        upgradeSellPanel.SetActive(false);
     }
 }

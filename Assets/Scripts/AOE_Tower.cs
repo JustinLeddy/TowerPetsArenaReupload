@@ -10,59 +10,84 @@ public class AOE_Tower : MonoBehaviour
     public int rangeUpgradeLevel = 0;
     public float range = 3.0f;
     public float attackCooldown = 1.0f;
-    public int damage = 10;
+    public int damage = 100;
     private float lastAttackTime = 0.0f;
 
     public int cost = 80;
-   /*  private void Update()
-    {
-        // Check if it's time to attack
-        if (Time.time - lastAttackTime >= attackCooldown)
-        {
-            // Detect enemies within range
-            Collider2D[] enemies = Physics2D.OverlapCircleAll(transform.position, range);
+    // Check if it's time to attack
+    private void Update() {
+        if (Time.time - lastAttackTime >= attackCooldown) {
+    
+        // Detect enemies within range using 3D colliders
+            Collider[] enemies = Physics.OverlapSphere(transform.position, range);
 
-            foreach (Collider2D enemy in enemies)
+            foreach (Collider enemyCollider in enemies)
             {
-                // Deal AOE damage to enemies within AOE_Radius
-                if (Vector2.Distance(transform.position, enemy.transform.position) <= range)
+            // Ensure the collider is an enemy and within the desired range
+                if (enemyCollider.CompareTag("Troop") && IsWithin2DRadius(transform.position, enemyCollider.transform.position, range))
                 {
-                    enemy.GetComponent<Enemy>().TakeDamage(damage);
+                // Deal AOE damage to enemies within the 2D range
+                    enemyCollider.GetComponent<Troop>().DamageTroop(damage);
+                    print("hit");
                 }
             }
 
             lastAttackTime = Time.time;
         }
-    } */
+    }
 
-    public void UpgradeDamage()
+
+// Check if a point in 3D space is within a 2D radius (ignoring Y-axis)
+private bool IsWithin2DRadius(Vector3 center, Vector3 point, float radius)
+{
+    // Ignore the Y-axis component for the distance check
+    point.y = center.y;
+
+    // Calculate the squared distance (ignoring Y-axis)
+    float squaredDistance = (point - center).sqrMagnitude;
+
+    // Check if the squared distance is within the squared radius
+    return squaredDistance <= radius * radius;
+}
+
+    public int UpgradeDamage()
     {
+        int upCost = 0;
         if (damageUpgradeLevel < 5)
         {
             damageUpgradeLevel++;
             damage += (int)(damage * 0.05f * damageUpgradeLevel);
-            cost += damageUpgradeLevel * 50;
+            upCost = damageUpgradeLevel * 50;
+            cost += upCost;
         }
+        return upCost;
     }
 
-    public void UpgradeRange()
+    public int UpgradeRange()
     {
+        int upCost = 0;
         if (rangeUpgradeLevel < 5)
         {
             rangeUpgradeLevel++;
             range += (int)(range * 0.05f * rangeUpgradeLevel);
-            cost += rangeUpgradeLevel * 50;
+            upCost = rangeUpgradeLevel * 50;
+            cost += upCost;
+
         }
+        return upCost;
     }
 
-    public void UpgradeSpeed()
+    public int UpgradeSpeed()
     {
+        int upCost = 0;
         if (speedUpgradeLevel < 5)
         {
             speedUpgradeLevel++;
             attackCooldown -= (attackCooldown * 0.05f * speedUpgradeLevel);
-            cost += speedUpgradeLevel * 50;
+            upCost += speedUpgradeLevel * 50;
+            cost += upCost;
         }
+        return upCost;
     }
 
     public int getSellValue() {
