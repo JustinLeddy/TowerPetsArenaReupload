@@ -147,7 +147,7 @@ GameObject:
   - component: {fileID: 3402282122995795642}
   - component: {fileID: 2035838136007288767}
   - component: {fileID: 136862152434289591}
-  - component: {fileID: 3759070028553619024}
+  - component: {fileID: -2868007326676990528}
   m_Layer: 5
   m_Name: ArmyUnitTemplate
   m_TagString: Untagged
@@ -258,7 +258,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 3759070028553619024}
+      - m_Target: {fileID: -2868007326676990528}
         m_TargetAssemblyTypeName: ReorderTroops, Assembly-CSharp
         m_MethodName: troopSelected
         m_Mode: 1
@@ -270,7 +270,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &3759070028553619024
+--- !u!114 &-2868007326676990528
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -282,3 +282,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05cb30472f44c124987003a0a9a67579, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerVariables: {fileID: 3990117130663016922, guid: 0d6c2fc06f110944aaa2617cbf029682, type: 3}
