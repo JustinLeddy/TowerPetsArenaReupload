@@ -54,8 +54,6 @@ public class ReorderTroops : MonoBehaviour
     }
     private void Swap(ArrayList list, int i, int j)
     {
-        Debug.Log(list.ToArray().Length);
-        Debug.Log(i + " " + j);
         object temp = list[i];
         list[i] = list[j];
         list[j] = temp;
