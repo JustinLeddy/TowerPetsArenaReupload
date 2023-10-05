@@ -6845,7 +6845,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -120.45001, y: -1.9998169}
+  m_AnchoredPosition: {x: -120.45001, y: -1.9997711}
   m_SizeDelta: {x: 1498.87, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2128688392
@@ -7135,7 +7135,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3727389293567117844, guid: ae2f43f84017bca47a4d66ea501cfde9, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -0.000030517578
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3727389293567117844, guid: ae2f43f84017bca47a4d66ea501cfde9, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -7170,6 +7170,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerVariables
       objectReference: {fileID: 0}
+    - target: {fileID: 3990117130663016922, guid: 0d6c2fc06f110944aaa2617cbf029682, type: 3}
+      propertyPath: goldCounter
+      value: 
+      objectReference: {fileID: 1956266564}
     - target: {fileID: 3990117130663016923, guid: 0d6c2fc06f110944aaa2617cbf029682, type: 3}
       propertyPath: m_RootOrder
       value: 3
@@ -7223,6 +7227,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1270913819}
     m_Modifications:
+    - target: {fileID: 224435059018645134, guid: b48ede2b2c17f01498736eee658021a8, type: 3}
+      propertyPath: playerVariables
+      value: 
+      objectReference: {fileID: 1195806823}
     - target: {fileID: 224435059018645134, guid: b48ede2b2c17f01498736eee658021a8, type: 3}
       propertyPath: upgradeSellPanel
       value: 
