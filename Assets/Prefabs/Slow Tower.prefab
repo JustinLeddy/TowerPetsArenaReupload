@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 9123967913549322339}
   - component: {fileID: 1268259951541365949}
   - component: {fileID: 1712429815595580508}
+  - component: {fileID: 8355081321684085772}
   m_Layer: 0
   m_Name: Attack Area
   m_TagString: Tower
@@ -62,6 +63,25 @@ MonoBehaviour:
   attack_delay: 1
   damage_value: 50
   range: 4
+  damage_support_buff: 250
+  cooldown_support_reduction_factor: 0.5
+  range_support_multiplier: 1
+--- !u!54 &8355081321684085772
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1445402765545128291}
+  serializedVersion: 2
+  m_Mass: 0.0000001
+  m_Drag: 0
+  m_AngularDrag: 0
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &4865081109840305362
 GameObject:
   m_ObjectHideFlags: 0

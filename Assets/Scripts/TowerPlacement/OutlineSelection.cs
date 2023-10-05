@@ -13,12 +13,11 @@ public class OutlineSelection : MonoBehaviour
     private Color outlineColor;
 
     [SerializeField]
-    private GameObject upgradeSellPanel;
-
+    private GameObject towerPanel;
 
     private void Start()
     {
-        upgradeSellPanel.SetActive(false);
+        towerPanel.SetActive(false);
     }
 
     void Update()
@@ -30,7 +29,7 @@ public class OutlineSelection : MonoBehaviour
             highlight = null;
         }
         Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-        if (!EventSystem.current.IsPointerOverGameObject() && Physics.Raycast(ray, out raycastHit)) //Make sure you have EventSystem in the hierarchy before using EventSystem
+        if (!EventSystem.current.IsPointerOverGameObject() && Physics.Raycast(ray, out raycastHit, Mathf.Infinity, 31, QueryTriggerInteraction.Ignore)) //Make sure you have EventSystem in the hierarchy before using EventSystem
         {
             highlight = raycastHit.transform;
             if (highlight.CompareTag("Selectable") && highlight != selection)
@@ -92,32 +91,18 @@ public class OutlineSelection : MonoBehaviour
     {
         if (selection == null)
         {
-            upgradeSellPanel.SetActive(false);
+            towerPanel.SetActive(false);
             return;
         }
 
         GameObject tower = selection.gameObject;
-        TextMeshProUGUI text = upgradeSellPanel.GetComponentInChildren<TextMeshProUGUI>();
+        TextMeshProUGUI text = towerPanel.GetComponentInChildren<TextMeshProUGUI>();
         text.SetText(tower.name);
-        
-        Transform upRow1 = upgradeSellPanel.transform.GetChild(2).GetChild(0);
-        Transform upRow2 = upgradeSellPanel.transform.GetChild(2).GetChild(1);
-        Transform upRow3 = upgradeSellPanel.transform.GetChild(2).GetChild(2);
-        int sellPrice;
-
-
-        if (tower.name == "AOE Tower" || tower.name == "Fast Tower" || tower.name == "Slow Tower") {
-            upRow1.GetChild(0).GetComponent<TextMeshProUGUI>().SetText("Damage");
-            upRow2.GetChild(0).GetComponent<TextMeshProUGUI>().SetText("Speed");
-            upRow3.GetChild(0).GetComponent<TextMeshProUGUI>().SetText("Range");
-            //upRow1.GetChild(1).GetComponent<TextMeshProUGUI>().SetText("Lvl. " + tower.getDamageLevel() + "/5");
-        }
-
-        upgradeSellPanel.SetActive(true);
+        towerPanel.SetActive(true);
     }
 
     public void DisableTowerPanel()
     {
-        upgradeSellPanel.SetActive(false);
+        towerPanel.SetActive(false);
     }
 }

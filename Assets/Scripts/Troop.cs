@@ -36,31 +36,13 @@ public class Troop : MonoBehaviour, IComparable<Troop>
         return 0; //same priority
     }
 
-    //Ben's quick damage code
-
-    [SerializeField] int hp = 100;
-
-    public int GetHealth() {
-        return hp;
-    }
-
-    //returns boolean: troop died 
-    public int SetHealth(int new_health) {
-        hp = new_health;
-        if(hp <= 0) return 1; //dead
-        return 0; //alive
-    }
-
-    //returns boolean: troop died
-    public int DamageTroop(int damage) {
-        return SetHealth(hp - damage);
-    }
-
     // Justin's code for troop movement
-    public float speed;
+    public float speed = 1.0f;
     private Waypoints path;
     private int waypointIndex = 0;
+
     void Start(){
+        original_speed = speed;
         path = GameObject.FindGameObjectWithTag("Waypoints").GetComponent<Waypoints>();
     }
     
@@ -81,5 +63,43 @@ public class Troop : MonoBehaviour, IComparable<Troop>
     }
 
 
-}
+    //Ben's quick damage code
 
+    [SerializeField] int hp = 100;
+    //boolean for status
+    bool slowed = false;
+    float original_speed;
+
+    public int GetHealth() {
+        return hp;
+    }
+
+    //returns boolean: troop died 
+    public bool SetHealth(int new_health) {
+        hp = new_health;
+        if(hp <= 0) return true; //dead
+        return false; //alive
+    }
+
+    //returns boolean: troop died
+    public bool DamageTroop(int damage) {
+        return SetHealth(hp - damage);
+    }
+
+    public bool isSlowed() {
+        return slowed;
+    }
+
+    public float InflictSlow(float slow_factor) {
+        speed = speed * slow_factor;
+        slowed = true;
+        return slow_factor;
+    }
+
+    public float ReturnSpeed() {
+        speed = original_speed;
+        slowed = false;
+        return speed;
+    }
+
+}

@@ -4,15 +4,18 @@ using UnityEngine;
 
 public  interface IUpgradable {
     
+
+    //upgrades return cost
+
     //default damage
-public void Upgrade1(int upgrade_val);
+public int Upgrade1(int upgrade_val);
 public string Upgrade1Type();
 
     //default cooldown
-public void Upgrade2(double upgrade_val);
+public int Upgrade2(double upgrade_val);
 public string Upgrade2Type();
 
     //default range
-public void Upgrade3(float upgrade_val);
+public int Upgrade3(float upgrade_val);
 public string Upgrade3Type();
 }
