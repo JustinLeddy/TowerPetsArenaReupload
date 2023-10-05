@@ -10,4 +10,6 @@ public class PlayerVariables : MonoBehaviour
 {
     [SerializeField]
     public int resources { get; set; } = 300;
+    public int health {get; set; } = 100;
+
 }
