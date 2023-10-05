@@ -108,7 +108,7 @@ public class Tower : MonoBehaviour, IUpgradable, ISupportable
         if (damageUpgradeLevel < 5)
         {
             damageUpgradeLevel++;
-            damage += (int)(damage * increase_damage_factor * damageUpgradeLevel); //each subsequent level is a higher percentage change
+            damage_value += (int)(damage_value * increase_damage_factor * damageUpgradeLevel); //each subsequent level is a higher percentage change
             upCost = damageUpgradeLevel * 50;
             cost += upCost;
         }
@@ -136,7 +136,7 @@ public class Tower : MonoBehaviour, IUpgradable, ISupportable
         if (speedUpgradeLevel < 5)
         {
             speedUpgradeLevel++;
-            attackCooldown -= (attackCooldown * increase_speed_factor * speedUpgradeLevel);
+            delay_value -= (delay_value * increase_speed_factor * speedUpgradeLevel);
             upCost += speedUpgradeLevel * 50;
             cost += upCost;
         }

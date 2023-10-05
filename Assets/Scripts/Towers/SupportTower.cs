@@ -26,11 +26,19 @@ public class SupportTower : MonoBehaviour
         }
     }
 
+
+    public void RemoveSupport() {
+        foreach (ISupportable tower in support_list) {
+            tower.LoseSupport();
+            support_list.Remove(tower);
+        }
+    }
+/**
     private void OnDestroy() {
         foreach (ISupportable tower in support_list) {
             tower.LoseSupport();
             support_list.Remove(tower);
         }
     }
-    
+*/
 }

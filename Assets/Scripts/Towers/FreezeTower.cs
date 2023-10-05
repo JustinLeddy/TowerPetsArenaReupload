@@ -29,7 +29,7 @@ public string Upgrade1Type(){
     public int rangeUpgradeLevel = 0;
  
 public int Upgrade1(int upgrade_val) {
-
+    return 0;
 }
 public string Upgrade1Type() {
     return null;
@@ -75,7 +75,7 @@ public string Upgrade3Type(){
 public void SetRange(float new_range) {
     CapsuleCollider capsule = GetComponent<CapsuleCollider>();
     capsule.radius = new_range;
-    range = new_range
+    range = new_range;
 }
 
 //Targeting feature        
