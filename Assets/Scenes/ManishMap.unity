@@ -4656,6 +4656,7 @@ MonoBehaviour:
   m_ContentContainer: {fileID: 1938646383}
   m_ItemPrefab: {fileID: 5846724173225243463, guid: 68567807326fc0246ae376719b178a56, type: 3}
   troopName: Pig
+  playerVariables: {fileID: 3990117130663016922, guid: 0d6c2fc06f110944aaa2617cbf029682, type: 3}
 --- !u!1 &1463700072
 GameObject:
   m_ObjectHideFlags: 0
@@ -4978,6 +4979,7 @@ MonoBehaviour:
   m_ContentContainer: {fileID: 1938646383}
   m_ItemPrefab: {fileID: 5846724173225243463, guid: 68567807326fc0246ae376719b178a56, type: 3}
   troopName: Cow
+  playerVariables: {fileID: 3990117130663016922, guid: 0d6c2fc06f110944aaa2617cbf029682, type: 3}
 --- !u!1 &1506988518
 GameObject:
   m_ObjectHideFlags: 0
@@ -6845,7 +6847,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -120.45001, y: -1.9997711}
+  m_AnchoredPosition: {x: -120.45001, y: -1.9997559}
   m_SizeDelta: {x: 1498.87, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2128688392
