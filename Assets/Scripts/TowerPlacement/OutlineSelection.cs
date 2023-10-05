@@ -110,7 +110,7 @@ public class OutlineSelection : MonoBehaviour
             upRow1.GetChild(0).GetComponent<TextMeshProUGUI>().SetText("Damage");
             upRow2.GetChild(0).GetComponent<TextMeshProUGUI>().SetText("Speed");
             upRow3.GetChild(0).GetComponent<TextMeshProUGUI>().SetText("Range");
-            upRow1.GetChild(1).GetComponent<TextMeshProUGUI>().SetText("Lvl. " + tower.getDamageLevel() + "/5");
+            //upRow1.GetChild(1).GetComponent<TextMeshProUGUI>().SetText("Lvl. " + tower.getDamageLevel() + "/5");
         }
 
         upgradeSellPanel.SetActive(true);
