@@ -1,9 +1,62 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
-public class Troop : MonoBehaviour
+//MonoBehaviour to attach to Troop objects, but complicated(though hopefully easier to relate back to game)
+public class Troop : MonoBehaviour, IComparable<Troop>
 {
+
+	//Ben's code to be targetable
+
+    //In case script is different from object
+    public Troop GetTroop() {
+        print("getting troop");
+        return this;
+    } 
+
+
+    //Below if all troop done in this class
+
+     int target_priority = 0;
+
+    public int getPriority() {
+        return target_priority;
+    }
+
+
+    public int CompareTo(Troop other) {
+
+        if(other == null) return 1; // higher priority than nothing
+
+        if(other.target_priority > target_priority) return -1; //lower priority than large number
+
+        if(other.target_priority < target_priority) return 1; //this is larger
+
+        return 0; //same priority
+    }
+
+    //Ben's quick damage code
+
+    [SerializeField] int hp = 100;
+
+    public int GetHealth() {
+        return hp;
+    }
+
+    //returns boolean: troop died 
+    public int SetHealth(int new_health) {
+        hp = new_health;
+        if(hp <= 0) return 1; //dead
+        return 0; //alive
+    }
+
+    //returns boolean: troop died
+    public int DamageTroop(int damage) {
+        return SetHealth(hp - damage);
+    }
+
+    // Justin's code for troop movement
     public float speed;
     private Waypoints path;
     private int waypointIndex = 0;
@@ -29,3 +82,4 @@ public class Troop : MonoBehaviour
 
 
 }
+
