@@ -50,7 +50,7 @@ public class BattleHandler : MonoBehaviour
         else
         {
             battling = false;
-            remainingArmy = playerVariables.playerArmy;
+            remainingArmy = (ArrayList)playerVariables.playerArmy.Clone();
         }
     }
 }
