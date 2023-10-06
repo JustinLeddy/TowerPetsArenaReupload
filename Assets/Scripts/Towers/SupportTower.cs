@@ -11,10 +11,14 @@ public class SupportTower : MonoBehaviour
     private void OnTriggerEnter(Collider other) {
         if(other.CompareTag("Tower")) {
             print("TowerFound");
-            ISupportable tower = other.gameObject.GetComponent<ISupportable>();
-            print(tower);
-            tower.ReceiveSupport(level);
-            support_list.Add(tower);
+            try {
+                ISupportable tower = other.gameObject.GetComponent<ISupportable>();
+                print(tower);
+                tower.ReceiveSupport(level);
+                support_list.Add(tower);
+            } catch {
+                print("missing support");
+            }
         }
     }
 
