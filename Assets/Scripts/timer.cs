@@ -105,11 +105,36 @@ public class timer : MonoBehaviour
                     o.SetActive(false);
                 }
             }
+            PhaseTriggers(); //trigger events on phase change
         }
     }
 
     public string GetPhase()
     {
         return phaseText.ToString();
+    }
+
+    public void PhaseTriggers() {
+        print("phase trigger function");
+        //print(phaseText.text);
+        //print(phases[0]);
+        //building - prev battle
+        if(phaseText.text.Equals(phases[0])) {
+            //print("IN CALL PHASE");
+            try {
+                PlayerVariables player = GameObject.FindGameObjectsWithTag("Player")[0].GetComponent<PlayerVariables>();
+                player.CollectResourcesFromTowers();
+            } catch {
+                print("problem w/ getting player - phase action");
+            }
+        }
+        //training - prev build
+        if(phaseText.text.Equals(phases[1])) {
+            
+        }
+        //battle - prev train
+        if(phaseText.text.Equals(phases[2])) {
+            
+        }
     }
 }
