@@ -116,11 +116,11 @@ public class timer : MonoBehaviour
 
     public void PhaseTriggers() {
         print("phase trigger function");
-        print(phaseText.text);
-        print(phases[0]);
+        //print(phaseText.text);
+        //print(phases[0]);
         //building - prev battle
         if(phaseText.text.Equals(phases[0])) {
-            print("IN CALL PHASE");
+            //print("IN CALL PHASE");
             try {
                 PlayerVariables player = GameObject.FindGameObjectsWithTag("Player")[0].GetComponent<PlayerVariables>();
                 player.CollectResourcesFromTowers();
