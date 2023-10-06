@@ -9,6 +9,7 @@ public class AddTroopToArmy : MonoBehaviour
     [SerializeField] private Transform m_ContentContainer;
     [SerializeField] private GameObject m_ItemPrefab;
     [SerializeField] private string troopName;
+    [SerializeField] private int troopCost;
     [SerializeField] public PlayerVariables playerVariables;
 
     void Update()
@@ -25,5 +26,6 @@ public class AddTroopToArmy : MonoBehaviour
         //reset the item's scale -- this can get munged with UI prefabs
         item_go.transform.localScale = Vector2.one;
         playerVariables.playerArmy.Add(item_go);
+
     }
 }

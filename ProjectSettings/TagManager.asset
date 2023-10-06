@@ -3,22 +3,12 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags:
-  - Tower
-  - Troop
-  - Training
-  - Building
-  - Selectable
-  - PathToPlayer
-<<<<<<< HEAD
-  - PathToEnemy
-=======
->>>>>>> main
+  tags: []
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - Placement
+  - 
   - Water
   - UI
   - 
