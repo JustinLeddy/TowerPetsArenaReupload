@@ -7,9 +7,9 @@ TagManager:
   - Tower
   - Troop
   - Training
-  - Waypoints
   - Building
   - Selectable
+  - PathToPlayer
   layers:
   - Default
   - TransparentFX

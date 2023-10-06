@@ -2700,6 +2700,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Troop
       objectReference: {fileID: 0}
+    - target: {fileID: 2963093806203661351, guid: cac28ff40d005ca4ba596b70d003de5f, type: 3}
+      propertyPath: playerVariables
+      value: 
+      objectReference: {fileID: 1195806823}
     - target: {fileID: 2963093806203661355, guid: cac28ff40d005ca4ba596b70d003de5f, type: 3}
       propertyPath: m_RootOrder
       value: 1
@@ -3261,7 +3265,7 @@ GameObject:
   - component: {fileID: 1247434774}
   m_Layer: 0
   m_Name: Waypoints
-  m_TagString: Waypoints
+  m_TagString: PathToPlayer
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6845,7 +6849,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -120.45001, y: -1.9997711}
+  m_AnchoredPosition: {x: -120.45001, y: -1.9997559}
   m_SizeDelta: {x: 1498.87, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2128688392
