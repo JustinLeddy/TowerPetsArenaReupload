@@ -96,6 +96,7 @@ public class timer : MonoBehaviour
             //if we are now in the battle phase
             else if (timerStarted % 3 == 2)
             {
+                //set the phase text
                 foreach (GameObject o in GameObject.FindGameObjectsWithTag("Training"))
                 {
                     o.SetActive(false);
@@ -108,8 +109,8 @@ public class timer : MonoBehaviour
         }
     }
 
-    public string GetPhase()
+    public int GetPhase()
     {
-        return phaseText.ToString();
+        return timerStarted % 3;
     }
 }

@@ -13,6 +13,7 @@ public class Troop : MonoBehaviour, IComparable<Troop>
     //Troop Fields
     [SerializeField] int hp = 100;
     public int attackDamage = 1;
+    public int cost = 10;
 
 
     //Movement Fields
@@ -146,6 +147,4 @@ public class Troop : MonoBehaviour, IComparable<Troop>
         }
     }
 
-
-    
 }

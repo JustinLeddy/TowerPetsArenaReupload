@@ -13,7 +13,7 @@ public class PlayerVariables : MonoBehaviour
     [SerializeField]
     public int resources { get; set; } = 300;
     [SerializeField]
-    public int health  = 100;
+    public int health {get; set;} = 100;
 
 
     [SerializeField]
@@ -22,6 +22,12 @@ public class PlayerVariables : MonoBehaviour
     public void AddResources(int amount)
     {
         resources += amount;
+        goldCounter.GetComponentInChildren<GoldCounter>().UpdateDisplay();
+    }
+
+    public void SubtractResources(int amount)
+    {
+        resources -= amount;
         goldCounter.GetComponentInChildren<GoldCounter>().UpdateDisplay();
     }
 }
