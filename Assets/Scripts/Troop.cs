@@ -100,7 +100,6 @@ public class Troop : MonoBehaviour, IComparable<Troop>
 
     //disables damage display
     public void DisableDamageDisplay() {
-        GameObject damage_display = this.gameObject.transform.GetChild(0).gameObject;
         damage_display.GetComponent<MeshRenderer>().enabled=false;
     }
   
@@ -108,7 +107,7 @@ public class Troop : MonoBehaviour, IComparable<Troop>
 
     //A
     void Start(){
-        //damage_display = this.gameObject.transform.GetChild(0).gameObject;
+        damage_display = this.gameObject.transform.GetChild(0).gameObject;
         //print("Damage Display:");
         //print(damage_display);
         original_speed = speed;
