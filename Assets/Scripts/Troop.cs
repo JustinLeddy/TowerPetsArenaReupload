@@ -24,7 +24,9 @@ public class Troop : MonoBehaviour, IComparable<Troop>
     GameObject damage_display; 
     int target_priority = 0;
     private float show_damaged_time_start = -0.4f; 
+    private float show_death_time_start = 0.0f;
     [SerializeField] float damage_display_duration = .35f; 
+    [SerializeField] float death_display_duration = 3.2f;
 
     //Status Fields
     bool slowed = false;
@@ -53,8 +55,10 @@ public class Troop : MonoBehaviour, IComparable<Troop>
     //returns boolean: troop died
     public bool SetHealth(int new_health) {
         hp = new_health;
-        if(hp <= 0) return true; //dead
-        //ShowTheDamage();
+        if(hp <= 0){ 
+            TroopDeath(1.5f);
+            return true; //dead
+        }
         return false; //alive
     }
 
@@ -75,7 +79,9 @@ public class Troop : MonoBehaviour, IComparable<Troop>
 
     //returns boolean: troop died
     public bool DamageTroop(int damage) {
-        return SetHealth(hp - damage);
+        bool died = SetHealth(hp - damage);
+        if(!died) ShowTheDamage();
+        return died;
     }
 
     //slows the speed of the troop by specified factor
@@ -94,20 +100,34 @@ public class Troop : MonoBehaviour, IComparable<Troop>
 
     //Damage affecting visuals and movement
     public void ShowTheDamage() {
-        damage_display.GetComponent<MeshRenderer>().enabled=true;
+        print("damage shown");
+        damage_display.GetComponent<Renderer>().enabled=true;
         show_damaged_time_start = Time.time;
     }
 
     //disables damage display
     public void DisableDamageDisplay() {
-        damage_display.GetComponent<MeshRenderer>().enabled=false;
+        damage_display.GetComponent<Renderer>().enabled=false;
     }
   
-    
+    public void TroopDeath(float launch_factor) {
+        print("Dead troop");
+        InflictSlow(0);
+        this.gameObject.GetComponent<Rigidbody>().AddForce(0, launch_factor * 2, 0, ForceMode.Impulse);
+        show_death_time_start = Time.time;//set time for cleanup
+    }
+
+    public void RemoveDead() {
+        if (GetHealth() < 0){
+            this.gameObject.transform.position = new Vector3(500, 500, 500); //Warp dead troop
+            print("cleanup");   
+        }
+    }
 
     //A
     void Start(){
         damage_display = this.gameObject.transform.GetChild(0).gameObject;
+        damage_display.GetComponent<Renderer>().enabled=false;
         //print("Damage Display:");
         //print(damage_display);
         original_speed = speed;
@@ -135,7 +155,10 @@ public class Troop : MonoBehaviour, IComparable<Troop>
         
         //reset damage_shown to neutral state
         if (Time.time >= show_damaged_time_start + damage_display_duration) {
-            //DisableDamageDisplay();
+            DisableDamageDisplay();
+        }
+        if (Time.time >= show_death_time_start + death_display_duration) {
+            RemoveDead();
         }
     }
 
