@@ -66,7 +66,7 @@ MonoBehaviour:
   increase_effect_factor: 0.8
   increase_range_factor: 0.5
   damageUpgradeLevel: 0
-  speedUpgradeLevel: 0
+  effectUpgradeLevel: 0
   rangeUpgradeLevel: 0
 --- !u!54 &6594661989129121353
 Rigidbody:
@@ -108,7 +108,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7270723306904384518}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.93, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -179,7 +179,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 8f336cf9283dfcc4ea1369b30eb0b925, type: 2}
+  - {fileID: 2100000, guid: 39803c10d7d4bdd449925fdca551d0fa, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

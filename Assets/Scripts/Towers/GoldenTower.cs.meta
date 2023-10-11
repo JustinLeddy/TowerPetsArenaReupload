@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 7ed642b44e975d947a6ee26f883daff2
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - ResourceTextPrefab: {fileID: 9172074192230008799, guid: 7e9dee44cbc1fa1458784ec281f81d3e, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

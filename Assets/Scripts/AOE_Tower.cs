@@ -96,7 +96,7 @@ private bool IsWithin2DRadius(Vector3 center, Vector3 point, float radius)
         if (speedUpgradeLevel < 5)
         {
             speedUpgradeLevel++;
-            attackCooldown -= (attackCooldown * 0.05f * speedUpgradeLevel);
+            attackCooldown -= (attackCooldown * 0.5f * speedUpgradeLevel);
             upCost += speedUpgradeLevel * 50;
             cost += upCost;
         }

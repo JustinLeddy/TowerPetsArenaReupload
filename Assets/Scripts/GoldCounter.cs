@@ -8,9 +8,8 @@ public class GoldCounter : MonoBehaviour
 
     private void Start()
     {
-        UpdateDisplay();    
+        UpdateDisplay();
     }
-
     public void UpdateDisplay()
     {
         TMPro.TMP_Text tMPro = GetComponent<TMPro.TMP_Text>();

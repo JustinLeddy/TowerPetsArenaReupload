@@ -38,3 +38,18 @@ MonoBehaviour:
     <Size>k__BackingField: {x: 1, y: 2}
     <Prefab>k__BackingField: {fileID: 7341741297561178988, guid: 16d09fb539b84154fb2ec2daedfa5d92, type: 3}
     <Cost>k__BackingField: 120
+  - <Name>k__BackingField: Resource
+    <ID>k__BackingField: 5
+    <Size>k__BackingField: {x: 1, y: 1}
+    <Prefab>k__BackingField: {fileID: 4198298045407143479, guid: a40ebf535d9a7e245ab5fe851b9e026e, type: 3}
+    <Cost>k__BackingField: 150
+  - <Name>k__BackingField: Freeze
+    <ID>k__BackingField: 6
+    <Size>k__BackingField: {x: 1, y: 1}
+    <Prefab>k__BackingField: {fileID: 7270723306904384518, guid: 8394fe9f357d92d43bd6e211d7ba01c1, type: 3}
+    <Cost>k__BackingField: 150
+  - <Name>k__BackingField: Support
+    <ID>k__BackingField: 7
+    <Size>k__BackingField: {x: 1, y: 1}
+    <Prefab>k__BackingField: {fileID: 375647493096707354, guid: 17273d3485e91824e8198b56df64fd57, type: 3}
+    <Cost>k__BackingField: 150
