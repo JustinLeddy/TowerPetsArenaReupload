@@ -21,6 +21,10 @@ public class ReorderTroops : MonoBehaviour
             {
                 moveTroopDown();
             }
+            if (Input.GetKeyDown(KeyCode.Delete) || Input.GetKeyDown(KeyCode.Backspace))
+            {
+                sellTroop();
+            }
         }
     }
     public void troopSelected()
@@ -35,6 +39,11 @@ public class ReorderTroops : MonoBehaviour
             selected = true;
             this.gameObject.GetComponent<Image>().color = Color.magenta;
         }
+    }
+    public void sellTroop()
+    {
+        playerVariables.playerArmy.RemoveAt(this.gameObject.transform.GetSiblingIndex());
+        Destroy(this.gameObject);
     }
     public void moveTroopUp()
     {
