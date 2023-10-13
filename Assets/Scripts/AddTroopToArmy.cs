@@ -12,6 +12,7 @@ public class AddTroopToArmy : MonoBehaviour
     [SerializeField] private int troopCost;
     [SerializeField] public PlayerVariables playerVariables;
 
+
     void Update()
     {
     }

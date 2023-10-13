@@ -66,6 +66,13 @@ MonoBehaviour:
   damage_support_buff: 250
   cooldown_support_reduction_factor: 0.5
   range_support_multiplier: 1
+  cost: 100
+  increase_damage_factor: 0.5
+  increase_speed_factor: 0.8
+  increase_range_factor: 0.5
+  damageUpgradeLevel: 0
+  speedUpgradeLevel: 0
+  rangeUpgradeLevel: 0
 --- !u!54 &8355081321684085772
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -190,7 +197,7 @@ GameObject:
   - component: {fileID: 7173466352601087321}
   m_Layer: 0
   m_Name: Slow Tower
-  m_TagString: Untagged
+  m_TagString: Selectable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

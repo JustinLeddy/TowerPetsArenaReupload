@@ -1879,6 +1879,111 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 555915780}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &591921910
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -2868007326676990528, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: resource
+      value: 
+      objectReference: {fileID: 1195806823}
+    - target: {fileID: 5496883235826529187, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496883235826529187, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496883235826529187, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_RootOrder
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496883235826529187, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496883235826529187, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496883235826529187, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496883235826529187, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496883235826529187, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 483.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496883235826529187, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 66
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496883235826529187, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496883235826529187, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496883235826529187, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496883235826529187, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496883235826529187, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496883235826529187, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496883235826529187, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496883235826529187, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496883235826529187, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -38.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496883235826529187, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496883235826529187, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496883235826529187, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5846724173225243463, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_Name
+      value: ArmyUnitTemplate
+      objectReference: {fileID: 0}
+    - target: {fileID: 5846724173225243463, guid: 68567807326fc0246ae376719b178a56, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 68567807326fc0246ae376719b178a56, type: 3}
 --- !u!1 &594140481
 GameObject:
   m_ObjectHideFlags: 0
@@ -4233,6 +4338,11 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!1 &1333864394 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5846724173225243463, guid: 68567807326fc0246ae376719b178a56, type: 3}
+  m_PrefabInstance: {fileID: 591921910}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1352368772
 GameObject:
   m_ObjectHideFlags: 0
@@ -4961,7 +5071,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_ContentContainer: {fileID: 1938646383}
-  m_ItemPrefab: {fileID: 5846724173225243463, guid: 68567807326fc0246ae376719b178a56, type: 3}
+  m_ItemPrefab: {fileID: 1333864394}
   troopName: Pig
   troopCost: 20
   playerVariables: {fileID: 3990117130663016922, guid: 0d6c2fc06f110944aaa2617cbf029682, type: 3}
@@ -5285,7 +5395,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_ContentContainer: {fileID: 1938646383}
-  m_ItemPrefab: {fileID: 5846724173225243463, guid: 68567807326fc0246ae376719b178a56, type: 3}
+  m_ItemPrefab: {fileID: 1333864394}
   troopName: Cow
   troopCost: 15
   playerVariables: {fileID: 3990117130663016922, guid: 0d6c2fc06f110944aaa2617cbf029682, type: 3}
@@ -6648,7 +6758,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d231bdb3864524d4487b2a591517e3d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  startTime: 100
+  startTime: 5
   timerText: {fileID: 687855604}
   phaseText: {fileID: 615577864}
   outlineSelection: {fileID: 0}
