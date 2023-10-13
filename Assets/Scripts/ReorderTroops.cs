@@ -2,13 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class ReorderTroops : MonoBehaviour
 {
     [SerializeField] public PlayerVariables playerVariables;
-    [SerializeField] public PlayerVariables resource;
     private bool selected = false;
     void Update()
     {
@@ -43,7 +43,7 @@ public class ReorderTroops : MonoBehaviour
     }
     public void sellTroop()
     {
-        resource.AddResources(15);
+        playerVariables.AddResources((int)Variables.Object(this.gameObject).Get("Cost"));
         playerVariables.playerArmy.RemoveAt(this.gameObject.transform.GetSiblingIndex());
         Destroy(this.gameObject);
     }
