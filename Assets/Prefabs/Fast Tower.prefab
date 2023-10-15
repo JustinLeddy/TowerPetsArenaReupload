@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3471374243867663541}
   m_Layer: 0
   m_Name: Fast Tower
-  m_TagString: Untagged
+  m_TagString: Selectable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -196,6 +196,13 @@ MonoBehaviour:
   damage_support_buff: 250
   cooldown_support_reduction_factor: 0.5
   range_support_multiplier: 1
+  cost: 100
+  increase_damage_factor: 0.5
+  increase_speed_factor: 0.8
+  increase_range_factor: 0.5
+  damageUpgradeLevel: 0
+  speedUpgradeLevel: 0
+  rangeUpgradeLevel: 0
 --- !u!54 &8532797304043735395
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -42,6 +43,7 @@ public class ReorderTroops : MonoBehaviour
     }
     public void sellTroop()
     {
+        playerVariables.AddResources((int)Variables.Object(this.gameObject).Get("Cost"));
         playerVariables.playerArmy.RemoveAt(this.gameObject.transform.GetSiblingIndex());
         Destroy(this.gameObject);
     }
