@@ -44,6 +44,8 @@ public class BattleHandler : MonoBehaviour
                     Instantiate(pigTroop);
                 }
                 remainingArmy.RemoveAt(0);
+                playerVariables.playerArmy.RemoveAt(0);
+                Destroy(g);
             }
 
         }
