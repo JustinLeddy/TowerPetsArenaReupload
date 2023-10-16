@@ -62,7 +62,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a8cbe309b495a7a4f8af5325a85caee5, type: 2}
+  - {fileID: 2100000, guid: 0a0d5de46a1767347b751c406ad8e1fd, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -177,3 +177,10 @@ MonoBehaviour:
   resource_gain: 80
   ResourceTextPrefab: {fileID: 0}
   mainCamera: {fileID: 0}
+  cost: 100
+  income_increase: 50
+  increase_effect_factor: 0.8
+  increase_range_factor: 0.5
+  incomeUpgradeLevel: 0
+  effectUpgradeLevel: 0
+  rangeUpgradeLevel: 0
