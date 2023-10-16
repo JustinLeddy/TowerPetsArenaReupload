@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 
-public class GoldenTower : MonoBehaviour, IEffectTrigger
+public class GoldenTower : MonoBehaviour, IEffectTrigger, IUpgradable
 {
 
     PlayerVariables player; 
@@ -43,4 +43,70 @@ public class GoldenTower : MonoBehaviour, IEffectTrigger
     {
         
     }
+
+     //fields for Upgrades
+    [SerializeField] int cost = 100;
+    [SerializeField] int income_increase = 50;
+    [SerializeField] float increase_effect_factor = .8f;
+    [SerializeField] float increase_range_factor = .5f;
+
+    public int incomeUpgradeLevel = 0;
+    public int effectUpgradeLevel = 0;
+    public int rangeUpgradeLevel = 0;
+    
+    public int Upgrade1(int upgrade_val) {
+        int upCost = 0;
+            if (incomeUpgradeLevel < 5)
+            {
+                incomeUpgradeLevel++;
+                resource_gain += income_increase;
+                upCost += incomeUpgradeLevel * 50;
+                cost += upCost;
+            }
+            return upCost;
+    }
+    public string Upgrade1Type() {
+        return "amount increase";
+    }
+    public int NextUpgrade1Cost(){
+        return (incomeUpgradeLevel+1) * 50;
+    }
+    public int Upgrade1Level() {
+        return incomeUpgradeLevel;
+    }
+
+        ///Could make additional income times as an upgrade
+    public int Upgrade2(double upgrade_val){
+        return 0;
+    }
+    public string Upgrade2Type(){
+        return "";
+    }
+    public int NextUpgrade2Cost(){
+        return -1;
+    }
+    public int Upgrade2Level() {
+        return -1;    
+    }
+
+        //Could add random bonus as an upgrade
+    public int Upgrade3(float upgrade_val){
+        return 0;
+    }
+    public string Upgrade3Type(){
+        return "";
+    }
+    public int NextUpgrade3Cost(){
+        return -1;
+    }
+    public int Upgrade3Level() {
+        return -1;    
+    }
+
+    
+public int getSellValue() {
+    return cost;
+}
+
+
 }
