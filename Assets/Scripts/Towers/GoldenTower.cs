@@ -18,7 +18,7 @@ public class GoldenTower : MonoBehaviour, IEffectTrigger, IUpgradable
     //call at correct phase transition - Store all GoldenTowers a player owns to do this
     public void effect(){
          //ToDo: add resource
-        player.AddResources(resource_gain);
+        
 
          // Instantiate the text object above the tower
        /*  Vector3 screenPoint = mainCamera.WorldToScreenPoint(transform.position);
@@ -36,6 +36,8 @@ public class GoldenTower : MonoBehaviour, IEffectTrigger, IUpgradable
     {
         player = GameObject.FindGameObjectsWithTag("Player")[0].GetComponent<PlayerVariables>();
         player.Add_Resource_Tower(this);
+        player.income += resource_gain;
+        player.UpdateIncome();
     }
 
     // Update is called once per frame
