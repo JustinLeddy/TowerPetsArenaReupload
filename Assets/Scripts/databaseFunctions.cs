@@ -27,6 +27,10 @@ public class databaseFunctions : MonoBehaviour
         StartCoroutine(createUser("gamer1", "pass1"));
         StartCoroutine(createUser("gamer2", "pass2"));
     }
+    public void testDeleteUser()
+    {
+        StartCoroutine(deleteUser("gamer1"));
+    }
     public void testAddFriend()
     {
         StartCoroutine(addFriend("gamer1", "gamer2"));
@@ -60,6 +64,27 @@ public class databaseFunctions : MonoBehaviour
         request.SetRequestHeader("Content-Type", "application/json");
         request.SetRequestHeader("api-key", API_KEY);
         string body = " {\"dataSource\": \"Cluster0\"," + "\"database\": \"tpa\"," + "\"collection\": \"Accounts\"," + "\"document\": {" + "\"Username\": \"" + username + "\",\"Password\": \"" + hash + "\",\"Friends\": []}" + "} ";
+        byte[] bodyRaw = Encoding.UTF8.GetBytes(body);
+        Debug.Log(body);
+        request.uploadHandler = new UploadHandlerRaw(bodyRaw);
+        request.downloadHandler = new DownloadHandlerBuffer();
+        yield return request.SendWebRequest();
+
+        if (request.isNetworkError || request.isHttpError)
+        {
+            Debug.Log(request.error);
+        }
+        else
+        {
+            Debug.Log(request.downloadHandler.text);
+        }
+    }
+    public IEnumerator deleteUser(string username)
+    {
+        UnityWebRequest request = new UnityWebRequest("https://us-east-2.aws.data.mongodb-api.com/app/data-zznfg/endpoint/data/v1/action/deleteOne", "POST");
+        request.SetRequestHeader("Content-Type", "application/json");
+        request.SetRequestHeader("api-key", API_KEY);
+        string body = " {\"dataSource\": \"Cluster0\"," + "\"database\": \"tpa\"," + "\"collection\": \"Accounts\"," + "\"filter\": {" + "\"Username\": \"" + username + "\"}" + "} ";
         byte[] bodyRaw = Encoding.UTF8.GetBytes(body);
         Debug.Log(body);
         request.uploadHandler = new UploadHandlerRaw(bodyRaw);
