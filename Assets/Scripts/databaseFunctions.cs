@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Networking;
 public class databaseFunctions : MonoBehaviour
@@ -21,6 +22,15 @@ public class databaseFunctions : MonoBehaviour
     {
         StartCoroutine(getUser("gamer1"));
     }
+    public void testCreateUser()
+    {
+        StartCoroutine(createUser("gamer1", "pass1"));
+        StartCoroutine(createUser("gamer2", "pass2"));
+    }
+    public void testAddFriend()
+    {
+        StartCoroutine(addFriend("gamer1", "gamer2"));
+    }
     public IEnumerator getUser(string username)
     {
         UnityWebRequest request = new UnityWebRequest("https://us-east-2.aws.data.mongodb-api.com/app/data-zznfg/endpoint/data/v1/action/findOne", "POST");
@@ -29,6 +39,51 @@ public class databaseFunctions : MonoBehaviour
         string body = " {\"dataSource\": \"Cluster0\"," + "\"database\": \"tpa\"," + "\"collection\": \"Accounts\"," + "\"filter\": {" + "\"Username\": \"" + username + "\" }" + "} ";
         byte[] bodyRaw = Encoding.UTF8.GetBytes(body);
         //Debug.Log(body);
+        request.uploadHandler = new UploadHandlerRaw(bodyRaw);
+        request.downloadHandler = new DownloadHandlerBuffer();
+        yield return request.SendWebRequest();
+
+        if (request.isNetworkError || request.isHttpError)
+        {
+            Debug.Log(request.error);
+        }
+        else
+        {
+            Debug.Log(request.downloadHandler.text);
+        }
+    }
+    public IEnumerator createUser(string username, string password)
+    {
+        byte[] data = System.Text.Encoding.ASCII.GetBytes(password);
+        string hash = new System.Security.Cryptography.SHA256Managed().ComputeHash(data).ToHexString();
+        UnityWebRequest request = new UnityWebRequest("https://us-east-2.aws.data.mongodb-api.com/app/data-zznfg/endpoint/data/v1/action/insertOne", "POST");
+        request.SetRequestHeader("Content-Type", "application/json");
+        request.SetRequestHeader("api-key", API_KEY);
+        string body = " {\"dataSource\": \"Cluster0\"," + "\"database\": \"tpa\"," + "\"collection\": \"Accounts\"," + "\"document\": {" + "\"Username\": \"" + username + "\",\"Password\": \"" + hash + "\",\"Friends\": []}" + "} ";
+        byte[] bodyRaw = Encoding.UTF8.GetBytes(body);
+        Debug.Log(body);
+        request.uploadHandler = new UploadHandlerRaw(bodyRaw);
+        request.downloadHandler = new DownloadHandlerBuffer();
+        yield return request.SendWebRequest();
+
+        if (request.isNetworkError || request.isHttpError)
+        {
+            Debug.Log(request.error);
+        }
+        else
+        {
+            Debug.Log(request.downloadHandler.text);
+        }
+    }
+    public IEnumerator addFriend(string username, string friendName)
+    {
+        UnityWebRequest request = new UnityWebRequest("https://us-east-2.aws.data.mongodb-api.com/app/data-zznfg/endpoint/data/v1/action/updateOne", "POST");
+        request.SetRequestHeader("Content-Type", "application/json");
+        request.SetRequestHeader("api-key", API_KEY);
+        string updateDocument = "{ \"$push\": { \"Friends\": \"" + friendName + "\"} }";
+        string body = " {\"dataSource\": \"Cluster0\"," + "\"database\": \"tpa\"," + "\"collection\": \"Accounts\"," + "\"filter\": {" + "\"Username\": \"" + username + "\" }," + "\"update\": " + updateDocument + " }";
+        byte[] bodyRaw = Encoding.UTF8.GetBytes(body);
+        Debug.Log(body);
         request.uploadHandler = new UploadHandlerRaw(bodyRaw);
         request.downloadHandler = new DownloadHandlerBuffer();
         yield return request.SendWebRequest();

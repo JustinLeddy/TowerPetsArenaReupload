@@ -996,7 +996,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 270040669}
         m_TargetAssemblyTypeName: databaseFunctions, Assembly-CSharp
-        m_MethodName: testGetUser
+        m_MethodName: testAddFriend
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
