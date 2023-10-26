@@ -26,7 +26,7 @@ public class timer : MonoBehaviour
     //References to Building Phase objects
     [SerializeField] GameObject outlineSelection;
     [SerializeField] GameObject towerPanel;
-
+    [SerializeField] public PlayerVariables playerVariables;
     // Start is called before the first frame update
     void Start()
     {
@@ -77,6 +77,9 @@ public class timer : MonoBehaviour
             //if we are now in the building phase
             else if (timerStarted % 3 == 0)
             {
+                playerVariables.AddResources(playerVariables.income);
+                playerVariables.income += (50 * (timerStarted/3)) + 50;
+                playerVariables.UpdateIncome();
                 foreach (GameObject o in buildings)
                 {
                     o.SetActive(true);
