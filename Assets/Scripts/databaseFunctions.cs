@@ -7,34 +7,11 @@ using UnityEngine.Networking;
 public class databaseFunctions : MonoBehaviour
 {
     private string API_KEY = "5K0zRX7RoKrWr0P7UtsSANqrhMbzWG1zN07atgn4nNBVQjkd8wYc8K5PtZnQIRuj";
-    // Start is called before the first frame update
-    void Start()
-    {
 
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
 
-    }
-    public void testGetUser()
-    {
-        StartCoroutine(getUser("gamer1"));
-    }
-    public void testCreateUser()
-    {
-        StartCoroutine(createUser("gamer1", "pass1"));
-        StartCoroutine(createUser("gamer2", "pass2"));
-    }
-    public void testDeleteUser()
-    {
-        StartCoroutine(deleteUser("gamer1"));
-    }
-    public void testAddFriend()
-    {
-        StartCoroutine(addFriend("gamer1", "gamer2"));
-    }
+
+
     public IEnumerator getUser(string username)
     {
         UnityWebRequest request = new UnityWebRequest("https://us-east-2.aws.data.mongodb-api.com/app/data-zznfg/endpoint/data/v1/action/findOne", "POST");
@@ -55,6 +32,10 @@ public class databaseFunctions : MonoBehaviour
         {
             Debug.Log(request.downloadHandler.text);
         }
+    }
+    public void testGetUser()
+    {
+        StartCoroutine(getUser("gamer1"));
     }
     public IEnumerator createUser(string username, string password)
     {
@@ -79,6 +60,12 @@ public class databaseFunctions : MonoBehaviour
             Debug.Log(request.downloadHandler.text);
         }
     }
+
+    public void testCreateUser()
+    {
+        StartCoroutine(createUser("gamer1", "pass1"));
+        StartCoroutine(createUser("gamer2", "pass2"));
+    }
     public IEnumerator deleteUser(string username)
     {
         UnityWebRequest request = new UnityWebRequest("https://us-east-2.aws.data.mongodb-api.com/app/data-zznfg/endpoint/data/v1/action/deleteOne", "POST");
@@ -99,6 +86,11 @@ public class databaseFunctions : MonoBehaviour
         {
             Debug.Log(request.downloadHandler.text);
         }
+    }
+
+    public void testDeleteUser()
+    {
+        StartCoroutine(deleteUser("gamer1"));
     }
     public IEnumerator addFriend(string username, string friendName)
     {
@@ -121,6 +113,64 @@ public class databaseFunctions : MonoBehaviour
         {
             Debug.Log(request.downloadHandler.text);
         }
+    }
+    public void testAddFriend()
+    {
+        StartCoroutine(addFriend("gamer1", "gamer2"));
+    }
+    public IEnumerator removeFriend(string username, string friendName)
+    {
+        UnityWebRequest request = new UnityWebRequest("https://us-east-2.aws.data.mongodb-api.com/app/data-zznfg/endpoint/data/v1/action/updateOne", "POST");
+        request.SetRequestHeader("Content-Type", "application/json");
+        request.SetRequestHeader("api-key", API_KEY);
+        string updateDocument = "{ \"$pull\": { \"Friends\": \"" + friendName + "\"} }";
+        string body = " {\"dataSource\": \"Cluster0\"," + "\"database\": \"tpa\"," + "\"collection\": \"Accounts\"," + "\"filter\": {" + "\"Username\": \"" + username + "\" }," + "\"update\": " + updateDocument + " }";
+        byte[] bodyRaw = Encoding.UTF8.GetBytes(body);
+        Debug.Log(body);
+        request.uploadHandler = new UploadHandlerRaw(bodyRaw);
+        request.downloadHandler = new DownloadHandlerBuffer();
+        yield return request.SendWebRequest();
+
+        if (request.isNetworkError || request.isHttpError)
+        {
+            Debug.Log(request.error);
+        }
+        else
+        {
+            Debug.Log(request.downloadHandler.text);
+        }
+    }
+    public void testRemoveFriend()
+    {
+        StartCoroutine(removeFriend("gamer1", "gamer2"));
+    }
+    public IEnumerator changePassword(string username, string newPass)
+    {
+        byte[] data = System.Text.Encoding.ASCII.GetBytes(newPass);
+        string hash = new System.Security.Cryptography.SHA256Managed().ComputeHash(data).ToHexString();
+        UnityWebRequest request = new UnityWebRequest("https://us-east-2.aws.data.mongodb-api.com/app/data-zznfg/endpoint/data/v1/action/updateOne", "POST");
+        request.SetRequestHeader("Content-Type", "application/json");
+        request.SetRequestHeader("api-key", API_KEY);
+        string updateDocument = "{ \"$set\": { \"Password\": \"" + hash + "\"} }";
+        string body = " {\"dataSource\": \"Cluster0\"," + "\"database\": \"tpa\"," + "\"collection\": \"Accounts\"," + "\"filter\": {" + "\"Username\": \"" + username + "\" }," + "\"update\": " + updateDocument + " }";
+        byte[] bodyRaw = Encoding.UTF8.GetBytes(body);
+        Debug.Log(body);
+        request.uploadHandler = new UploadHandlerRaw(bodyRaw);
+        request.downloadHandler = new DownloadHandlerBuffer();
+        yield return request.SendWebRequest();
+
+        if (request.isNetworkError || request.isHttpError)
+        {
+            Debug.Log(request.error);
+        }
+        else
+        {
+            Debug.Log(request.downloadHandler.text);
+        }
+    }
+    public void testChangePassword()
+    {
+        StartCoroutine(changePassword("gamer1", "newPass"));
     }
 }
 
