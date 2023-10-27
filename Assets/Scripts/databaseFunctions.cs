@@ -44,7 +44,7 @@ public class databaseFunctions : MonoBehaviour
         UnityWebRequest request = new UnityWebRequest("https://us-east-2.aws.data.mongodb-api.com/app/data-zznfg/endpoint/data/v1/action/insertOne", "POST");
         request.SetRequestHeader("Content-Type", "application/json");
         request.SetRequestHeader("api-key", API_KEY);
-        string body = " {\"dataSource\": \"Cluster0\"," + "\"database\": \"tpa\"," + "\"collection\": \"Accounts\"," + "\"document\": {" + "\"Username\": \"" + username + "\",\"Password\": \"" + hash + "\",\"Friends\": []}" + "} ";
+        string body = " {\"dataSource\": \"Cluster0\"," + "\"database\": \"tpa\"," + "\"collection\": \"Accounts\"," + "\"document\": {" + "\"Username\": \"" + username + "\",\"Password\": \"" + hash + "\",\"Friends\": [],\"Blocked\": []}" + "} ";
         byte[] bodyRaw = Encoding.UTF8.GetBytes(body);
         Debug.Log(body);
         request.uploadHandler = new UploadHandlerRaw(bodyRaw);
@@ -64,7 +64,6 @@ public class databaseFunctions : MonoBehaviour
     public void testCreateUser()
     {
         StartCoroutine(createUser("gamer1", "pass1"));
-        StartCoroutine(createUser("gamer2", "pass2"));
     }
     public IEnumerator deleteUser(string username)
     {
@@ -118,6 +117,32 @@ public class databaseFunctions : MonoBehaviour
     {
         StartCoroutine(addFriend("gamer1", "gamer2"));
     }
+    public IEnumerator addBlockedUser(string username, string blockedName)
+    {
+        UnityWebRequest request = new UnityWebRequest("https://us-east-2.aws.data.mongodb-api.com/app/data-zznfg/endpoint/data/v1/action/updateOne", "POST");
+        request.SetRequestHeader("Content-Type", "application/json");
+        request.SetRequestHeader("api-key", API_KEY);
+        string updateDocument = "{ \"$push\": { \"Blocked\": \"" + blockedName + "\"} }";
+        string body = " {\"dataSource\": \"Cluster0\"," + "\"database\": \"tpa\"," + "\"collection\": \"Accounts\"," + "\"filter\": {" + "\"Username\": \"" + username + "\" }," + "\"update\": " + updateDocument + " }";
+        byte[] bodyRaw = Encoding.UTF8.GetBytes(body);
+        Debug.Log(body);
+        request.uploadHandler = new UploadHandlerRaw(bodyRaw);
+        request.downloadHandler = new DownloadHandlerBuffer();
+        yield return request.SendWebRequest();
+
+        if (request.isNetworkError || request.isHttpError)
+        {
+            Debug.Log(request.error);
+        }
+        else
+        {
+            Debug.Log(request.downloadHandler.text);
+        }
+    }
+    public void testAddBlockedUser()
+    {
+        StartCoroutine(addBlockedUser("gamer1", "gamer2"));
+    }
     public IEnumerator removeFriend(string username, string friendName)
     {
         UnityWebRequest request = new UnityWebRequest("https://us-east-2.aws.data.mongodb-api.com/app/data-zznfg/endpoint/data/v1/action/updateOne", "POST");
@@ -143,6 +168,32 @@ public class databaseFunctions : MonoBehaviour
     public void testRemoveFriend()
     {
         StartCoroutine(removeFriend("gamer1", "gamer2"));
+    }
+    public IEnumerator removeBlockedUser(string username, string blockedName)
+    {
+        UnityWebRequest request = new UnityWebRequest("https://us-east-2.aws.data.mongodb-api.com/app/data-zznfg/endpoint/data/v1/action/updateOne", "POST");
+        request.SetRequestHeader("Content-Type", "application/json");
+        request.SetRequestHeader("api-key", API_KEY);
+        string updateDocument = "{ \"$pull\": { \"Blocked\": \"" + blockedName + "\"} }";
+        string body = " {\"dataSource\": \"Cluster0\"," + "\"database\": \"tpa\"," + "\"collection\": \"Accounts\"," + "\"filter\": {" + "\"Username\": \"" + username + "\" }," + "\"update\": " + updateDocument + " }";
+        byte[] bodyRaw = Encoding.UTF8.GetBytes(body);
+        Debug.Log(body);
+        request.uploadHandler = new UploadHandlerRaw(bodyRaw);
+        request.downloadHandler = new DownloadHandlerBuffer();
+        yield return request.SendWebRequest();
+
+        if (request.isNetworkError || request.isHttpError)
+        {
+            Debug.Log(request.error);
+        }
+        else
+        {
+            Debug.Log(request.downloadHandler.text);
+        }
+    }
+    public void testRemoveBlockedUser()
+    {
+        StartCoroutine(removeBlockedUser("gamer1", "gamer2"));
     }
     public IEnumerator changePassword(string username, string newPass)
     {
