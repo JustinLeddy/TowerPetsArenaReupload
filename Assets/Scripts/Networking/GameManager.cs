@@ -19,7 +19,7 @@ namespace Com.MyCompany.MyGame
         /// </summary>
         public override void OnLeftRoom()
         {
-            SceneManager.LoadScene("Launcher");
+            SceneManager.LoadScene("LobbyScreen");
         }
 
         public override void OnPlayerEnteredRoom(Player other)
