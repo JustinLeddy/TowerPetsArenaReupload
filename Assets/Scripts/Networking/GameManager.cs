@@ -67,7 +67,7 @@ namespace Com.MyCompany.MyGame
                 return;
             }
             Debug.LogFormat("PhotonNetwork : Loading arena : {0}", PhotonNetwork.CurrentRoom.PlayerCount);
-            PhotonNetwork.LoadLevel("Room for " + PhotonNetwork.CurrentRoom.PlayerCount);
+            PhotonNetwork.LoadLevel("LobbyScreen");
         }
 
         #endregion

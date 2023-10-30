@@ -8,10 +8,6 @@ public class databaseFunctions : MonoBehaviour
 {
     private string API_KEY = "5K0zRX7RoKrWr0P7UtsSANqrhMbzWG1zN07atgn4nNBVQjkd8wYc8K5PtZnQIRuj";
 
-
-
-
-
     public IEnumerator getUser(string username)
     {
         UnityWebRequest request = new UnityWebRequest("https://us-east-2.aws.data.mongodb-api.com/app/data-zznfg/endpoint/data/v1/action/findOne", "POST");
