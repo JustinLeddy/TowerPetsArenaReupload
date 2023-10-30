@@ -11,7 +11,7 @@ public class Tower : MonoBehaviour, IUpgradable, ISupportable
     [SerializeField] double attack_delay = 1.0f;
     [SerializeField] int damage_value = 50;
     [SerializeField] float range = 4.0f;
-
+    [SerializeField] bool detectsStealthy = false;
     //support tower fields
         //values chosen for clarity, not game 
         bool support = false;
