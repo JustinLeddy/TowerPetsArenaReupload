@@ -24,7 +24,7 @@ public class databaseFunctions : MonoBehaviour
         request.downloadHandler = new DownloadHandlerBuffer();
         yield return request.SendWebRequest();
 
-        if (request.isNetworkError || request.isHttpError)
+        if (request.result == UnityWebRequest.Result.ConnectionError || request.result == UnityWebRequest.Result.ProtocolError)
         {
             Debug.Log(request.error);
         }
@@ -51,7 +51,7 @@ public class databaseFunctions : MonoBehaviour
         request.downloadHandler = new DownloadHandlerBuffer();
         yield return request.SendWebRequest();
 
-        if (request.isNetworkError || request.isHttpError)
+        if (request.result == UnityWebRequest.Result.ConnectionError || request.result == UnityWebRequest.Result.ProtocolError)
         {
             Debug.Log(request.error);
         }
@@ -77,7 +77,7 @@ public class databaseFunctions : MonoBehaviour
         request.downloadHandler = new DownloadHandlerBuffer();
         yield return request.SendWebRequest();
 
-        if (request.isNetworkError || request.isHttpError)
+        if (request.result == UnityWebRequest.Result.ConnectionError || request.result == UnityWebRequest.Result.ProtocolError)
         {
             Debug.Log(request.error);
         }
@@ -104,7 +104,7 @@ public class databaseFunctions : MonoBehaviour
         request.downloadHandler = new DownloadHandlerBuffer();
         yield return request.SendWebRequest();
 
-        if (request.isNetworkError || request.isHttpError)
+        if (request.result == UnityWebRequest.Result.ConnectionError || request.result == UnityWebRequest.Result.ProtocolError)
         {
             Debug.Log(request.error);
         }
@@ -130,7 +130,7 @@ public class databaseFunctions : MonoBehaviour
         request.downloadHandler = new DownloadHandlerBuffer();
         yield return request.SendWebRequest();
 
-        if (request.isNetworkError || request.isHttpError)
+        if (request.result == UnityWebRequest.Result.ConnectionError || request.result == UnityWebRequest.Result.ProtocolError)
         {
             Debug.Log(request.error);
         }
@@ -156,7 +156,7 @@ public class databaseFunctions : MonoBehaviour
         request.downloadHandler = new DownloadHandlerBuffer();
         yield return request.SendWebRequest();
 
-        if (request.isNetworkError || request.isHttpError)
+        if (request.result == UnityWebRequest.Result.ConnectionError || request.result == UnityWebRequest.Result.ProtocolError)
         {
             Debug.Log(request.error);
         }
@@ -182,7 +182,7 @@ public class databaseFunctions : MonoBehaviour
         request.downloadHandler = new DownloadHandlerBuffer();
         yield return request.SendWebRequest();
 
-        if (request.isNetworkError || request.isHttpError)
+        if (request.result == UnityWebRequest.Result.ConnectionError || request.result == UnityWebRequest.Result.ProtocolError)
         {
             Debug.Log(request.error);
         }
@@ -210,7 +210,7 @@ public class databaseFunctions : MonoBehaviour
         request.downloadHandler = new DownloadHandlerBuffer();
         yield return request.SendWebRequest();
 
-        if (request.isNetworkError || request.isHttpError)
+        if (request.result == UnityWebRequest.Result.ConnectionError || request.result == UnityWebRequest.Result.ProtocolError)
         {
             Debug.Log(request.error);
         }
