@@ -14,7 +14,7 @@ public class Troop : MonoBehaviour, IComparable<Troop>
     [SerializeField] int hp = 100;
     public int attackDamage = 1;
     public int cost = 10;
-
+    private int maxhp; //set in start function to match hp
 
     //Movement Fields
     public string pathTag = "PathToPlayer";
@@ -58,7 +58,7 @@ public class Troop : MonoBehaviour, IComparable<Troop>
     public bool SetHealth(int new_health) {
         hp = new_health;
         if(hp <= 0){ 
-            TroopDeath(1.5f);
+            TroopDeath(10.5f);
             return true; //dead
         }
         return false; //alive
@@ -83,7 +83,19 @@ public class Troop : MonoBehaviour, IComparable<Troop>
     public bool DamageTroop(int damage) {
         bool died = SetHealth(hp - damage);
         if(!died) ShowTheDamage();
+        //if(died) TroopDeath();
         return died;
+    }
+
+    //returns int: resulting hp
+    public int HealTroop(int amount) {
+        int result_hp = hp + amount;
+        if(result_hp > maxhp) {
+            SetHealth(maxhp);
+            return maxhp;
+        }
+        SetHealth(result_hp);
+        return result_hp;
     }
 
     //slows the speed of the troop by specified factor
@@ -114,8 +126,8 @@ public class Troop : MonoBehaviour, IComparable<Troop>
   
     public void TroopDeath(float launch_factor) {
         print("Dead troop");
-        InflictSlow(0);
-        this.gameObject.GetComponent<Rigidbody>().AddForce(0, launch_factor * 2, 0, ForceMode.Impulse);
+        //InflictSlow(0);
+        this.gameObject.GetComponent<Rigidbody>().AddForce(launch_factor, launch_factor * 50, launch_factor, ForceMode.Impulse);
         show_death_time_start = Time.time;//set time for cleanup
     }
 
@@ -128,6 +140,7 @@ public class Troop : MonoBehaviour, IComparable<Troop>
 
     //A
     void Start(){
+        maxhp = hp;
         damage_display = this.gameObject.transform.GetChild(0).gameObject;
         damage_display.GetComponent<Renderer>().enabled=false;
         //print("Damage Display:");
