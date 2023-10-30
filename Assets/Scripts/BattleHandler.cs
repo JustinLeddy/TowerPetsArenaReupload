@@ -12,13 +12,14 @@ public class BattleHandler : MonoBehaviour
     [SerializeField] public PlayerVariables playerVariables;
     [SerializeField] public GameObject cowTroop;
     [SerializeField] public GameObject pigTroop;
+    [SerializeField] public GameObject elephantTroop;
     private ArrayList remainingArmy;
 
     private Dictionary<string, GameObject> troopTypes;
     // Start is called before the first frame update
     void Start()
     {
-        troopTypes = new Dictionary<string, GameObject>{ { "Cow", cowTroop}, { "Pig", pigTroop}   };
+        troopTypes = new Dictionary<string, GameObject> { { "Cow", cowTroop }, { "Pig", pigTroop }, { "Elephant", elephantTroop } };
     }
 
     // Update is called once per frame
@@ -42,6 +43,10 @@ public class BattleHandler : MonoBehaviour
                     Debug.Log("cow spawned");
                     Instantiate(cowTroop);
 
+                }
+                else if (g.gameObject.name.Equals("Elephant"))
+                {
+                    Instantiate(elephantTroop);
                 }
                 else
                 {
