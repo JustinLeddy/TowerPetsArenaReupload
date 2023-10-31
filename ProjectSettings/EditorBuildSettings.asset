@@ -8,4 +8,22 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/ManishMap.unity
     guid: f50a2b59222315945a48aa47bbbe2656
+  - enabled: 1
+    path: Assets/Scenes/ChangePassword.unity
+    guid: 7b02ed6860a9e4645a7834f5958b32e5
+  - enabled: 1
+    path: Assets/Scenes/UserProfile.unity
+    guid: 2b193cbe50432a244873518869deec2f
+  - enabled: 1
+    path: Assets/Scenes/DeleteAccount.unity
+    guid: 72a57be684410a54e8bdd0acc09b9948
+  - enabled: 1
+    path: Assets/Scenes/LobbyScreen.unity
+    guid: 92cfa5d4912dc214d8cac6f28dbf9143
+  - enabled: 1
+    path: Assets/Scenes/LoginScreen.unity
+    guid: 10f142dff819af74aa0218dd72a0f564
+  - enabled: 1
+    path: Assets/Scenes/FriendsList.unity
+    guid: c34ea36001acb0f4f8e62c5783d1d6d7
   m_configObjects: {}
