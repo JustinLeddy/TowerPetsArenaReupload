@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 using System;
 /*
  * 
@@ -15,12 +16,19 @@ public class PlayerVariables : MonoBehaviour
     public int resources { get; set; } = 300;
     [SerializeField]
     public int health {get; set;} = 100;
-
+    [SerializeField]
+    public int income {get; set;} = 200;
     private List<IEffectTrigger> resource_towers = new List<IEffectTrigger>();
 
     [SerializeField]
     private GameObject goldCounter;
+    [SerializeField]
+    private TMP_Text incomeCounter;
 
+    public void UpdateIncome()
+    {
+        incomeCounter.text = "" + income;
+    }
     public void AddResources(int amount)
     {
         resources += amount;
