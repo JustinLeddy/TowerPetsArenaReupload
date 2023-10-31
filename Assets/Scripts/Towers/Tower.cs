@@ -6,12 +6,11 @@ using UnityEngine;
 public class Tower : MonoBehaviour, IUpgradable, ISupportable
 {
 
-    //upgrade support
         //basic variables - different towers may have different values due to serializefield
     [SerializeField] double attack_delay = 1.0f;
     [SerializeField] int damage_value = 50;
     [SerializeField] float range = 4.0f;
-
+    [SerializeField] bool detectsStealthy = false;
     //support tower fields
         //values chosen for clarity, not game 
         bool support = false;
@@ -52,8 +51,10 @@ public class Tower : MonoBehaviour, IUpgradable, ISupportable
 
     //Remove Troops as Targets
     private void OnTriggerExit(Collider other) {
+        print("Exit Trigger");
         if(other.gameObject.CompareTag("Troop")) {
-            target_list.Remove(other.gameObject.GetComponent<Troop>().GetTroop()); //remove the exiting Troop from being targeted        
+            print("Removing troop");
+            target_list.Remove(other.gameObject.GetComponent<Troop>()); //remove the exiting Troop from being targeted        
         }
     }
 
