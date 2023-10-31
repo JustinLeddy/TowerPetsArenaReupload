@@ -51,7 +51,7 @@ public class Tower : MonoBehaviour, IUpgradable, ISupportable
 
     //Remove Troops as Targets
     private void OnTriggerExit(Collider other) {
-
+        print("Exit Trigger");
         if(other.gameObject.CompareTag("Troop")) {
             print("Removing troop");
             target_list.Remove(other.gameObject.GetComponent<Troop>()); //remove the exiting Troop from being targeted        

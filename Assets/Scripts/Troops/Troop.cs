@@ -26,7 +26,7 @@ public class Troop : MonoBehaviour, IComparable<Troop>
     GameObject damage_display; 
     int target_priority = 0;
     private float show_damaged_time_start = -0.4f; 
-    private float show_death_time_start = 0.0f;
+    private float show_death_time_start = 100.0f;
     [SerializeField] float damage_display_duration = .35f; 
     [SerializeField] float death_display_duration = 3.2f;
 
@@ -58,7 +58,7 @@ public class Troop : MonoBehaviour, IComparable<Troop>
     public bool SetHealth(int new_health) {
         hp = new_health;
         if(hp <= 0){ 
-            TroopDeath(10.5f);
+            TroopDeath(2.5f);
             return true; //dead
         }
         return false; //alive
@@ -83,7 +83,7 @@ public class Troop : MonoBehaviour, IComparable<Troop>
     public bool DamageTroop(int damage) {
         bool died = SetHealth(hp - damage);
         if(!died) ShowTheDamage();
-        //if(died) TroopDeath();
+        //if(died) TroopDeath(); (called in sethealth)
         return died;
     }
 
@@ -132,9 +132,10 @@ public class Troop : MonoBehaviour, IComparable<Troop>
     }
 
     public void RemoveDead() {
-        if (GetHealth() < 0){
-            this.gameObject.transform.position = new Vector3(500, 500, 500); //Warp dead troop
+        if (GetHealth() <= 0){
+            //this.gameObject.transform.position = new Vector3(500, 500, 500); //Warp dead troop
             print("cleanup");   
+            Destroy(gameObject); //remove object
         }
     }
 
@@ -168,9 +169,9 @@ public class Troop : MonoBehaviour, IComparable<Troop>
             }
         }
 
-        //checks if the troop's hp is at 0, if so, delete the mofo
+        //checks if the troop's hp is at 0, if so, delete the mofo  ()
         if(this.SetHealth(hp)) {
-            Destroy(gameObject);
+            //Destroy(gameObject); too soon - need to leave area before destruct to preserve integrity of targeting - place in RemoveDead()
         }
 
         //reset damage_shown to neutral state
