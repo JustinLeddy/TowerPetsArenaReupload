@@ -4,6 +4,7 @@ using Photon.Realtime;
 using UnityEngine.SceneManagement;
 
 
+
 public class Launcher : MonoBehaviourPunCallbacks
 {
     #region Private Serializable Fields
@@ -85,7 +86,7 @@ public class Launcher : MonoBehaviourPunCallbacks
 
     public override void OnConnectedToMaster()
     {
-        Debug.Log("PUN Basics Tutorial/Launcher: OnConnectedToMaster() was called by PUN");
+        Debug.Log("OnConnectedToMaster() was called by PUN");
         if(isConnecting) {
             PhotonNetwork.JoinRandomRoom();
             isConnecting = false;
@@ -94,27 +95,37 @@ public class Launcher : MonoBehaviourPunCallbacks
 
     public override void OnJoinRandomFailed(short returnCode, string message)
     {
-        Debug.Log("PUN Basics Tutorial/Launcher: OnJoinRandomFailed() was called by PUN. No random room available, so we create one.\nCalling: PhotonNetwork.CreateRoom");
+        Debug.Log("OnJoinRandomFailed() was called by PUN. No random room available, so we create one.\nCalling: PhotonNetwork.CreateRoom");
 
         // #Critical: we failed to join a random room, maybe none exists or they are all full. No worries, we create a new room.
         PhotonNetwork.CreateRoom(null, new RoomOptions { MaxPlayers = maxPlayersPerRoom });
+        
 
     }
 
     public override void OnJoinedRoom()
     {
-        Debug.Log("PUN Basics Tutorial/Launcher: OnJoinedRoom() called by PUN. Now this client is in a room.");
+        Debug.Log("OnJoinedRoom() called by PUN. Now this client is in a room.");
 
         // #Critical: We only load if we are the first player, else we rely on `PhotonNetwork.AutomaticallySyncScene` to sync our instance scene.
         if (PhotonNetwork.CurrentRoom.PlayerCount == 1)
         {
-            Debug.Log("We load the 'Room for 1' ");
+            Debug.Log("Player joined the room");
+            
+        }
+        
+    }
 
-            // #Critical
-            // Load the Room Level.
+    public override void OnPlayerEnteredRoom(Player newPlayer)
+    {
+        
+        Debug.Log("OnPlayerEnteredRoom() called by PUN. New player joined the lobby");
+
+        if(PhotonNetwork.IsMasterClient && PhotonNetwork.CurrentRoom.PlayerCount == maxPlayersPerRoom) {
             PhotonNetwork.LoadLevel("ManishMap");
         }
     }
+
 
     public override void OnDisconnected(DisconnectCause cause)
     {
