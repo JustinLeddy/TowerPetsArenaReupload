@@ -87,6 +87,7 @@ public class LobbyManager : MonoBehaviour
         if (online)
         {
             LeaveQueue();
+            launcher.Disconnect();
         }
     }
 

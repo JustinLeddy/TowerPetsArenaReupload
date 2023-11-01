@@ -80,6 +80,12 @@ public class Launcher : MonoBehaviourPunCallbacks
         }
     }
 
+    public void Disconnect()
+    {
+        Debug.Log("Called Disconnect(): client left room");
+        PhotonNetwork.LeaveRoom();
+    }
+
     #endregion
 
     #region MonoBheaviourPunCallbacks Callbacks
