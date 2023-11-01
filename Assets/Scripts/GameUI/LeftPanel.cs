@@ -1,0 +1,33 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class LeftPanel : MonoBehaviour
+{
+    // Start is called before the first frame update
+    void Start()
+    {
+        UpdateLeftBar(new string[] { "Bro1", "Bro2", "Bro3", "Bro4" }, new int[] { 0, 100, 25, 75 }, 100);
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    public void UpdateLeftBar(string[] names, int[] healthVals, int maxHealth)
+    {
+        int numOpponents = gameObject.transform.childCount;
+        for (int i = 0; i < numOpponents; i++)
+        {
+            gameObject.transform.GetChild(i).GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().SetText(names[i]);
+
+            Vector3 scale = gameObject.transform.GetChild(i).GetChild(2).GetChild(1).transform.localScale;
+            gameObject.transform.GetChild(i).GetChild(2).GetChild(1).transform.localScale= new Vector3((float) healthVals[i] / maxHealth, scale.y, scale.z);
+            
+            //DEBUG
+            print("Updated Left Bar");
+        }
+    }
+}
