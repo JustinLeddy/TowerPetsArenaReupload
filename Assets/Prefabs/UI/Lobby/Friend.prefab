@@ -66,7 +66,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: FriendUsername
+  m_text: Friend1Username
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
   m_sharedMaterial: {fileID: 2147374, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
@@ -359,3 +359,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bd2d58b95172b242901ac4f1eaf5adf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactionPanel: {fileID: 0}
+  lobbyManager: {fileID: 0}
