@@ -25,7 +25,7 @@ public class Tower : MonoBehaviour, IUpgradable, ISupportable
     private void Start()
     {
         target_list = new List<Troop>();
-
+        SetRange(range);
     }
 
     //Shoot
