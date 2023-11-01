@@ -17,4 +17,14 @@ public class LoginInputManager : MonoBehaviour
         loginUI.SetActive(true);
         signUpUI.SetActive(false);
     }
+
+    public void onClickLoginEnter()
+    {
+
+    }
+
+    public void onClickSignUpEnter()
+    {
+
+    }
 }
