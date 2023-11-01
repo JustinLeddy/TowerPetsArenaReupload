@@ -40,7 +40,7 @@ public class LoginInputManager : MonoBehaviour
     public void OnClickLogin() 
     {
         //TODO: verify username exists, then verify password
-        bool error = true;
+        bool error = false;
         if (error)
         {
             string errorText = "Error";
