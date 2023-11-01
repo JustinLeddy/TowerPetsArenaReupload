@@ -25,7 +25,7 @@ public class HealingTroop : MonoBehaviour
     
     private void Start() {
         target_list = new List<Troop>();
-
+        SetRange(range);
     }
 
     //Shoot
@@ -35,7 +35,9 @@ public class HealingTroop : MonoBehaviour
         if(delay_value > heal_delay) {
             //SetTarget(GetTarget());
             foreach(Troop ally in target_list) {
-                ally.HealTroop(heal_value); //(testing)
+                if(ally != this.gameObject) {
+                    ally.HealTroop(heal_value); //(testing)
+                }
             }
             delay_value = 0; //reset delay value
         }
@@ -58,6 +60,11 @@ public class HealingTroop : MonoBehaviour
         if(other.gameObject.CompareTag("Troop")) {
             target_list.Remove(other.gameObject.GetComponent<Troop>().GetTroop()); //remove the exiting Troop from being targeted        
         }
+    }
+
+    public void SetRange(float range) {
+        CapsuleCollider capsule = GetComponent<CapsuleCollider>();
+        capsule.radius = range;
     }
 
 }

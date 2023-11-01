@@ -157,8 +157,8 @@ MonoBehaviour:
   UserProfile: {fileID: 0}
   ChangePassword: {fileID: 0}
   DeleteAccount: {fileID: 0}
-  newPass: {fileID: 0}
-  reNewPass: {fileID: 0}
+  newPass: 
+  reNewPass: 
 --- !u!4 &57973537
 Transform:
   m_ObjectHideFlags: 0
@@ -273,8 +273,8 @@ MonoBehaviour:
   UserProfile: {fileID: 83754752}
   ChangePassword: {fileID: 0}
   DeleteAccount: {fileID: 0}
-  newPass: {fileID: 0}
-  reNewPass: {fileID: 0}
+  newPass: 
+  reNewPass: 
 --- !u!1 &176810271
 GameObject:
   m_ObjectHideFlags: 0
@@ -419,8 +419,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: USER PROFILE
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
-  m_sharedMaterial: {fileID: 2147374, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -554,8 +554,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Friends List
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
-  m_sharedMaterial: {fileID: 2147374, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -823,8 +823,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Delete Account
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
-  m_sharedMaterial: {fileID: 2147374, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1211,14 +1211,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7583311222480056788, guid: c740a0306a9e0c942bdbc7eea81366ec, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 259.95
+      objectReference: {fileID: 0}
+    - target: {fileID: 7583311222480056788, guid: c740a0306a9e0c942bdbc7eea81366ec, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 5.8628
+      objectReference: {fileID: 0}
     - target: {fileID: 7583311222480056791, guid: c740a0306a9e0c942bdbc7eea81366ec, type: 3}
       propertyPath: m_fontSize
-      value: 48
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 7583311222480056791, guid: c740a0306a9e0c942bdbc7eea81366ec, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 7583311222480056791, guid: c740a0306a9e0c942bdbc7eea81366ec, type: 3}
       propertyPath: m_fontSizeBase
-      value: 48
+      value: 40
       objectReference: {fileID: 0}
+    - target: {fileID: 7583311222480056791, guid: c740a0306a9e0c942bdbc7eea81366ec, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c740a0306a9e0c942bdbc7eea81366ec, type: 3}
 --- !u!224 &1333567717 stripped
@@ -1297,8 +1313,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Change Password
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
-  m_sharedMaterial: {fileID: 2147374, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1625,5 +1641,5 @@ MonoBehaviour:
   UserProfile: {fileID: 83754752}
   ChangePassword: {fileID: 0}
   DeleteAccount: {fileID: 0}
-  newPass: {fileID: 0}
-  reNewPass: {fileID: 0}
+  newPass: 
+  reNewPass: 
