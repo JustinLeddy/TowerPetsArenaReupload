@@ -12,6 +12,8 @@ public class LoginInputManager : MonoBehaviour
     [SerializeField] GameObject signUpUI;
     [SerializeField] TMP_InputField usernameField;
     [SerializeField] TMP_InputField passwordField;
+    
+    [SerializeField] PlayerInfo playerInfo;
 
     databaseFunctions db;
     
@@ -35,6 +37,7 @@ public class LoginInputManager : MonoBehaviour
     {
         //TODO: verify username exists, then verify password
         db.getUser(usernameField.text);
+        playerInfo.UpdatePlayerName(usernameField.text);
         SceneManager.LoadScene("LobbyScreen");
     }
 
@@ -42,6 +45,7 @@ public class LoginInputManager : MonoBehaviour
     {
         //TODO: verify if username is unique
         db.createUser(usernameField.text,passwordField.text);
+        playerInfo.UpdatePlayerName(usernameField.text);
         SceneManager.LoadScene("LobbyScreen");
     }
     
