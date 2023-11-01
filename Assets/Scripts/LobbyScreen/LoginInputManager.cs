@@ -34,14 +34,14 @@ public class LoginInputManager : MonoBehaviour
     public void OnClickLogin() 
     {
         //TODO: verify username exists, then verify password
-        StartCoroutine(db.getUser(usernameField.text));
+        db.getUser(usernameField.text);
         SceneManager.LoadScene("LobbyScreen");
     }
 
     public void OnClickSignUp()
     {
         //TODO: verify if username is unique
-        StartCoroutine(db.createUser(usernameField.text,passwordField.text));
+        db.createUser(usernameField.text,passwordField.text);
         SceneManager.LoadScene("LobbyScreen");
     }
     
