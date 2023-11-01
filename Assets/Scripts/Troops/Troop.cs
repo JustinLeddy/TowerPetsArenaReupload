@@ -54,6 +54,16 @@ public class Troop : MonoBehaviour, IComparable<Troop>
         return slowed;
     }
 
+        //Used by buffing troop upon troop entering range
+    public void BuffTroop(int amount) {
+        attackDamage += amount;
+    }
+
+        //Used by buffing troop upon troop leaving range
+    public void RemoveBuff(int amount) {
+        attackDamage -= amount;
+    }
+
     //returns boolean: troop died
     public bool SetHealth(int new_health) {
         hp = new_health;
@@ -127,7 +137,7 @@ public class Troop : MonoBehaviour, IComparable<Troop>
     public void TroopDeath(float launch_factor) {
         print("Dead troop");
         //InflictSlow(0);
-        this.gameObject.GetComponent<Rigidbody>().AddForce(launch_factor, launch_factor * 50, launch_factor, ForceMode.Impulse);
+        this.gameObject.GetComponent<Rigidbody>().AddForce(launch_factor, launch_factor * 5, launch_factor, ForceMode.Impulse);
         show_death_time_start = Time.time;//set time for cleanup
     }
 
@@ -163,8 +173,11 @@ public class Troop : MonoBehaviour, IComparable<Troop>
                 waypointIndex++;
             } else {
                 //damage health based on total attack
+                print("before attack");
+                print(playerVariables.health);
                 playerVariables.health = playerVariables.health - this.attackDamage;
-                
+                print("after attack");
+                print(playerVariables.health);                
                 Destroy(gameObject);
             }
         }

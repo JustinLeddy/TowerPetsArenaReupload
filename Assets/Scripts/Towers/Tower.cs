@@ -9,7 +9,7 @@ public class Tower : MonoBehaviour, IUpgradable, ISupportable
         //basic variables - different towers may have different values due to serializefield
     [SerializeField] double attack_delay = 1.0f;
     [SerializeField] int damage_value = 50;
-    [SerializeField] float range = 4.0f;
+    float range = 4.0f; //updates in set Range function
 
     //support tower fields
         //values chosen for clarity, not game 
@@ -24,7 +24,7 @@ public class Tower : MonoBehaviour, IUpgradable, ISupportable
     
     private void Start() {
         target_list = new List<Troop>();
-
+        SetRange(range);
     }
 
     //Shoot
