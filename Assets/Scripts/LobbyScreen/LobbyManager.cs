@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting.Dependencies.Sqlite;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -28,24 +30,26 @@ public class LobbyManager : MonoBehaviour
     //Prefabs
     [SerializeField] GameObject friendPrefab;
 
+    private PlayerInfo playerInfo;
     //Player Information
     public string playerUsername = "Username";
-    public List<string> friends = new List<string>(new string[]{""});
+    public List<string> friends = new List<string>(new string[] { "" });
 
     //Lobby Information
-    public string[] players = new string[] {"Username", "", "", "" };
+    public string[] players;
 
     // Start is called before the first frame update
     void Start()
     {
+        playerInfo = GameObject.Find("PlayerInfo").GetComponent<PlayerInfo>();
         friendInteractionPanel.SetActive(false);
         bottomSearchBar.SetActive(false);
         friendRequestPanel.SetActive(false);
         lobbyInvitePanel.SetActive(false);
         invitePanel.SetActive(false);
-        
+
         UpdatePlayerInfo();
-        UpdateLobbyInfo();
+        UpdateLobbyInfo(new string[] { playerUsername, "", "", "" });
         CheckForFriendReq();
         CheckForLobbyInvite();
     }
@@ -97,7 +101,11 @@ public class LobbyManager : MonoBehaviour
         //Show Players in lobby
         for (int i = 0; i < 4; i++)
         {
-            string username = players[i];
+            string username = "";
+            if (i < players.Length)
+            {
+                username = players[i];
+            }
             if (username == "")
             {
                 playerSlots.transform.GetChild(i).GetChild(0).gameObject.SetActive(false);
@@ -170,7 +178,7 @@ public class LobbyManager : MonoBehaviour
             newFriend.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().SetText(username);
             newFriend.GetComponent<FriendButton>().interactionPanel = friendInteractionPanel;
             newFriend.GetComponent<FriendButton>().lobbyManager = this;
-            newFriend.transform.parent = friendSlots.transform;
+            newFriend.transform.SetParent(friendSlots.transform);
         }
     }
 
@@ -244,7 +252,8 @@ public class LobbyManager : MonoBehaviour
         if (bottomFunctionIsBlock)
         {
             BlockUser(username);
-        } else
+        }
+        else
         {
             SendFriendReq(username);
         }
@@ -255,20 +264,18 @@ public class LobbyManager : MonoBehaviour
     public void UpdatePlayerInfo()
     {
         //Update player variables
-
-        playerUsername = playerUsername;
-        friends = friends;
+        playerUsername = playerInfo.getPlayerName();
 
         //UI updates
         profilePanel.transform.GetChild(1).gameObject.GetComponent<TMPro.TextMeshProUGUI>().SetText(playerUsername);
         UpdateUIFriendsSlots();
     }
 
-    public void UpdateLobbyInfo()
+    public void UpdateLobbyInfo(string[] newPlayers)
     {
         //Update lobby information variable
 
-        players = players;
+        players = newPlayers;
 
         UpdateUIPlayerSlots();
     }

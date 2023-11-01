@@ -22,6 +22,11 @@ public class Launcher : MonoBehaviourPunCallbacks
     [SerializeField]
     private byte maxPlayersPerRoom = 4;
 
+    PlayerInfo playerInfo;
+
+    [SerializeField]
+    LobbyManager lobbyManager;
+
     #endregion
 
     #region Private Fields
@@ -40,9 +45,12 @@ public class Launcher : MonoBehaviourPunCallbacks
     /// </summary>
     void Awake()
     {
+        
+        playerInfo = GameObject.Find("PlayerInfo").GetComponent<PlayerInfo>();
         // #Critical
         // this makes sure we can use PhotonNetwork.LoadLevel() on the master client and all clients in the same room sync their level automatically
         PhotonNetwork.AutomaticallySyncScene = true;
+        PhotonNetwork.NickName = playerInfo.getPlayerName();
     }
 
     /// <summary>
@@ -84,6 +92,7 @@ public class Launcher : MonoBehaviourPunCallbacks
     {
         Debug.Log("Called Disconnect(): client left room");
         PhotonNetwork.LeaveRoom();
+        lobbyManager.UpdateLobbyInfo(new string[] {playerInfo.getPlayerName(), "", "", "" });
     }
 
     #endregion
@@ -119,6 +128,9 @@ public class Launcher : MonoBehaviourPunCallbacks
             Debug.Log("Player joined the room");
             
         }
+
+        UpdateLobbyInfo(PhotonNetwork.PlayerList);
+        
         
     }
 
@@ -128,9 +140,21 @@ public class Launcher : MonoBehaviourPunCallbacks
         Debug.Log("OnPlayerEnteredRoom() called by PUN. New player joined the lobby");
 
         if(PhotonNetwork.IsMasterClient && PhotonNetwork.CurrentRoom.PlayerCount == maxPlayersPerRoom) {
+            
             PhotonNetwork.LoadLevel("ManishMap");
+
         }
+        UpdateLobbyInfo(PhotonNetwork.PlayerList);
+
+       
     }
+
+    public override void OnPlayerLeftRoom(Player other)
+    {
+        Debug.LogFormat("OnPlayerLeftRoom() {0}", other.NickName); // seen when other disconnects
+        UpdateLobbyInfo(PhotonNetwork.PlayerList);
+    }
+    
 
 
     public override void OnDisconnected(DisconnectCause cause)
@@ -140,5 +164,14 @@ public class Launcher : MonoBehaviourPunCallbacks
     }
 
     #endregion
+
+    private void UpdateLobbyInfo(Player[] playerlist) {
+         //update players displayed when they join the room
+        string[] nicknames = new string[playerlist.Length];
+        for(int i = 0; i < playerlist.Length; i++) {
+            nicknames[i] = playerlist[i].NickName;
+        }
+        lobbyManager.UpdateLobbyInfo(nicknames);
+    }
 }
 

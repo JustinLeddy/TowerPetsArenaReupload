@@ -14,6 +14,8 @@ public class LoginInputManager : MonoBehaviour
     [SerializeField] TMP_InputField passwordField;
     [SerializeField] TextMeshProUGUI loginErrorText;
     [SerializeField] TextMeshProUGUI signUpErrorText;
+    
+    [SerializeField] PlayerInfo playerInfo;
 
     databaseFunctions db;
     
@@ -49,6 +51,7 @@ public class LoginInputManager : MonoBehaviour
         {
             loginErrorText.gameObject.SetActive(false);
             db.getUser(usernameField.text);
+            playerInfo.UpdatePlayerName(usernameField.text);
             SceneManager.LoadScene("LobbyScreen");
         }
     }
