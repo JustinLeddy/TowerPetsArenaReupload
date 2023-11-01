@@ -531,6 +531,8 @@ MonoBehaviour:
   signUpUI: {fileID: 6459393765141251148}
   usernameField: {fileID: 1696922784}
   passwordField: {fileID: 500963683}
+  loginErrorText: {fileID: 0}
+  signUpErrorText: {fileID: 0}
 --- !u!4 &525115826
 Transform:
   m_ObjectHideFlags: 0
@@ -1297,91 +1299,13 @@ PrefabInstance:
     m_TransformParent: {fileID: 1713389380}
     m_Modifications:
     - target: {fileID: 1853351960550492001, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1853351960550492001, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1853351960550492001, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 525115825}
-    - target: {fileID: 1853351960550492001, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 1853351960550492001, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnClickAlreadyHaveAccount
-      objectReference: {fileID: 0}
-    - target: {fileID: 1853351960550492001, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: LoginInputManager, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 1853351960550492001, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 1853351960550492003, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
-      propertyPath: m_Name
-      value: BackToLoginButton
-      objectReference: {fileID: 0}
-    - target: {fileID: 1853351960647207284, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
-      propertyPath: m_text
-      value: Already Have an Account
-      objectReference: {fileID: 0}
-    - target: {fileID: 1853351960647207284, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
-      propertyPath: m_fontSize
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 1853351960647207284, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
-      propertyPath: m_fontSizeBase
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 4916502727620824072, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
-      propertyPath: m_text
-      value: 'Sign Up
-
-'
-      objectReference: {fileID: 0}
-    - target: {fileID: 4916502727620824078, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
-      propertyPath: m_Name
-      value: SignUpTitle
-      objectReference: {fileID: 0}
-    - target: {fileID: 4916502728267398305, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4916502728267398305, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4916502728267398305, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 525115825}
     - target: {fileID: 4916502728267398305, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 4916502728267398305, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnClickSignUp
-      objectReference: {fileID: 0}
-    - target: {fileID: 4916502728267398305, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: LoginInputManager, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 4916502728267398305, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 4916502728267398311, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
-      propertyPath: m_Name
-      value: SignUpButton
-      objectReference: {fileID: 0}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 525115825}
     - target: {fileID: 4916502728619782398, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
       propertyPath: m_Name
       value: SignUpUI
@@ -1489,129 +1413,21 @@ PrefabInstance:
     m_TransformParent: {fileID: 1713389380}
     m_Modifications:
     - target: {fileID: 1396421962, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1396421962, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1396421962, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 525115825}
-    - target: {fileID: 1396421962, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 1396421962, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnClickCreateAccount
-      objectReference: {fileID: 0}
-    - target: {fileID: 1396421962, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: LoginInputManager, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 1396421962, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 6738089722272583306, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6738089722272583306, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6738089722272583306, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 525115825}
     - target: {fileID: 6738089722272583306, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6738089722272583306, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnClickLogin
-      objectReference: {fileID: 0}
-    - target: {fileID: 6738089722272583306, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: LoginInputManager, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 6738089722272583306, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 6738089722578112330, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6738089722578112330, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 525115825}
     - target: {fileID: 6738089722578112330, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 525115825}
-    - target: {fileID: 6738089722578112330, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6738089722578112330, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: UpdateUserPass
-      objectReference: {fileID: 0}
-    - target: {fileID: 6738089722578112330, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: LoginInputManager, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 6738089722578112330, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 6738089723054416019, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_Text
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6738089723054416019, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6738089723054416019, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6738089723054416019, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 525115825}
-    - target: {fileID: 6738089723054416019, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6738089723054416019, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: UpdateUserPass
-      objectReference: {fileID: 0}
-    - target: {fileID: 6738089723054416019, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: LoginInputManager, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 6738089723054416019, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 6738089723222849080, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_text
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6738089723222849080, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6738089723799503572, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

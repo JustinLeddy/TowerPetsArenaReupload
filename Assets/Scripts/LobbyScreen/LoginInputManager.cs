@@ -12,11 +12,15 @@ public class LoginInputManager : MonoBehaviour
     [SerializeField] GameObject signUpUI;
     [SerializeField] TMP_InputField usernameField;
     [SerializeField] TMP_InputField passwordField;
+    [SerializeField] TextMeshProUGUI loginErrorText;
+    [SerializeField] TextMeshProUGUI signUpErrorText;
 
     databaseFunctions db;
     
     void Start(){
         db = GameObject.Find("databaseFunctions").GetComponent<databaseFunctions>();
+        loginErrorText.gameObject.SetActive(false);
+        signUpErrorText.gameObject.SetActive(false);
     }
 
     public void OnClickCreateAccount()
@@ -34,15 +38,38 @@ public class LoginInputManager : MonoBehaviour
     public void OnClickLogin() 
     {
         //TODO: verify username exists, then verify password
-        db.getUser(usernameField.text);
-        SceneManager.LoadScene("LobbyScreen");
+        bool error = true;
+        if (error)
+        {
+            string errorText = "Error";
+            loginErrorText.SetText(errorText);
+            loginErrorText.gameObject.SetActive(true);
+        }
+        else
+        {
+            loginErrorText.gameObject.SetActive(false);
+            db.getUser(usernameField.text);
+            SceneManager.LoadScene("LobbyScreen");
+        }
     }
 
     public void OnClickSignUp()
     {
         //TODO: verify if username is unique
-        db.createUser(usernameField.text,passwordField.text);
-        SceneManager.LoadScene("LobbyScreen");
+        bool error = true;
+        if (error)
+        {
+            string errorText = "Error";
+            signUpErrorText.SetText(errorText);
+            signUpErrorText.gameObject.SetActive(true);
+        }
+        else
+        {
+            signUpErrorText.gameObject.SetActive(false);
+            db.createUser(usernameField.text, passwordField.text);
+
+            OnClickAlreadyHaveAccount();
+        }
     }
     
 }
