@@ -5,10 +5,12 @@ using UnityEngine;
 public class FriendButton : MonoBehaviour
 {
     // Start is called before the first frame update
-    private GameObject interactionPanel; 
+    [SerializeField] public GameObject interactionPanel;
+    [SerializeField] public LobbyManager lobbyManager;
     void Start()
     {
-        interactionPanel = GameObject.Find("FriendInteractionPanel");
+        //interactionPanel = GameObject.Find("FriendInteractionPanel");
+        //lobbyManager = GameObject.Find("LobbyManager").GetComponent<LobbyManager>();
     }
 
     public void onClick()
@@ -17,7 +19,9 @@ public class FriendButton : MonoBehaviour
         interactionPanel.transform.position = new Vector3(transform.position.x + 
             interactionPanel.GetComponent<RectTransform>().rect.width, 
             transform.position.y, transform.position.z);
-         
+
+        lobbyManager.currSelectedFriend = this.GetComponentInChildren<TMPro.TextMeshProUGUI>().text;
+
         interactionPanel.SetActive(true);
     }
 }
