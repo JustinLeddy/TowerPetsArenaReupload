@@ -37,13 +37,13 @@ public class ProfilePage : MonoBehaviour
 
     public void wantChange()
     {
-        SceneManager.LoadSceneAsync(1);
+        SceneManager.LoadSceneAsync(2);
 
     }
 
     public void wantFriends()
     {
-        SceneManager.LoadSceneAsync(6);
+        SceneManager.LoadSceneAsync(4);
 
     }
 
@@ -94,7 +94,7 @@ public class ProfilePage : MonoBehaviour
     public void deleteAccount()
     {
         //db.deleteAccount(Username.text)
-        SceneManager.LoadSceneAsync(5);
+        SceneManager.LoadSceneAsync(1);
     }
 
 
