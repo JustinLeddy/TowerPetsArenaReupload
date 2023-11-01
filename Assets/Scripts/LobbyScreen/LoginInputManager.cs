@@ -17,7 +17,7 @@ public class LoginInputManager : MonoBehaviour
     [SerializeField] TMP_InputField passwordField;
     [SerializeField] TextMeshProUGUI loginErrorText;
     [SerializeField] TextMeshProUGUI signUpErrorText;
-    
+
     [SerializeField] PlayerInfo playerInfo;
     [SerializeField] TMP_InputField usernameSignUpField;
     [SerializeField] TMP_InputField passwordSignUpField;
@@ -60,6 +60,7 @@ public class LoginInputManager : MonoBehaviour
             if (response.Equals("{\"document\":null}"))
             {
                 Debug.Log("User does not exist");
+                loginErrorText.gameObject.SetActive(true);
             }
             else
             {
@@ -71,6 +72,7 @@ public class LoginInputManager : MonoBehaviour
                 else
                 {
                     Debug.Log("Wrong username or password");
+                    loginErrorText.gameObject.SetActive(true);
                 }
             }
 
@@ -111,6 +113,7 @@ public class LoginInputManager : MonoBehaviour
             else
             {
                 Debug.Log("User Exists");
+                signUpErrorText.gameObject.SetActive(true);
             }
         }
 

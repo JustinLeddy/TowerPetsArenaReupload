@@ -533,7 +533,7 @@ MonoBehaviour:
   passwordField: {fileID: 500963683}
   loginErrorText: {fileID: 1809156545}
   signUpErrorText: {fileID: 1343751645}
-  playerInfo: {fileID: 0}
+  playerInfo: {fileID: 1487736895}
   usernameSignUpField: {fileID: 1227706547}
   passwordSignUpField: {fileID: 2040569275}
 --- !u!4 &525115826
@@ -779,6 +779,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1487736894
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1487736896}
+  - component: {fileID: 1487736895}
+  m_Layer: 0
+  m_Name: PlayerInfo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1487736895
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1487736894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5ba429424319a5468b7383040d3ecba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &1487736896
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1487736894}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 713.7829, y: 504.4016, z: -99.507935}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 5
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1499529256
 GameObject:
   m_ObjectHideFlags: 0
@@ -1389,6 +1433,10 @@ PrefabInstance:
       propertyPath: m_fontSizeBase
       value: 15
       objectReference: {fileID: 0}
+    - target: {fileID: 3863854173356454186, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
+      propertyPath: m_text
+      value: User already exists.
+      objectReference: {fileID: 0}
     - target: {fileID: 4916502727620824072, guid: d1e4f24329a696a4cae960d1b1d4b472, type: 3}
       propertyPath: m_text
       value: 'Sign Up
@@ -1564,6 +1612,10 @@ PrefabInstance:
     - target: {fileID: 1396421962, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 1936152511175249149, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
+      propertyPath: m_text
+      value: 'Login Unsuccessful. '
       objectReference: {fileID: 0}
     - target: {fileID: 6738089722272583306, guid: 0ca27722b238df843abd0b89ee797a96, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
