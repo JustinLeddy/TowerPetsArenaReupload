@@ -11,6 +11,10 @@ using Photon.Realtime;
 public class GameManager : MonoBehaviourPunCallbacks
 {
 
+    void Start() {
+        PhotonNetwork.CurrentRoom.IsOpen = false;
+    }
+
     #region Photon Callbacks
 
     /// <summary>
@@ -20,19 +24,8 @@ public class GameManager : MonoBehaviourPunCallbacks
     {
         SceneManager.LoadScene("LobbyScreen");
     }
-
-    public override void OnPlayerEnteredRoom(Player other)
-    {
-        Debug.LogFormat("OnPlayerEnteredRoom() {0}", other.NickName); // not seen if you're the player connecting
-
-        if (PhotonNetwork.IsMasterClient)
-        {
-            Debug.LogFormat("OnPlayerEnteredRoom IsMasterClient {0}", PhotonNetwork.IsMasterClient); // called before OnPlayerLeftRoom
-
-            LoadArena();
-        }
-    }
-
+    
+    //any behaviour for when an other player leaves the lobby goes here.
     public override void OnPlayerLeftRoom(Player other)
     {
         Debug.LogFormat("OnPlayerLeftRoom() {0}", other.NickName); // seen when other disconnects
@@ -40,8 +33,6 @@ public class GameManager : MonoBehaviourPunCallbacks
         if (PhotonNetwork.IsMasterClient)
         {
             Debug.LogFormat("OnPlayerLeftRoom IsMasterClient {0}", PhotonNetwork.IsMasterClient); // called before OnPlayerLeftRoom
-
-            LoadArena();
         }
     }
 
@@ -49,6 +40,7 @@ public class GameManager : MonoBehaviourPunCallbacks
 
     #region Public Methods
 
+    //Any behaviour for when the player leaves the room goes here.
     public void LeaveRoom()
     {
         PhotonNetwork.LeaveRoom();
