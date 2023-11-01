@@ -23,13 +23,13 @@ public class Troop : MonoBehaviour, IComparable<Troop>
     private int waypointIndex = 0;
 
     //Damage/Targeting Fields
-    GameObject damage_display; 
+    GameObject damage_display;
     int target_priority = 0;
-    private float show_damaged_time_start = -0.4f; 
+    private float show_damaged_time_start = -0.4f;
     private float show_death_time_start = 100.0f;
-    [SerializeField] float damage_display_duration = .35f; 
+    [SerializeField] float damage_display_duration = .35f;
     [SerializeField] float death_display_duration = 3.2f;
-
+    [SerializeField] public bool isStealthy = false;
     //Status Fields
     bool slowed = false;
     float original_speed;
@@ -37,27 +37,33 @@ public class Troop : MonoBehaviour, IComparable<Troop>
     //Accessor Methods
 
     //gets this troops priority value
-    public int getPriority() {
+    public int getPriority()
+    {
         return target_priority;
     }
-    
-    public Troop GetTroop() {
+
+    public Troop GetTroop()
+    {
         print("getting troop");
         return this;
-    }  
+    }
 
-    public int GetHealth() {
+    public int GetHealth()
+    {
         return hp;
     }
-    
-    public bool isSlowed() {
+
+    public bool isSlowed()
+    {
         return slowed;
     }
 
     //returns boolean: troop died
-    public bool SetHealth(int new_health) {
+    public bool SetHealth(int new_health)
+    {
         hp = new_health;
-        if(hp <= 0){ 
+        if (hp <= 0)
+        {
             TroopDeath(2.5f);
             return true; //dead
         }
@@ -68,29 +74,33 @@ public class Troop : MonoBehaviour, IComparable<Troop>
     //Helper Methods
 
     //compares troop priorities
-    public int CompareTo(Troop other) {
+    public int CompareTo(Troop other)
+    {
 
-        if(other == null) return 1; // higher priority than nothing
+        if (other == null) return 1; // higher priority than nothing
 
-        if(other.target_priority > target_priority) return -1; //lower priority than large number
+        if (other.target_priority > target_priority) return -1; //lower priority than large number
 
-        if(other.target_priority < target_priority) return 1; //this is larger
+        if (other.target_priority < target_priority) return 1; //this is larger
 
         return 0; //same priority
     }
 
     //returns boolean: troop died
-    public bool DamageTroop(int damage) {
+    public bool DamageTroop(int damage)
+    {
         bool died = SetHealth(hp - damage);
-        if(!died) ShowTheDamage();
+        if (!died) ShowTheDamage();
         //if(died) TroopDeath(); (called in sethealth)
         return died;
     }
 
     //returns int: resulting hp
-    public int HealTroop(int amount) {
+    public int HealTroop(int amount)
+    {
         int result_hp = hp + amount;
-        if(result_hp > maxhp) {
+        if (result_hp > maxhp)
+        {
             SetHealth(maxhp);
             return maxhp;
         }
@@ -99,51 +109,59 @@ public class Troop : MonoBehaviour, IComparable<Troop>
     }
 
     //slows the speed of the troop by specified factor
-    public float InflictSlow(float slow_factor) {
+    public float InflictSlow(float slow_factor)
+    {
         speed = speed * slow_factor;
         slowed = true;
         return slow_factor;
     }
 
     //Resets the troops speed to their original speed
-    public float ReturnSpeed() {
+    public float ReturnSpeed()
+    {
         speed = original_speed;
         slowed = false;
         return speed;
     }
 
     //Damage affecting visuals and movement
-    public void ShowTheDamage() {
+    public void ShowTheDamage()
+    {
         print("damage shown");
-        damage_display.GetComponent<Renderer>().enabled=true;
+        damage_display.GetComponent<Renderer>().enabled = true;
         show_damaged_time_start = Time.time;
     }
 
     //disables damage display
-    public void DisableDamageDisplay() {
-        damage_display.GetComponent<Renderer>().enabled=false;
+    public void DisableDamageDisplay()
+    {
+        damage_display.GetComponent<Renderer>().enabled = false;
     }
-  
-    public void TroopDeath(float launch_factor) {
+
+    public void TroopDeath(float launch_factor)
+    {
         print("Dead troop");
         //InflictSlow(0);
         this.gameObject.GetComponent<Rigidbody>().AddForce(launch_factor, launch_factor * 50, launch_factor, ForceMode.Impulse);
         show_death_time_start = Time.time;//set time for cleanup
     }
 
-    public void RemoveDead() {
-        if (GetHealth() <= 0){
+    public void RemoveDead()
+    {
+        if (GetHealth() <= 0)
+        {
             //this.gameObject.transform.position = new Vector3(500, 500, 500); //Warp dead troop
-            print("cleanup");   
+            print("cleanup");
             Destroy(gameObject); //remove object
         }
     }
 
     //A
-    void Start(){
+    void Start()
+    {
         maxhp = hp;
         damage_display = this.gameObject.transform.GetChild(0).gameObject;
-        damage_display.GetComponent<Renderer>().enabled=false;
+        damage_display.GetComponent<Renderer>().enabled = false;
         //print("Damage Display:");
         //print(damage_display);
         original_speed = speed;
@@ -151,34 +169,42 @@ public class Troop : MonoBehaviour, IComparable<Troop>
 
         transform.position = path.waypoints[waypointIndex].position;
     }
-    
-    void Update() {
+
+    void Update()
+    {
 
         //moves the troop along its path
         transform.position = Vector3.MoveTowards(transform.position, path.waypoints[waypointIndex].position, speed * Time.deltaTime);
-        
+
         //checks if we've reached a waypoint, if so, go to the next one
-        if(Vector3.Distance(transform.position, path.waypoints[waypointIndex].position) < 0.1f) {
-            if(waypointIndex < path.waypoints.Length - 1) {
+        if (Vector3.Distance(transform.position, path.waypoints[waypointIndex].position) < 0.1f)
+        {
+            if (waypointIndex < path.waypoints.Length - 1)
+            {
                 waypointIndex++;
-            } else {
+            }
+            else
+            {
                 //damage health based on total attack
                 playerVariables.health = playerVariables.health - this.attackDamage;
-                
+
                 Destroy(gameObject);
             }
         }
 
         //checks if the troop's hp is at 0, if so, delete the mofo  ()
-        if(this.SetHealth(hp)) {
+        if (this.SetHealth(hp))
+        {
             //Destroy(gameObject); too soon - need to leave area before destruct to preserve integrity of targeting - place in RemoveDead()
         }
 
         //reset damage_shown to neutral state
-        if (Time.time >= show_damaged_time_start + damage_display_duration) {
+        if (Time.time >= show_damaged_time_start + damage_display_duration)
+        {
             DisableDamageDisplay();
         }
-        if (Time.time >= show_death_time_start + death_display_duration) {
+        if (Time.time >= show_death_time_start + death_display_duration)
+        {
             RemoveDead();
         }
     }
