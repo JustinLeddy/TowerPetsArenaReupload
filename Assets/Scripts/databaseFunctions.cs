@@ -8,32 +8,45 @@ public class databaseFunctions : MonoBehaviour
 {
     private string API_KEY = "5K0zRX7RoKrWr0P7UtsSANqrhMbzWG1zN07atgn4nNBVQjkd8wYc8K5PtZnQIRuj";
 
-    public IEnumerator getUser(string username)
+    public IEnumerator getUser(string username, System.Action<UnityWebRequest> callback)
     {
-        UnityWebRequest request = new UnityWebRequest("https://us-east-2.aws.data.mongodb-api.com/app/data-zznfg/endpoint/data/v1/action/findOne", "POST");
-        request.SetRequestHeader("Content-Type", "application/json");
-        request.SetRequestHeader("api-key", API_KEY);
-        string body = " {\"dataSource\": \"Cluster0\"," + "\"database\": \"tpa\"," + "\"collection\": \"Accounts\"," + "\"filter\": {" + "\"Username\": \"" + username + "\" }" + "} ";
-        byte[] bodyRaw = Encoding.UTF8.GetBytes(body);
-        //Debug.Log(body);
-        request.uploadHandler = new UploadHandlerRaw(bodyRaw);
-        request.downloadHandler = new DownloadHandlerBuffer();
-        yield return request.SendWebRequest();
-
-        if (request.result == UnityWebRequest.Result.ConnectionError || request.result == UnityWebRequest.Result.ProtocolError)
+        using (UnityWebRequest request = new UnityWebRequest("https://us-east-2.aws.data.mongodb-api.com/app/data-zznfg/endpoint/data/v1/action/findOne", "POST"))
         {
-            Debug.Log(request.error);
-        }
-        else
-        {
-            Debug.Log(request.downloadHandler.text);
+            request.SetRequestHeader("Content-Type", "application/json");
+            request.SetRequestHeader("api-key", API_KEY);
+            string body = " {\"dataSource\": \"Cluster0\"," + "\"database\": \"tpa\"," + "\"collection\": \"Accounts\"," + "\"filter\": {" + "\"Username\": \"" + username + "\" }" + "} ";
+            byte[] bodyRaw = Encoding.UTF8.GetBytes(body);
+            //Debug.Log(body);
+            request.uploadHandler = new UploadHandlerRaw(bodyRaw);
+            request.downloadHandler = new DownloadHandlerBuffer();
+            yield return request.SendWebRequest();
+            callback(request);
+            /* if (request.result == UnityWebRequest.Result.ConnectionError || request.result == UnityWebRequest.Result.ProtocolError)
+            {
+                Debug.Log(request.error);
+            }
+            else
+            {
+                
+                Debug.Log(request.downloadHandler.text);
+            } */
         }
     }
     public void testGetUser()
     {
-        StartCoroutine(getUser("gamer1"));
+        StartCoroutine(getUser("gamer1", (UnityWebRequest req) =>
+    {
+        if (req.isNetworkError || req.isHttpError)
+        {
+            Debug.Log($"{req.error}: {req.downloadHandler.text}");
+        }
+        else
+        {
+            Debug.Log(req.downloadHandler.text);
+        }
+    }));
     }
-    public IEnumerator createUser(string username, string password)
+    public IEnumerator createUser(string username, string password, System.Action<UnityWebRequest> callback)
     {
         byte[] data = System.Text.Encoding.ASCII.GetBytes(password);
         string hash = new System.Security.Cryptography.SHA256Managed().ComputeHash(data).ToHexString();
@@ -46,20 +59,22 @@ public class databaseFunctions : MonoBehaviour
         request.uploadHandler = new UploadHandlerRaw(bodyRaw);
         request.downloadHandler = new DownloadHandlerBuffer();
         yield return request.SendWebRequest();
-
-        if (request.result == UnityWebRequest.Result.ConnectionError || request.result == UnityWebRequest.Result.ProtocolError)
-        {
-            Debug.Log(request.error);
-        }
-        else
-        {
-            Debug.Log(request.downloadHandler.text);
-        }
+        callback(request);
     }
 
     public void testCreateUser()
     {
-        StartCoroutine(createUser("gamer1", "pass1"));
+        StartCoroutine(createUser("gamer1", "pass1", (UnityWebRequest req) =>
+    {
+        if (req.isNetworkError || req.isHttpError)
+        {
+            Debug.Log($"{req.error}: {req.downloadHandler.text}");
+        }
+        else
+        {
+            Debug.Log(req.downloadHandler.text);
+        }
+    }));
     }
     public IEnumerator deleteUser(string username)
     {
