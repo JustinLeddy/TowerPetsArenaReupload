@@ -61,7 +61,6 @@ public class ProfilePage : MonoBehaviour
 
     public void submitNewPassword()
     {
-        // string user = Username.text();
         if (String.Equals(newPass, reNewPass))
         {
             db.changePassword(Username.text, newPass);
@@ -94,7 +93,7 @@ public class ProfilePage : MonoBehaviour
 
     public void deleteAccount()
     {
-        //db.deleteAccount(username)
+        //db.deleteAccount(Username.text)
         SceneManager.LoadSceneAsync(5);
     }
 

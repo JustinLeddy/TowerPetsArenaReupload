@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,13 +14,14 @@ public class BattleHandler : MonoBehaviour
     [SerializeField] public GameObject cowTroop;
     [SerializeField] public GameObject pigTroop;
     [SerializeField] public GameObject elephantTroop;
+    [SerializeField] public GameObject PIBTroop;
     private ArrayList remainingArmy;
 
     private Dictionary<string, GameObject> troopTypes;
     // Start is called before the first frame update
     void Start()
     {
-        troopTypes = new Dictionary<string, GameObject> { { "Cow", cowTroop }, { "Pig", pigTroop }, { "Elephant", elephantTroop } };
+        troopTypes = new Dictionary<string, GameObject> { { "Cow", cowTroop }, { "Pig", pigTroop }, { "PigInBlanket", PIBTroop }, { "Elephant", elephantTroop } };
     }
 
     // Update is called once per frame
@@ -38,21 +40,6 @@ public class BattleHandler : MonoBehaviour
                 GameObject toMake;
                 troopTypes.TryGetValue(g.gameObject.name, out toMake);
                 Instantiate(toMake);
-                if (g.gameObject.name.Equals("Cow"))
-                {
-                    Debug.Log("cow spawned");
-                    Instantiate(cowTroop);
-
-                }
-                else if (g.gameObject.name.Equals("Elephant"))
-                {
-                    Instantiate(elephantTroop);
-                }
-                else
-                {
-                    Debug.Log("pig spawned");
-                    Instantiate(pigTroop);
-                }
                 remainingArmy.RemoveAt(0);
                 playerVariables.playerArmy.RemoveAt(0);
                 Destroy(g);
