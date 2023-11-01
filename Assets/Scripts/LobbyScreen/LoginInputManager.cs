@@ -34,7 +34,7 @@ public class LoginInputManager : MonoBehaviour
     public void OnClickLogin() 
     {
         //TODO: verify username exists, then verify password
-         StartCoroutine(db.getUser(usernameField.text));
+        StartCoroutine(db.getUser(usernameField.text));
         SceneManager.LoadScene("LobbyScreen");
     }
 
