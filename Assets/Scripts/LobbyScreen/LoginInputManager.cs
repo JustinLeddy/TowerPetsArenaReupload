@@ -15,6 +15,10 @@ public class LoginInputManager : MonoBehaviour
     [SerializeField] GameObject signUpUI;
     [SerializeField] TMP_InputField usernameField;
     [SerializeField] TMP_InputField passwordField;
+    [SerializeField] TextMeshProUGUI loginErrorText;
+    [SerializeField] TextMeshProUGUI signUpErrorText;
+    
+    [SerializeField] PlayerInfo playerInfo;
     [SerializeField] TMP_InputField usernameSignUpField;
     [SerializeField] TMP_InputField passwordSignUpField;
     databaseFunctions db;
@@ -22,6 +26,8 @@ public class LoginInputManager : MonoBehaviour
     void Start()
     {
         db = GameObject.Find("databaseFunctions").GetComponent<databaseFunctions>();
+        loginErrorText.gameObject.SetActive(false);
+        signUpErrorText.gameObject.SetActive(false);
     }
 
     public void OnClickCreateAccount()

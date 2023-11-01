@@ -11415,6 +11415,7 @@ GameObject:
   - component: {fileID: 1981378813}
   - component: {fileID: 1981378812}
   - component: {fileID: 1981378811}
+  - component: {fileID: 1981378814}
   m_Layer: 5
   m_Name: LeftBar
   m_TagString: Untagged
@@ -11510,6 +11511,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1981378809}
   m_CullTransparentMesh: 1
+--- !u!114 &1981378814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1981378809}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e828b20182d21e428264f5870aa7935, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1995670053
 GameObject:
   m_ObjectHideFlags: 0
@@ -12866,7 +12879,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3727389293567117844, guid: ae2f43f84017bca47a4d66ea501cfde9, type: 3}
       propertyPath: m_RootOrder
-      value: 9
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3727389293567117844, guid: ae2f43f84017bca47a4d66ea501cfde9, type: 3}
       propertyPath: m_AnchorMax.x
