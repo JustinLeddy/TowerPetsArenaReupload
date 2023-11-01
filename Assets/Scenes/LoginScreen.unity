@@ -509,7 +509,7 @@ GameObject:
   - component: {fileID: 525115826}
   - component: {fileID: 525115825}
   m_Layer: 0
-  m_Name: InputManager
+  m_Name: LoginInputManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
