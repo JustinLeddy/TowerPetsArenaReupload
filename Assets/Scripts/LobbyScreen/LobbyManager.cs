@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting.Dependencies.Sqlite;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class LobbyManager : MonoBehaviour
 {
@@ -67,6 +68,12 @@ public class LobbyManager : MonoBehaviour
             // Update the UI text to display the timer
             cancelQueueButton.GetComponentInChildren<TMPro.TextMeshProUGUI>().SetText(string.Format("{0:00}:{1:00}", minutes, seconds));
         }
+    }
+
+    //Profile Button
+    public void onClickProfileButton()
+    {
+        SceneManager.LoadScene("UserProfile");
     }
 
     //Find Match Button
