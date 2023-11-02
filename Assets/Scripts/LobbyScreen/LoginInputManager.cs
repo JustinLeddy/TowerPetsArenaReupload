@@ -108,9 +108,8 @@ public class LoginInputManager : MonoBehaviour
                     }
                     else
                     {
-                        playerInfo.UpdatePlayerName(usernameSignUpField.text);
-                        //TODO: take user back to login instead of lobby scene
-                        SceneManager.LoadScene("LobbyScreen");
+                        loginUI.SetActive(true);
+                        signUpUI.SetActive(false);
                     }
                 }));
             }
