@@ -39,7 +39,7 @@ public class LobbyManager : MonoBehaviour
     //Player Information
     public string playerUsername = "Username";
     public List<string> friends = new List<string>(new string[] { "" });
-
+    public List<string> blocked = new List<string>(new string[] { "" });
     //Lobby Information
     public string[] players;
 
@@ -279,7 +279,7 @@ public class LobbyManager : MonoBehaviour
         //Update player variables
         playerUsername = playerInfo.getPlayerName();
         friends = new List<String>(playerInfo.getFriendList());
-
+        blocked = new List<String>(playerInfo.getBlockedList());
         //UI updates
         profilePanel.transform.GetChild(1).gameObject.GetComponent<TMPro.TextMeshProUGUI>().SetText(playerUsername);
         UpdateUIFriendsSlots();

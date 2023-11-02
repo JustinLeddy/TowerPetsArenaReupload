@@ -8,7 +8,6 @@ using TMPro;
 using UnityEngine.SceneManagement;
 using Unity.VisualScripting.FullSerializer;
 using UnityEngine.Networking;
-
 public class LoginInputManager : MonoBehaviour
 {
     [SerializeField] GameObject loginUI;
@@ -64,9 +63,11 @@ public class LoginInputManager : MonoBehaviour
             }
             else
             {
-                string password = response.Substring(response.IndexOf("Password\":\"") + 11, response.IndexOf("\",\"Friends\":") - response.IndexOf("Password\":\"") - 11);
+                DBUser user = DBUser.CreateFromJSON(response);
+                string password = user.document.Password;
                 if (password.Equals(hash))
                 {
+                    setFriendsAndBlocked(user);
                     playerInfo.UpdatePlayerName(usernameField.text);
                     SceneManager.LoadScene("LobbyScreen");
                 }
@@ -122,5 +123,10 @@ public class LoginInputManager : MonoBehaviour
 
     }));
 
+    }
+    public void setFriendsAndBlocked(DBUser user)
+    {
+        playerInfo.setFriendList(user.document.Friends);
+        playerInfo.setBlockedList(user.document.Blocked);
     }
 }

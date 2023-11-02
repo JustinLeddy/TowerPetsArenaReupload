@@ -8,28 +8,38 @@ public class PlayerInfo : MonoBehaviour
 {
     public static String username;
     public static String[] friends;
+    public static String[] blocked;
 
     // Start is called before the first frame update
     void Start()
     {
-       DontDestroyOnLoad(gameObject);
-       friends = new string[0];
+        DontDestroyOnLoad(gameObject);
     }
 
-    public void UpdatePlayerName(String newUsername) {
+    public void UpdatePlayerName(String newUsername)
+    {
         username = newUsername;
     }
-    public String getPlayerName() {
+    public String getPlayerName()
+    {
         return username;
     }
 
-    public String[] getFriendList() {
+    public String[] getFriendList()
+    {
         return friends;
     }
-
-    public void setFriendList(String[] newFriends) {
-        friends = newFriends;
+    public String[] getBlockedList()
+    {
+        return blocked;
     }
-
+    public void setFriendList(string[] list)
+    {
+        friends = list;
+    }
+    public void setBlockedList(string[] list)
+    {
+        blocked = list;
+    }
 
 }
