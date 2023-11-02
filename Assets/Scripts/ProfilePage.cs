@@ -15,10 +15,11 @@ public class ProfilePage : MonoBehaviour
 
     [SerializeField] TMP_Text Username;
 
+    [SerializeField]
+     TMP_InputField newPass;
 
-    public string newPass;
-
-    public string reNewPass;
+    [SerializeField]
+    TMP_InputField reNewPass;
 
 
 
@@ -57,27 +58,18 @@ public class ProfilePage : MonoBehaviour
 
     public void submitNewPassword()
     {
-        if (String.Equals(newPass, reNewPass))
+        if (String.Equals(newPass.text, reNewPass.text))
         {
-            db.changePassword(Username.text, newPass);
+            StartCoroutine(db.changePassword(playerInfo.getPlayerName(), newPass.text));
             SceneManager.LoadSceneAsync("UserProfile");
 
         }
         else
         {
+            //Do you not want to have a ui popup here?
             print("Passwords do not match");
         }
 
-    }
-
-    public void setNew(string s)
-    {
-        newPass = s;
-    }
-
-    public void setReNew(string s)
-    {
-        reNewPass = s;
     }
 
 
@@ -89,7 +81,7 @@ public class ProfilePage : MonoBehaviour
 
     public void deleteAccount()
     {
-        StartCoroutine(db.deleteUser(Username.text, (UnityWebRequest req) =>
+        StartCoroutine(db.deleteUser(playerInfo.getPlayerName(), (UnityWebRequest req) =>
         {
             if (req.isNetworkError || req.isHttpError)
             {
