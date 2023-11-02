@@ -152,12 +152,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 610215a44e59fcb4eaa96c6f8bd7727d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pv: {fileID: 0}
-  playerInfo: {fileID: 0}
   Username: {fileID: 1333567718}
   newPass: 
   reNewPass: 
-  db: {fileID: 1595557740}
+  db: {fileID: 1595557742}
 --- !u!4 &57973537
 Transform:
   m_ObjectHideFlags: 0
@@ -267,8 +265,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 610215a44e59fcb4eaa96c6f8bd7727d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pv: {fileID: 0}
-  playerInfo: {fileID: 0}
   Username: {fileID: 1333567718}
   newPass: 
   reNewPass: 
@@ -1218,6 +1214,10 @@ PrefabInstance:
       value: 5.8628
       objectReference: {fileID: 0}
     - target: {fileID: 7583311222480056791, guid: c740a0306a9e0c942bdbc7eea81366ec, type: 3}
+      propertyPath: m_text
+      value: Username
+      objectReference: {fileID: 0}
+    - target: {fileID: 7583311222480056791, guid: c740a0306a9e0c942bdbc7eea81366ec, type: 3}
       propertyPath: m_fontSize
       value: 40
       objectReference: {fileID: 0}
@@ -1260,26 +1260,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1595557741}
-  - component: {fileID: 1595557740}
+  - component: {fileID: 1595557742}
   m_Layer: 0
-  m_Name: db
+  m_Name: databaseFunctions
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1595557740
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1595557739}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bfff8d97f04b98d4a8d8cffc37644a87, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &1595557741
 Transform:
   m_ObjectHideFlags: 0
@@ -1295,6 +1283,18 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1595557742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1595557739}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfff8d97f04b98d4a8d8cffc37644a87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1802541371
 GameObject:
   m_ObjectHideFlags: 0
@@ -1678,8 +1678,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 610215a44e59fcb4eaa96c6f8bd7727d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pv: {fileID: 0}
-  playerInfo: {fileID: 0}
   Username: {fileID: 0}
   newPass: 
   reNewPass: 

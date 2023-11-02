@@ -11,9 +11,6 @@ using UnityEngine.Networking;
 public class ProfilePage : MonoBehaviour
 {
 
-    [SerializeField]
-    private PlayerVariables pv;
-
     private PlayerInfo playerInfo;
 
     [SerializeField] TMP_Text Username;
@@ -31,7 +28,6 @@ public class ProfilePage : MonoBehaviour
     {
         playerInfo = GameObject.Find("PlayerInfo").GetComponent<PlayerInfo>();
         Username.text = playerInfo.getPlayerName();
-
 
     }
 
