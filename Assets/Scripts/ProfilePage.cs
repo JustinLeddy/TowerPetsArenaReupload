@@ -17,13 +17,7 @@ public class ProfilePage : MonoBehaviour
     private PlayerInfo playerInfo;
 
     [SerializeField] TMP_Text Username;
-    [SerializeField]
-    private GameObject UserProfile;
-    [SerializeField]
-    private GameObject ChangePassword;
 
-    [SerializeField]
-    private GameObject DeleteAccount;
 
     public string newPass;
 
@@ -31,7 +25,7 @@ public class ProfilePage : MonoBehaviour
 
 
 
-    private databaseFunctions db;
+    [SerializeField] private databaseFunctions db;
 
     public void Start()
     {
@@ -49,7 +43,7 @@ public class ProfilePage : MonoBehaviour
 
     public void wantFriends()
     {
-        SceneManager.LoadSceneAsync(5);
+        SceneManager.LoadSceneAsync(0);
 
     }
 

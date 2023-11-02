@@ -12,6 +12,15 @@ EditorBuildSettings:
     path: Assets/Scenes/ManishMap.unity
     guid: f50a2b59222315945a48aa47bbbe2656
   - enabled: 1
+    path: Assets/Scenes/ChangePassword.unity
+    guid: 7b02ed6860a9e4645a7834f5958b32e5
+  - enabled: 1
+    path: Assets/Scenes/DeleteAccount.unity
+    guid: 72a57be684410a54e8bdd0acc09b9948
+  - enabled: 1
     path: Assets/Scenes/UserProfile.unity
     guid: 2b193cbe50432a244873518869deec2f
+  - enabled: 1
+    path: Assets/Scenes/LoginScreen.unity
+    guid: 10f142dff819af74aa0218dd72a0f564
   m_configObjects: {}
