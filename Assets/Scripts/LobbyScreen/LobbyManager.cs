@@ -272,7 +272,7 @@ public class LobbyManager : MonoBehaviour
     {
         //Update player variables
         playerUsername = playerInfo.getPlayerName();
-
+        friends = new List<String>(playerInfo.getFriendList());
         //UI updates
         profilePanel.transform.GetChild(1).gameObject.GetComponent<TMPro.TextMeshProUGUI>().SetText(playerUsername);
         UpdateUIFriendsSlots();

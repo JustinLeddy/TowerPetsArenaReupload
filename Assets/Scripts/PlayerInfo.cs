@@ -12,18 +12,25 @@ public class PlayerInfo : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-       DontDestroyOnLoad(gameObject);
+        DontDestroyOnLoad(gameObject);
     }
 
-    public void UpdatePlayerName(String newUsername) {
+    public void UpdatePlayerName(String newUsername)
+    {
         username = newUsername;
     }
-    public String getPlayerName() {
+    public String getPlayerName()
+    {
         return username;
     }
 
-    public String[] getFriendList() {
+    public String[] getFriendList()
+    {
         return friends;
+    }
+    public void setFriendList(string[] list)
+    {
+        friends = list;
     }
 
 
