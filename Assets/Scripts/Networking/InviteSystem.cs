@@ -7,6 +7,7 @@ using ParrelSync;
 using System.Resources;
 using System;
 using Unity.VisualScripting.Dependencies.Sqlite;
+using System.Collections.Generic;
 
 public class InviteSystem : MonoBehaviour, IChatClientListener
 {
@@ -78,7 +79,7 @@ public class InviteSystem : MonoBehaviour, IChatClientListener
         if (destinationUser != "")
         {
             chatClient.SendPrivateMessage(destinationUser, "addFriend");
-            Debug.Log("Sent add friend to " + destinationUser);
+            Debug.Log("Sent friend req approval to " + destinationUser);
         }
     }
 
@@ -87,7 +88,16 @@ public class InviteSystem : MonoBehaviour, IChatClientListener
         if (destinationUser != "")
         {
             chatClient.SendPrivateMessage(destinationUser, "acceptInvite");
-            Debug.Log("Sent add friend to " + destinationUser);
+            Debug.Log("Sent accept invite to " + destinationUser);
+        }
+    }
+
+    public void SendRemoveFriend(string destinationUser)
+    {
+        if (destinationUser != "")
+        {
+            chatClient.SendPrivateMessage(destinationUser, "removeFriend");
+            Debug.Log("Sent reemove friend to " + destinationUser);
         }
     }
 
@@ -97,6 +107,14 @@ public class InviteSystem : MonoBehaviour, IChatClientListener
 
     public void OnPrivateMessage(string sender, object message, string channelName)
     {
+
+        //block all messages from blocked users, this prevents invites and friend requests
+        List<string> blocked = new List<string>(playerInfo.getBlockedList());
+        if(blocked.Contains(sender)) {
+            return;
+        }
+
+
         Debug.Log(string.Format("(Received) {0}: {1}", sender, message));
         if (!sender.Equals(username))
         {
@@ -125,6 +143,9 @@ public class InviteSystem : MonoBehaviour, IChatClientListener
                 launcher.leaderUserId = username;
                 launcher.expectedUsers.Add(sender);
                 launcher.CreatePrivateLobby();
+            } else if(message.Equals("removeFriend"))
+            {
+                lobbyManager.RemoveFriend(sender);
             }
         }
     }
