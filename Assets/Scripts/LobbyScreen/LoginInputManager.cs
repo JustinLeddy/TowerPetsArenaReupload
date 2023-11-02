@@ -67,7 +67,7 @@ public class LoginInputManager : MonoBehaviour
                 string password = user.document.Password;
                 if (password.Equals(hash))
                 {
-                    setFriends(user);
+                    setFriendsAndBlocked(user);
                     SceneManager.LoadScene("LobbyScreen");
                 }
                 else
@@ -121,8 +121,9 @@ public class LoginInputManager : MonoBehaviour
     }));
 
     }
-    public void setFriends(DBUser user)
+    public void setFriendsAndBlocked(DBUser user)
     {
         playerInfo.setFriendList(user.document.Friends);
+        playerInfo.setBlockedList(user.document.Blocked);
     }
 }

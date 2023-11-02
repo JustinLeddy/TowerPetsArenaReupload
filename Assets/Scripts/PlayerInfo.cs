@@ -8,6 +8,7 @@ public class PlayerInfo : MonoBehaviour
 {
     public static String username;
     public static String[] friends;
+    public static String[] blocked;
 
     // Start is called before the first frame update
     void Start()
@@ -28,10 +29,17 @@ public class PlayerInfo : MonoBehaviour
     {
         return friends;
     }
+    public String[] getBlockedList()
+    {
+        return blocked;
+    }
     public void setFriendList(string[] list)
     {
         friends = list;
     }
-
+    public void setBlockedList(string[] list)
+    {
+        blocked = list;
+    }
 
 }
