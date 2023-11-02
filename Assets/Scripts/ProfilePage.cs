@@ -6,6 +6,7 @@ using TMPro;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using System;
+using UnityEngine.Networking;
 
 public class ProfilePage : MonoBehaviour
 {
@@ -98,8 +99,19 @@ public class ProfilePage : MonoBehaviour
 
     public void deleteAccount()
     {
-        db.deleteUser(Username.text);
-        SceneManager.LoadSceneAsync(1);
+        StartCoroutine(db.deleteUser(Username.text, (UnityWebRequest req) =>
+        {
+            if (req.isNetworkError || req.isHttpError)
+            {
+                Debug.Log($"{req.error}: {req.downloadHandler.text}");
+            }
+            else
+            {
+                Debug.Log("Account deleted");
+                SceneManager.LoadSceneAsync(5);
+            }
+        }));
+
     }
 
 
