@@ -35,6 +35,8 @@ public class LobbyManager : MonoBehaviour
 
     [SerializeField] InviteSystem inviteSystem;
 
+    [SerializeField] databaseFunctions db;
+
     private PlayerInfo playerInfo;
     //Player Information
     public string playerUsername = "Username";
@@ -401,12 +403,14 @@ public class LobbyManager : MonoBehaviour
             playerInfo.setFriendList(new string[1]{username});
             UpdatePlayerInfo();
             print("Accepted Friend Request From: " + username);
+            StartCoroutine(db.addFriend(playerUsername,username));
             return;
         }
         List<String> friendTemp = new List<string>(playerInfo.getFriendList());
         if(!friendTemp.Contains(username)) { 
             friendTemp.Add(username);
             playerInfo.setFriendList(friendTemp.ToArray());
+            StartCoroutine(db.addFriend(playerUsername,username));
             UpdatePlayerInfo();
         }
         //DEBUG
