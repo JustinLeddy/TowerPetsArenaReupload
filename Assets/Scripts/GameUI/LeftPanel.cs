@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using Photon.Pun;
+using Photon.Realtime;
 using UnityEngine;
 
 public class LeftPanel : MonoBehaviour
@@ -7,7 +9,17 @@ public class LeftPanel : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        UpdateLeftBar(new string[] { "Bro1", "Bro2", "Bro3", "Bro4" }, new int[] { 0, 100, 25, 75 }, 100);
+        Player[] playerlist = PhotonNetwork.PlayerList;
+        string[] nicknames = new string[4];
+        for(int i = 0; i < 4; i++) {
+            if(i >= playerlist.Length) {
+                nicknames[i] = "Bro" + i;
+            } else {
+                nicknames[i] = playerlist[i].NickName;
+            }
+
+        }
+        UpdateLeftBar(nicknames, new int[] { 0, 100, 25, 75 }, 100);
     }
 
     // Update is called once per frame

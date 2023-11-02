@@ -67,6 +67,7 @@ public class LoginInputManager : MonoBehaviour
                 string password = response.Substring(response.IndexOf("Password\":\"") + 11, response.IndexOf("\",\"Friends\":") - response.IndexOf("Password\":\"") - 11);
                 if (password.Equals(hash))
                 {
+                    playerInfo.UpdatePlayerName(usernameField.text);
                     SceneManager.LoadScene("LobbyScreen");
                 }
                 else
@@ -106,6 +107,8 @@ public class LoginInputManager : MonoBehaviour
                     }
                     else
                     {
+                        playerInfo.UpdatePlayerName(usernameSignUpField.text);
+                        //TODO: take user back to login instead of lobby scene
                         SceneManager.LoadScene("LobbyScreen");
                     }
                 }));

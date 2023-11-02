@@ -5,6 +5,8 @@ using Unity.VisualScripting.Dependencies.Sqlite;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using System.Linq;
+using Photon.Pun;
 
 public class LobbyManager : MonoBehaviour
 {
@@ -30,6 +32,8 @@ public class LobbyManager : MonoBehaviour
 
     //Prefabs
     [SerializeField] GameObject friendPrefab;
+
+    [SerializeField] InviteSystem inviteSystem;
 
     private PlayerInfo playerInfo;
     //Player Information
@@ -210,6 +214,7 @@ public class LobbyManager : MonoBehaviour
 
     public void onClickAcceptFR()
     {
+        inviteSystem.SendFriendReqApproval(currFRUsername);
         AddFriend(currFRUsername);
         friendRequestPanel.SetActive(false);
     }
@@ -223,6 +228,7 @@ public class LobbyManager : MonoBehaviour
     //Friend Interaction Panel
     public void onClickInviteFriend()
     {
+        
         friendInteractionPanel.SetActive(false);
         InviteFriendToLobby(currSelectedFriend);
     }
@@ -272,6 +278,7 @@ public class LobbyManager : MonoBehaviour
     {
         //Update player variables
         playerUsername = playerInfo.getPlayerName();
+        friends = new List<String>(playerInfo.getFriendList());
 
         //UI updates
         profilePanel.transform.GetChild(1).gameObject.GetComponent<TMPro.TextMeshProUGUI>().SetText(playerUsername);
@@ -298,6 +305,7 @@ public class LobbyManager : MonoBehaviour
     public void SendFriendReq(string username)
     {
         //Send friend request by username
+        inviteSystem.SendFriendReq(username);
 
         //DEBUG
         print("Sending Friend Request to: " + username);
@@ -306,7 +314,7 @@ public class LobbyManager : MonoBehaviour
     public void InviteFriendToLobby(string username)
     {
         //Invite friend to lobby by username
-
+        inviteSystem.SendInvite(username);
         //DEBUG
         print("Inviting Friend to Lobby: " + username);
     }
@@ -314,8 +322,7 @@ public class LobbyManager : MonoBehaviour
     public void RemoveFriend(string username)
     {
         //Remove friend by username
-
-
+        
         RemoveFriendSlot(username);
 
         //DEBUG
@@ -350,11 +357,9 @@ public class LobbyManager : MonoBehaviour
         }
     }
 
-    public void ReceiveFriendReq()
+    public void ReceiveFriendReq(string username)
     {
         //Call upon receiving a friend request
-
-        string username = "User";
 
         //DEBUG
         print("Received Friend Request From: " + username);
@@ -379,11 +384,9 @@ public class LobbyManager : MonoBehaviour
         }
     }
 
-    public void ReceiveLobbyInv()
+    public void ReceiveLobbyInv(string username)
     {
         //Call upon receiving a lobby invite
-
-        string username = "User";
 
         //DEBUG
         print("Received Lobby Invite From: " + username);
@@ -394,7 +397,18 @@ public class LobbyManager : MonoBehaviour
     public void AddFriend(string username)
     {
         //Accept a friend request and add a friend
-
+        if(playerInfo.getFriendList().Length == 0) {
+            playerInfo.setFriendList(new string[1]{username});
+            UpdatePlayerInfo();
+            print("Accepted Friend Request From: " + username);
+            return;
+        }
+        List<String> friendTemp = new List<string>(playerInfo.getFriendList());
+        if(!friendTemp.Contains(username)) { 
+            friendTemp.Add(username);
+            playerInfo.setFriendList(friendTemp.ToArray());
+            UpdatePlayerInfo();
+        }
         //DEBUG
         print("Accepted Friend Request From: " + username);
     }
@@ -409,8 +423,14 @@ public class LobbyManager : MonoBehaviour
 
     public void AcceptLobbyInv(string username)
     {
-        //Accept a lobby invite and move parties
 
+        //Accept a lobby invite, start looking for the room my friend is in
+        launcher.leaderUserId = username;
+        launcher.joiningFriend = true;
+
+        inviteSystem.SendAcceptInvite(username);
+
+        UpdateUIPlayerSlots();
         //DEBUG
         print("Accepted Lobby Invite From: " + username);
     }
@@ -426,7 +446,6 @@ public class LobbyManager : MonoBehaviour
     public void EnterQueue()
     {
         //Code to enter queue for a match
-
         launcher.Connect();
 
         //DEBUG

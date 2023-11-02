@@ -13,6 +13,7 @@ public class PlayerInfo : MonoBehaviour
     void Start()
     {
        DontDestroyOnLoad(gameObject);
+       friends = new string[0];
     }
 
     public void UpdatePlayerName(String newUsername) {
@@ -24,6 +25,10 @@ public class PlayerInfo : MonoBehaviour
 
     public String[] getFriendList() {
         return friends;
+    }
+
+    public void setFriendList(String[] newFriends) {
+        friends = newFriends;
     }
 
 
