@@ -305,6 +305,7 @@ public class LobbyManager : MonoBehaviour
         StartCoroutine(db.addBlockedUser(playerUsername, username));
         //DEBUG
         print("Blocking User: " + username);
+        
     }
 
     public void SendFriendReq(string username)
