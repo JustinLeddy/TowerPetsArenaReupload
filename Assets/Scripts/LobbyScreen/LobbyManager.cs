@@ -1,7 +1,12 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting.Dependencies.Sqlite;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+using System.Linq;
+using Photon.Pun;
 
 public class LobbyManager : MonoBehaviour
 {
@@ -28,24 +33,30 @@ public class LobbyManager : MonoBehaviour
     //Prefabs
     [SerializeField] GameObject friendPrefab;
 
+    [SerializeField] InviteSystem inviteSystem;
+
+    [SerializeField] databaseFunctions db;
+
+    private PlayerInfo playerInfo;
     //Player Information
     public string playerUsername = "Username";
-    public List<string> friends = new List<string>(new string[]{""});
-
+    public List<string> friends = new List<string>(new string[] { "" });
+    public List<string> blocked = new List<string>(new string[] { "" });
     //Lobby Information
-    public string[] players = new string[] {"Username", "", "", "" };
+    public string[] players;
 
     // Start is called before the first frame update
     void Start()
     {
+        playerInfo = GameObject.Find("PlayerInfo").GetComponent<PlayerInfo>();
         friendInteractionPanel.SetActive(false);
         bottomSearchBar.SetActive(false);
         friendRequestPanel.SetActive(false);
         lobbyInvitePanel.SetActive(false);
         invitePanel.SetActive(false);
-        
+
         UpdatePlayerInfo();
-        UpdateLobbyInfo();
+        UpdateLobbyInfo(new string[] { playerUsername, "", "", "" });
         CheckForFriendReq();
         CheckForLobbyInvite();
     }
@@ -63,6 +74,12 @@ public class LobbyManager : MonoBehaviour
             // Update the UI text to display the timer
             cancelQueueButton.GetComponentInChildren<TMPro.TextMeshProUGUI>().SetText(string.Format("{0:00}:{1:00}", minutes, seconds));
         }
+    }
+
+    //Profile Button
+    public void onClickProfileButton()
+    {
+        SceneManager.LoadScene("UserProfile");
     }
 
     //Find Match Button
@@ -97,7 +114,11 @@ public class LobbyManager : MonoBehaviour
         //Show Players in lobby
         for (int i = 0; i < 4; i++)
         {
-            string username = players[i];
+            string username = "";
+            if (i < players.Length)
+            {
+                username = players[i];
+            }
             if (username == "")
             {
                 playerSlots.transform.GetChild(i).GetChild(0).gameObject.SetActive(false);
@@ -170,7 +191,7 @@ public class LobbyManager : MonoBehaviour
             newFriend.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().SetText(username);
             newFriend.GetComponent<FriendButton>().interactionPanel = friendInteractionPanel;
             newFriend.GetComponent<FriendButton>().lobbyManager = this;
-            newFriend.transform.parent = friendSlots.transform;
+            newFriend.transform.SetParent(friendSlots.transform);
         }
     }
 
@@ -195,6 +216,7 @@ public class LobbyManager : MonoBehaviour
 
     public void onClickAcceptFR()
     {
+        inviteSystem.SendFriendReqApproval(currFRUsername);
         AddFriend(currFRUsername);
         friendRequestPanel.SetActive(false);
     }
@@ -208,6 +230,7 @@ public class LobbyManager : MonoBehaviour
     //Friend Interaction Panel
     public void onClickInviteFriend()
     {
+        
         friendInteractionPanel.SetActive(false);
         InviteFriendToLobby(currSelectedFriend);
     }
@@ -244,7 +267,8 @@ public class LobbyManager : MonoBehaviour
         if (bottomFunctionIsBlock)
         {
             BlockUser(username);
-        } else
+        }
+        else
         {
             SendFriendReq(username);
         }
@@ -255,20 +279,19 @@ public class LobbyManager : MonoBehaviour
     public void UpdatePlayerInfo()
     {
         //Update player variables
-
-        playerUsername = playerUsername;
-        friends = friends;
-
+        playerUsername = playerInfo.getPlayerName();
+        friends = new List<String>(playerInfo.getFriendList());
+        blocked = new List<String>(playerInfo.getBlockedList());
         //UI updates
         profilePanel.transform.GetChild(1).gameObject.GetComponent<TMPro.TextMeshProUGUI>().SetText(playerUsername);
         UpdateUIFriendsSlots();
     }
 
-    public void UpdateLobbyInfo()
+    public void UpdateLobbyInfo(string[] newPlayers)
     {
         //Update lobby information variable
 
-        players = players;
+        players = newPlayers;
 
         UpdateUIPlayerSlots();
     }
@@ -284,6 +307,7 @@ public class LobbyManager : MonoBehaviour
     public void SendFriendReq(string username)
     {
         //Send friend request by username
+        inviteSystem.SendFriendReq(username);
 
         //DEBUG
         print("Sending Friend Request to: " + username);
@@ -292,7 +316,7 @@ public class LobbyManager : MonoBehaviour
     public void InviteFriendToLobby(string username)
     {
         //Invite friend to lobby by username
-
+        inviteSystem.SendInvite(username);
         //DEBUG
         print("Inviting Friend to Lobby: " + username);
     }
@@ -300,8 +324,7 @@ public class LobbyManager : MonoBehaviour
     public void RemoveFriend(string username)
     {
         //Remove friend by username
-
-
+        
         RemoveFriendSlot(username);
 
         //DEBUG
@@ -336,11 +359,9 @@ public class LobbyManager : MonoBehaviour
         }
     }
 
-    public void ReceiveFriendReq()
+    public void ReceiveFriendReq(string username)
     {
         //Call upon receiving a friend request
-
-        string username = "User";
 
         //DEBUG
         print("Received Friend Request From: " + username);
@@ -365,11 +386,9 @@ public class LobbyManager : MonoBehaviour
         }
     }
 
-    public void ReceiveLobbyInv()
+    public void ReceiveLobbyInv(string username)
     {
         //Call upon receiving a lobby invite
-
-        string username = "User";
 
         //DEBUG
         print("Received Lobby Invite From: " + username);
@@ -380,7 +399,20 @@ public class LobbyManager : MonoBehaviour
     public void AddFriend(string username)
     {
         //Accept a friend request and add a friend
-
+        if(playerInfo.getFriendList().Length == 0) {
+            playerInfo.setFriendList(new string[1]{username});
+            UpdatePlayerInfo();
+            print("Accepted Friend Request From: " + username);
+            StartCoroutine(db.addFriend(playerUsername,username));
+            return;
+        }
+        List<String> friendTemp = new List<string>(playerInfo.getFriendList());
+        if(!friendTemp.Contains(username)) { 
+            friendTemp.Add(username);
+            playerInfo.setFriendList(friendTemp.ToArray());
+            StartCoroutine(db.addFriend(playerUsername,username));
+            UpdatePlayerInfo();
+        }
         //DEBUG
         print("Accepted Friend Request From: " + username);
     }
@@ -395,8 +427,14 @@ public class LobbyManager : MonoBehaviour
 
     public void AcceptLobbyInv(string username)
     {
-        //Accept a lobby invite and move parties
 
+        //Accept a lobby invite, start looking for the room my friend is in
+        launcher.leaderUserId = username;
+        launcher.joiningFriend = true;
+
+        inviteSystem.SendAcceptInvite(username);
+
+        UpdateUIPlayerSlots();
         //DEBUG
         print("Accepted Lobby Invite From: " + username);
     }
@@ -412,7 +450,6 @@ public class LobbyManager : MonoBehaviour
     public void EnterQueue()
     {
         //Code to enter queue for a match
-
         launcher.Connect();
 
         //DEBUG

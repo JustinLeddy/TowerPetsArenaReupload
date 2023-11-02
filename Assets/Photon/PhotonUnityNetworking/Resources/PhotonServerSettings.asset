@@ -15,7 +15,7 @@ MonoBehaviour:
   AppSettings:
     AppIdRealtime: 1f6304cf-7cc1-4a97-8326-534dfabb292f
     AppIdFusion: 
-    AppIdChat: 
+    AppIdChat: 4101bbb2-78b6-492c-aab1-fb086d08257c
     AppIdVoice: 
     AppVersion: 
     UseNameServer: 1
@@ -37,5 +37,5 @@ MonoBehaviour:
   - ClickRpc
   - DestroyRpc
   DisableAutoOpenWizard: 1
-  ShowSettings: 0
-  DevRegionSetOnce: 0
+  ShowSettings: 1
+  DevRegionSetOnce: 1
