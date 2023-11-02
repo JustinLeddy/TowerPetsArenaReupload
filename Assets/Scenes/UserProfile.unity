@@ -153,7 +153,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pv: {fileID: 0}
-  Username: {fileID: 0}
+  Username: {fileID: 1333567718}
   UserProfile: {fileID: 0}
   ChangePassword: {fileID: 0}
   DeleteAccount: {fileID: 0}

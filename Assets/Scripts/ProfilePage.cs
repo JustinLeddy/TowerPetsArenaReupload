@@ -13,7 +13,9 @@ public class ProfilePage : MonoBehaviour
     [SerializeField]
     private PlayerVariables pv;
 
-    [SerializeField] TMP_Text Username; //.text = pv.getUsername();
+    private PlayerInfo playerInfo;
+
+    [SerializeField] TMP_Text Username;
     [SerializeField]
     private GameObject UserProfile;
     [SerializeField]
@@ -32,6 +34,9 @@ public class ProfilePage : MonoBehaviour
 
     public void Start()
     {
+        playerInfo = GameObject.Find("PlayerInfo").GetComponent<PlayerInfo>();
+        Username.text = playerInfo.getPlayerName();
+
 
     }
 
@@ -43,7 +48,7 @@ public class ProfilePage : MonoBehaviour
 
     public void wantFriends()
     {
-        SceneManager.LoadSceneAsync(4);
+        SceneManager.LoadSceneAsync(5);
 
     }
 
@@ -93,7 +98,7 @@ public class ProfilePage : MonoBehaviour
 
     public void deleteAccount()
     {
-        //db.deleteAccount(Username.text)
+        db.deleteUser(Username.text);
         SceneManager.LoadSceneAsync(1);
     }
 
