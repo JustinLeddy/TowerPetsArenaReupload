@@ -64,7 +64,7 @@ public class LobbyManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (cancelQueueButton.active)
+        if (cancelQueueButton.activeSelf)
         {
             queueTimer += Time.deltaTime;
             // Calculate minutes and seconds
@@ -299,7 +299,10 @@ public class LobbyManager : MonoBehaviour
     public void BlockUser(string username)
     {
         //Block user by username
-
+        List<string> blocked = new List<string>(playerInfo.getBlockedList());
+        blocked.Add(username);
+        playerInfo.setBlockedList(blocked.ToArray());
+        StartCoroutine(db.addBlockedUser(playerUsername, username));
         //DEBUG
         print("Blocking User: " + username);
     }
@@ -324,8 +327,12 @@ public class LobbyManager : MonoBehaviour
     public void RemoveFriend(string username)
     {
         //Remove friend by username
-        
+        inviteSystem.SendRemoveFriend(username); //removes from friends friend list as well       
+        List<string> friends = new List<string>(playerInfo.getFriendList());
+        friends.Remove(username);
+        playerInfo.setFriendList(friends.ToArray());
         RemoveFriendSlot(username);
+        StartCoroutine(db.removeFriend(playerUsername, username));
 
         //DEBUG
         print("Removing Friend: " + username);
@@ -333,8 +340,8 @@ public class LobbyManager : MonoBehaviour
 
     public void BlockFriend(string username)
     {
-        //Block friend by username
 
+        //Block friend by username
         RemoveFriend(username);
         BlockUser(username);
 
