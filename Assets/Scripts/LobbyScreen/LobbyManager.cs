@@ -5,6 +5,8 @@ using Unity.VisualScripting.Dependencies.Sqlite;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using System.Linq;
+using Photon.Pun;
 
 public class LobbyManager : MonoBehaviour
 {
@@ -31,11 +33,15 @@ public class LobbyManager : MonoBehaviour
     //Prefabs
     [SerializeField] GameObject friendPrefab;
 
+    [SerializeField] InviteSystem inviteSystem;
+
+    [SerializeField] databaseFunctions db;
+
     private PlayerInfo playerInfo;
     //Player Information
     public string playerUsername = "Username";
     public List<string> friends = new List<string>(new string[] { "" });
-
+    public List<string> blocked = new List<string>(new string[] { "" });
     //Lobby Information
     public string[] players;
 
@@ -58,7 +64,7 @@ public class LobbyManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (cancelQueueButton.active)
+        if (cancelQueueButton.activeSelf)
         {
             queueTimer += Time.deltaTime;
             // Calculate minutes and seconds
@@ -210,6 +216,7 @@ public class LobbyManager : MonoBehaviour
 
     public void onClickAcceptFR()
     {
+        inviteSystem.SendFriendReqApproval(currFRUsername);
         AddFriend(currFRUsername);
         friendRequestPanel.SetActive(false);
     }
@@ -223,6 +230,7 @@ public class LobbyManager : MonoBehaviour
     //Friend Interaction Panel
     public void onClickInviteFriend()
     {
+        
         friendInteractionPanel.SetActive(false);
         InviteFriendToLobby(currSelectedFriend);
     }
@@ -272,7 +280,8 @@ public class LobbyManager : MonoBehaviour
     {
         //Update player variables
         playerUsername = playerInfo.getPlayerName();
-
+        friends = new List<String>(playerInfo.getFriendList());
+        blocked = new List<String>(playerInfo.getBlockedList());
         //UI updates
         profilePanel.transform.GetChild(1).gameObject.GetComponent<TMPro.TextMeshProUGUI>().SetText(playerUsername);
         UpdateUIFriendsSlots();
@@ -290,14 +299,19 @@ public class LobbyManager : MonoBehaviour
     public void BlockUser(string username)
     {
         //Block user by username
-
+        List<string> blocked = new List<string>(playerInfo.getBlockedList());
+        blocked.Add(username);
+        playerInfo.setBlockedList(blocked.ToArray());
+        StartCoroutine(db.addBlockedUser(playerUsername, username));
         //DEBUG
         print("Blocking User: " + username);
+        
     }
 
     public void SendFriendReq(string username)
     {
         //Send friend request by username
+        inviteSystem.SendFriendReq(username);
 
         //DEBUG
         print("Sending Friend Request to: " + username);
@@ -306,7 +320,7 @@ public class LobbyManager : MonoBehaviour
     public void InviteFriendToLobby(string username)
     {
         //Invite friend to lobby by username
-
+        inviteSystem.SendInvite(username);
         //DEBUG
         print("Inviting Friend to Lobby: " + username);
     }
@@ -314,9 +328,12 @@ public class LobbyManager : MonoBehaviour
     public void RemoveFriend(string username)
     {
         //Remove friend by username
-
-
+        inviteSystem.SendRemoveFriend(username); //removes from friends friend list as well       
+        List<string> friends = new List<string>(playerInfo.getFriendList());
+        friends.Remove(username);
+        playerInfo.setFriendList(friends.ToArray());
         RemoveFriendSlot(username);
+        StartCoroutine(db.removeFriend(playerUsername, username));
 
         //DEBUG
         print("Removing Friend: " + username);
@@ -324,8 +341,8 @@ public class LobbyManager : MonoBehaviour
 
     public void BlockFriend(string username)
     {
-        //Block friend by username
 
+        //Block friend by username
         RemoveFriend(username);
         BlockUser(username);
 
@@ -350,11 +367,9 @@ public class LobbyManager : MonoBehaviour
         }
     }
 
-    public void ReceiveFriendReq()
+    public void ReceiveFriendReq(string username)
     {
         //Call upon receiving a friend request
-
-        string username = "User";
 
         //DEBUG
         print("Received Friend Request From: " + username);
@@ -379,11 +394,9 @@ public class LobbyManager : MonoBehaviour
         }
     }
 
-    public void ReceiveLobbyInv()
+    public void ReceiveLobbyInv(string username)
     {
         //Call upon receiving a lobby invite
-
-        string username = "User";
 
         //DEBUG
         print("Received Lobby Invite From: " + username);
@@ -394,7 +407,20 @@ public class LobbyManager : MonoBehaviour
     public void AddFriend(string username)
     {
         //Accept a friend request and add a friend
-
+        if(playerInfo.getFriendList().Length == 0) {
+            playerInfo.setFriendList(new string[1]{username});
+            UpdatePlayerInfo();
+            print("Accepted Friend Request From: " + username);
+            StartCoroutine(db.addFriend(playerUsername,username));
+            return;
+        }
+        List<String> friendTemp = new List<string>(playerInfo.getFriendList());
+        if(!friendTemp.Contains(username)) { 
+            friendTemp.Add(username);
+            playerInfo.setFriendList(friendTemp.ToArray());
+            StartCoroutine(db.addFriend(playerUsername,username));
+            UpdatePlayerInfo();
+        }
         //DEBUG
         print("Accepted Friend Request From: " + username);
     }
@@ -409,8 +435,14 @@ public class LobbyManager : MonoBehaviour
 
     public void AcceptLobbyInv(string username)
     {
-        //Accept a lobby invite and move parties
 
+        //Accept a lobby invite, start looking for the room my friend is in
+        launcher.leaderUserId = username;
+        launcher.joiningFriend = true;
+
+        inviteSystem.SendAcceptInvite(username);
+
+        UpdateUIPlayerSlots();
         //DEBUG
         print("Accepted Lobby Invite From: " + username);
     }
@@ -426,7 +458,6 @@ public class LobbyManager : MonoBehaviour
     public void EnterQueue()
     {
         //Code to enter queue for a match
-
         launcher.Connect();
 
         //DEBUG

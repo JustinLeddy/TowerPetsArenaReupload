@@ -6,6 +6,10 @@ using UnityEngine.SceneManagement;
 
 using Photon.Pun;
 using Photon.Realtime;
+using System.Collections.Generic;
+using System.Linq;
+using ExitGames.Client.Photon.StructWrapping;
+using UnityEditor;
 
 
 public class GameManager : MonoBehaviourPunCallbacks
@@ -46,7 +50,29 @@ public class GameManager : MonoBehaviourPunCallbacks
         PhotonNetwork.LeaveRoom();
     }
 
+    //Returns a list of object type PhotonNetwork.Player
+    // see https://doc-api.photonengine.com/en/pun/current/class_photon_1_1_realtime_1_1_player.html
+    public List<Player> getAllPlayers(){
+        List<Player> players = new List<Player>();
+        Dictionary<int,Player> playerDict = PhotonNetwork.CurrentRoom.Players;
+
+        foreach(KeyValuePair<int,Player> player in playerDict) {
+            players.Add(player.Value);
+        }
+
+        return players;
+    }
+
+    public bool isMyClient() {
+        return PhotonNetwork.LocalPlayer.IsLocal;
+    }
+
+    public bool clientIsMaster() {
+        return PhotonNetwork.LocalPlayer.IsMasterClient;
+    }
+
     #endregion
+
 
     #region Private Methods
 

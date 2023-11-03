@@ -6,44 +6,41 @@ using TMPro;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using System;
+using UnityEngine.Networking;
 
 public class ProfilePage : MonoBehaviour
 {
 
-    [SerializeField]
-    private PlayerVariables pv;
+    private PlayerInfo playerInfo;
 
-    [SerializeField] TMP_Text Username; //.text = pv.getUsername();
-    [SerializeField]
-    private GameObject UserProfile;
-    [SerializeField]
-    private GameObject ChangePassword;
+    [SerializeField] TMP_Text Username;
 
     [SerializeField]
-    private GameObject DeleteAccount;
+     TMP_InputField newPass;
 
-    public string newPass;
-
-    public string reNewPass;
-
+    [SerializeField]
+    TMP_InputField reNewPass;
 
 
-    private databaseFunctions db;
+
+    [SerializeField] private databaseFunctions db;
 
     public void Start()
     {
+        playerInfo = GameObject.Find("PlayerInfo").GetComponent<PlayerInfo>();
+        Username.text = playerInfo.getPlayerName();
 
     }
 
     public void wantChange()
     {
-        SceneManager.LoadSceneAsync(1);
+        SceneManager.LoadSceneAsync(2);
 
     }
 
     public void wantFriends()
     {
-        SceneManager.LoadSceneAsync(6);
+        SceneManager.LoadSceneAsync(0);
 
     }
 
@@ -61,27 +58,18 @@ public class ProfilePage : MonoBehaviour
 
     public void submitNewPassword()
     {
-        if (String.Equals(newPass, reNewPass))
+        if (String.Equals(newPass.text, reNewPass.text))
         {
-            db.changePassword(Username.text, newPass);
+            StartCoroutine(db.changePassword(playerInfo.getPlayerName(), newPass.text));
             SceneManager.LoadSceneAsync("UserProfile");
 
         }
         else
         {
+            //Do you not want to have a ui popup here?
             print("Passwords do not match");
         }
 
-    }
-
-    public void setNew(string s)
-    {
-        newPass = s;
-    }
-
-    public void setReNew(string s)
-    {
-        reNewPass = s;
     }
 
 
@@ -93,8 +81,19 @@ public class ProfilePage : MonoBehaviour
 
     public void deleteAccount()
     {
-        //db.deleteAccount(Username.text)
-        SceneManager.LoadSceneAsync(5);
+        StartCoroutine(db.deleteUser(playerInfo.getPlayerName(), (UnityWebRequest req) =>
+        {
+            if (req.isNetworkError || req.isHttpError)
+            {
+                Debug.Log($"{req.error}: {req.downloadHandler.text}");
+            }
+            else
+            {
+                Debug.Log("Account deleted");
+                SceneManager.LoadSceneAsync(5);
+            }
+        }));
+
     }
 
 
