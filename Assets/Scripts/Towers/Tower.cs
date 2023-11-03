@@ -3,9 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 
 //script associated with a tower to track and choose a single target to attack
-public class Tower : MonoBehaviour, IUpgradable, ISupportable
+public class Tower : MonoBehaviour, IUpgradable, ISupportable, IPossessed
 {
 
+    [SerializeField] PlayerVariables towerOwner;
     //basic variables - different towers may have different values due to serializefield
     [SerializeField] double attack_delay = 1.0f;
     [SerializeField] int damage_value = 50;
@@ -24,6 +25,7 @@ public class Tower : MonoBehaviour, IUpgradable, ISupportable
 
     private void Start()
     {
+        SetOwner(GamestateOperations.GetLocalPlayerVar().GetComponent<PlayerVariables>());
         target_list = new List<Troop>();
         SetRange(range);
     }
@@ -45,21 +47,25 @@ public class Tower : MonoBehaviour, IUpgradable, ISupportable
     {
         if (other.gameObject.CompareTag("Troop"))
         {
-            print("Enter troop - ");
-            try
-            {
-                if (detectsStealthy)
+            Troop attacker = other.gameObject.GetComponent<Troop>();
+            //filters to troops attacking Tower owner 
+            if ( attacker != null && attacker.playerVariables == towerOwner) {
+                print("Enter troop - ");
+                try
                 {
-                    target_list.Add(other.gameObject.GetComponent<Troop>().GetTroop());
+                    if (detectsStealthy)
+                    {
+                        target_list.Add(other.gameObject.GetComponent<Troop>().GetTroop());
+                    }
+                    else if (other.gameObject.GetComponent<Troop>().GetTroop().isStealthy == false){
+                        target_list.Add(other.gameObject.GetComponent<Troop>().GetTroop());
+                    }
+                    // highest prio =  first enetered 
                 }
-                else if (other.gameObject.GetComponent<Troop>().GetTroop().isStealthy == false){
-                    target_list.Add(other.gameObject.GetComponent<Troop>().GetTroop());
+                catch
+                {
+                    print("Troop tag - missing Troop class(Shouldn't happen ever anymore)");
                 }
-                // highest prio =  first enetered 
-            }
-            catch
-            {
-                print("Troop tag - missing Troop class");
             }
         }
     }
@@ -104,6 +110,10 @@ public class Tower : MonoBehaviour, IUpgradable, ISupportable
             print("Killed?: ");
             print(troop.DamageTroop(damage_value));
         }
+    }
+
+    public void SetOwner(PlayerVariables player) {
+        towerOwner = player;
     }
 
     public void ReceiveSupport(int level)

@@ -3,23 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 
 //script associated with a tower to track and choose a single target to attack
-public class FreezeTower : MonoBehaviour, IUpgradable
+public class FreezeTower : MonoBehaviour, IUpgradable, IPossessed
 {
 
-    //upgrade support
-        //basic variables - different towers may have different values due to serializefield
-    //[SerializeField] double attack_delay = 1.0f;
+    private PlayerVariables owner;
+
     [SerializeField] float slow_factor = 0.7f;
     [SerializeField] float range = 4.0f;
 
-        //default damage
-/*public void Upgrade1(int upgrade_val){
-    damage_value = upgrade_val;
-}
-public string Upgrade1Type(){
-    return "damage increase";   
-}*/
- //fields for Upgrades
     [SerializeField] int cost = 100;
     [SerializeField] float increase_effect_factor = .8f;
     [SerializeField] float increase_range_factor = .5f;
@@ -106,6 +97,7 @@ public void SetRange(float new_range) {
     private double delay_value;
     
     private void Start() {
+        SetOwner(GamestateOperations.GetLocalPlayerVar().GetComponent<PlayerVariables>());
         target_list = new List<Troop>();
 
     }
@@ -125,16 +117,19 @@ public void SetRange(float new_range) {
     private void OnTriggerEnter(Collider other) {
         if(other.gameObject.CompareTag("Troop")) {
             print("Enter troop - Take speed");
-            try {
-                //target_list.Add(other.gameObject.GetComponent<Troop>().GetTroop());      // highest prio =  first enetered 
-                Troop troop = other.gameObject.GetComponent<Troop>().GetTroop();
-                if (!troop.isSlowed()) {
-                    troop.InflictSlow(slow_factor);
+            Troop attacking = other.gameObject.GetComponent<Troop>();
+            if(attacking != null && attacking.playerVariables == owner) {
+                try {
+                    //target_list.Add(other.gameObject.GetComponent<Troop>().GetTroop());      // highest prio =  first enetered 
+                    Troop troop = other.gameObject.GetComponent<Troop>().GetTroop();
+                    if (!troop.isSlowed()) {
+                        troop.InflictSlow(slow_factor);
+                    }
+                } catch {
+                    print("Troop tag - missing Troop class (shouldn't happen)");
                 }
-            } catch {
-                print("Troop tag - missing Troop class");
-            }
-        } 
+            } 
+        }
     }
 
     //Remove Troops as Targets
@@ -175,7 +170,9 @@ public void SetRange(float new_range) {
         }*/
     }
 
-
+    public void SetOwner(PlayerVariables player) {
+        owner = player;
+    }
 
 
 }
