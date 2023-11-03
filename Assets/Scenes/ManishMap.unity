@@ -829,6 +829,10 @@ MonoBehaviour:
   pigTroop: {fileID: 6572878853119947893, guid: 66baeb1fdf1f45546823dbdb689184f7, type: 3}
   elephantTroop: {fileID: 6572878853119947893, guid: bb50db7c950717a47afe7383f1ea482b, type: 3}
   PIBTroop: {fileID: 6572878853119947893, guid: 4aafd5af868f4d4409ffde1c6b8b88ab, type: 3}
+  PorcupineTroop: {fileID: 2019737465627121288, guid: 5c025a2f06bdf9f4ea8d935bcc4c86fc, type: 3}
+  OtterTroop: {fileID: 793033609992780666, guid: c97a421ebbb013d4dba807af13291c9a, type: 3}
+  ArmadilloTroop: {fileID: 7740038979565916127, guid: 7506c4726095c6c4a87b2e35ece998a2, type: 3}
+  SheepTroop: {fileID: 6572878853119947893, guid: 2df084f7a8bf6a242abe7321207d7175, type: 3}
 --- !u!4 &104557442
 Transform:
   m_ObjectHideFlags: 0
@@ -899,8 +903,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_ContentContainer: {fileID: 1938646383}
   m_ItemPrefab: {fileID: 1333864394}
-  troopName: Elephant
-  troopCost: 400
+  troopName: Otter
+  troopCost: 200
   playerVariables: {fileID: 1195806823}
 --- !u!114 &106548135
 MonoBehaviour:
@@ -2605,8 +2609,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_ContentContainer: {fileID: 1938646383}
   m_ItemPrefab: {fileID: 1333864394}
-  troopName: Elephant
-  troopCost: 400
+  troopName: Armadillo
+  troopCost: 200
   playerVariables: {fileID: 1195806823}
 --- !u!114 &534929002
 MonoBehaviour:
@@ -10714,7 +10718,7 @@ MonoBehaviour:
   m_ContentContainer: {fileID: 1938646383}
   m_ItemPrefab: {fileID: 1333864394}
   troopName: Porcupine
-  troopCost: 100
+  troopCost: 150
   playerVariables: {fileID: 1195806823}
 --- !u!114 &1800917049
 MonoBehaviour:
@@ -11861,7 +11865,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d231bdb3864524d4487b2a591517e3d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  startTime: 20
+  startTime: 10
   timerText: {fileID: 687855604}
   phaseText: {fileID: 615577864}
   outlineSelection: {fileID: 0}
