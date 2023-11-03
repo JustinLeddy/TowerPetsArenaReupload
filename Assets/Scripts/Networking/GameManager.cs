@@ -62,7 +62,7 @@ public class GameManager : MonoBehaviourPunCallbacks
 
         return players;
     }
-
+    
     public bool isMyClient() {
         return PhotonNetwork.LocalPlayer.IsLocal;
     }
