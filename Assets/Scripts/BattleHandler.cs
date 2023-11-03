@@ -18,13 +18,14 @@ public class BattleHandler : MonoBehaviour
     [SerializeField] public GameObject PorcupineTroop;
     [SerializeField] public GameObject OtterTroop;
     [SerializeField] public GameObject ArmadilloTroop;
+    [SerializeField] public GameObject SheepTroop;
     private ArrayList remainingArmy;
 
     private Dictionary<string, GameObject> troopTypes;
     // Start is called before the first frame update
     void Start()
     {
-        troopTypes = new Dictionary<string, GameObject> { { "Cow", cowTroop }, { "Pig", pigTroop }, { "PigInBlanket", PIBTroop }, { "Elephant", elephantTroop }, { "Otter", OtterTroop }, { "Armadillo", ArmadilloTroop }, { "Porcupine", PorcupineTroop } };
+        troopTypes = new Dictionary<string, GameObject> { { "Cow", cowTroop }, { "Pig", pigTroop }, { "PigInBlanket", PIBTroop }, { "Elephant", elephantTroop }, { "Otter", OtterTroop }, { "Armadillo", ArmadilloTroop }, { "Porcupine", PorcupineTroop }, { "Sheep", SheepTroop } };
     }
 
     // Update is called once per frame
