@@ -328,7 +328,7 @@ public class LobbyManager : MonoBehaviour
     public void RemoveFriend(string username)
     {
         //Remove friend by username
-        inviteSystem.SendRemoveFriend(username); //removes from friends friend list as well       
+        inviteSystem.SendRemoveFriendConfirm(username);      
         List<string> friends = new List<string>(playerInfo.getFriendList());
         friends.Remove(username);
         playerInfo.setFriendList(friends.ToArray());
@@ -337,6 +337,20 @@ public class LobbyManager : MonoBehaviour
 
         //DEBUG
         print("Removing Friend: " + username);
+    }
+
+    public void FriendRemoved(string username) { 
+
+        //doesnt send confirm
+        List<string> friends = new List<string>(playerInfo.getFriendList());
+        friends.Remove(username);
+        playerInfo.setFriendList(friends.ToArray());
+        RemoveFriendSlot(username);
+        StartCoroutine(db.removeFriend(playerUsername, username));
+
+        //DEBUG
+        print("Removing Friend: " + username);
+
     }
 
     public void BlockFriend(string username)

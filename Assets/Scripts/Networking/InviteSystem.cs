@@ -97,7 +97,15 @@ public class InviteSystem : MonoBehaviour, IChatClientListener
         if (destinationUser != "")
         {
             chatClient.SendPrivateMessage(destinationUser, "removeFriend");
-            Debug.Log("Sent reemove friend to " + destinationUser);
+            Debug.Log("Sent remove friend to " + destinationUser);
+        }
+    }
+    public void SendRemoveFriendConfirm(string destinationUser)
+    {
+        if (destinationUser != "")
+        {
+            chatClient.SendPrivateMessage(destinationUser, "removeFriendConfirm");
+            Debug.Log("Sent remove friend to " + destinationUser);
         }
     }
 
@@ -143,9 +151,16 @@ public class InviteSystem : MonoBehaviour, IChatClientListener
                 launcher.leaderUserId = username;
                 launcher.expectedUsers.Add(sender);
                 launcher.CreatePrivateLobby();
+
             } else if(message.Equals("removeFriend"))
             {
+                //check if 
                 lobbyManager.RemoveFriend(sender);
+            } 
+            else if(message.Equals("removeFriendConfirm"))
+            {
+                //check if 
+                lobbyManager.FriendRemoved(sender);
             }
         }
     }
