@@ -11,6 +11,8 @@ using System;
 public class PlayerVariables : MonoBehaviour
 {
     [SerializeField]
+    public ArrayList playerTowers = new ArrayList();
+    [SerializeField]
     public ArrayList playerArmy = new ArrayList();
     [SerializeField]
     public int resources { get; set; } = 300;
@@ -19,6 +21,16 @@ public class PlayerVariables : MonoBehaviour
     [SerializeField]
     public int income {get; set;} = 200;
     private List<IEffectTrigger> resource_towers = new List<IEffectTrigger>();
+
+    private string nickname;
+    public string getPlayer() {
+        if (nickname == null) return "error";
+        return nickname;
+    }
+    public void assignPlayerName(string user) {
+        nickname = user;
+    }
+
 
     [SerializeField]
     private GameObject goldCounter;
@@ -61,5 +73,23 @@ public class PlayerVariables : MonoBehaviour
             print(resources);
         }
     }
+
+
+    private void PopulateToGrid() {
+        
+    }
+
+//update - to be used in RPC
+    public void SetTowers(ArrayList towers) {
+        //set arraylist
+        playerTowers = towers;
+        //update grid and things (complicated)
+    }
+
+    public void SetArmy(ArrayList troops) {
+        playerArmy = troops;
+    }
+
+
 
 }
