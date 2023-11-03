@@ -2,8 +2,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class AOE_Tower : MonoBehaviour, IUpgradable, ISupportable
+public class AOE_Tower : MonoBehaviour, IUpgradable, ISupportable, IPossessed
 {
+    private PlayerVariables owner;
+
     public int damageUpgradeLevel = 0;
     public int speedUpgradeLevel = 0;
 
@@ -24,6 +26,11 @@ public class AOE_Tower : MonoBehaviour, IUpgradable, ISupportable
 
     public int cost = 80;
     // Check if it's time to attack
+
+    private void Start() {
+        SetOwner(GamestateOperations.GetLocalPlayerVar().GetComponent<PlayerVariables>()); //sets owner, used to only target opponent troops
+    } 
+
     private void Update() {
         //Time to attack (+support cooldown reduction)
         if (Time.time - lastAttackTime >= attackCooldown || (Time.time - lastAttackTime >= attackCooldown * cooldown_support_reduction_factor && support)) {
@@ -38,10 +45,14 @@ public class AOE_Tower : MonoBehaviour, IUpgradable, ISupportable
                 {
                 // Deal AOE damage to enemies within the 2D range
                     //added support buff
-                    if(support) enemyCollider.GetComponent<Troop>().DamageTroop(damage + damage_support_buff);
-                    if(!support) enemyCollider.GetComponent<Troop>().DamageTroop(damage);
-                    print("hit");
-                    print(enemyCollider.GetComponent<Troop>().GetHealth());
+                    Troop attacker = enemyCollider.gameObject.GetComponent<Troop>();
+                    //enemyCollider is a troop, and it is targeting the owner of this tower 
+                    if(attacker != null && attacker.playerVariables == owner) {
+                        if(support) enemyCollider.GetComponent<Troop>().DamageTroop(damage + damage_support_buff);
+                        if(!support) enemyCollider.GetComponent<Troop>().DamageTroop(damage);
+                        print("hit");
+                        print(enemyCollider.GetComponent<Troop>().GetHealth());
+                    }
                 }
             }
 
@@ -192,5 +203,9 @@ public int Upgrade3Level() {
 
     public void LoseSupport() {
         support = false;
+    }
+
+    public void SetOwner(PlayerVariables player) {
+        owner = player;
     }
 }
