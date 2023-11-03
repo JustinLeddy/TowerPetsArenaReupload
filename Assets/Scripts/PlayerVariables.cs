@@ -48,6 +48,10 @@ public class PlayerVariables : MonoBehaviour
     }
 
 
+    public void AddToTowers(GameObject tower) {
+        playerTowers.Add(tower);
+    }
+
     public void SubtractResources(int amount)
     {
         resources -= amount;

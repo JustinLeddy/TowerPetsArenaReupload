@@ -1,38 +1,37 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Photon.Pun;
+using Photon.Realtime;
+using ExitGames.Client.Photon.StructWrapping;
+
 
 public class GamestateOperations
 {
 
+    //GameManager manage;
 
+    private static PhotonView playerLocal = GetLocalPlayerVar().GetComponent<PhotonView>();
+    //PhotonView player2;
 
+    public static GameObject GetLocalPlayerVar() {
+        GameObject[] playervars = GameObject.FindGameObjectsWithTag("Player");
+        foreach(GameObject player in playervars) {
+            PhotonView playerNetworkObject = player.GetComponent<PhotonView>();
+            if (playerNetworkObject.IsMine){
+                return player;
+            }
+        }
+        return null;
+    }
 
     //sends a list of my towers w/ contents to opponent via server
-    UpdateMyTowers(ArrayList towers) {
-        PhotonView.RPC("SetTowers", MasterClient, towers);
-        PhotonView.RPC("RelayToOpponent", MasterClient, 'o');
+    public static void UpdateMyTowers(ArrayList towers) {
+        playerLocal.RPC("SetTowers", RpcTarget.AllViaServer, towers);
     }
 
     //sends troops to opponent via server
-    SendTroops(ArrayList troops) {
-        PhotonView.RPC("SetArmy", MasterClient, troops);
-        PhotonView.RPC("RelayToOpponent", MasterClient, 'r');
+    public static void SendTroops(ArrayList troops) {
+        playerLocal.RPC("SetArmy", RpcTarget.AllViaServer, troops);
     }
-
-    //Relays messages to opponent if master client
-    RelayToOpponent(char signal) {
-            // Tower to opponent
-        if (signal == 'o') {
-
-        
-        }
-
-        if (signal == 'r') {
-
-        
-        }
-
-    }
-
 }
