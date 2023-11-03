@@ -66,7 +66,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 17482f9da44e355418e8469c1ecc005f, type: 2}
+  - {fileID: 2100000, guid: 0a0d5de46a1767347b751c406ad8e1fd, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -114,7 +114,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f1e40c68afd795448d6b96dfed1da60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerVariables: {fileID: 0}
+  playerVariables: {fileID: 3990117130663016922, guid: 0d6c2fc06f110944aaa2617cbf029682, type: 3}
   hp: 100
   attackDamage: 1
   cost: 200
