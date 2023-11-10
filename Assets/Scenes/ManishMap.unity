@@ -2664,8 +2664,9 @@ GameObject:
   - component: {fileID: 334745155}
   - component: {fileID: 334745154}
   - component: {fileID: 334745153}
+  - component: {fileID: 334745156}
   m_Layer: 5
-  m_Name: OpponentSquare (3)
+  m_Name: OpponentSquare4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2737,7 +2738,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 334745154}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 334745156}
+        m_TargetAssemblyTypeName: CameraSwitch, Assembly-CSharp
+        m_MethodName: onClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &334745154
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2776,6 +2789,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 334745151}
   m_CullTransparentMesh: 1
+--- !u!114 &334745156
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 334745151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b995eee86858054591e95d1ffa6ef3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerNum: 4
+  myCamera: {fileID: 1858095350}
 --- !u!1 &337045949
 GameObject:
   m_ObjectHideFlags: 0
@@ -10026,8 +10053,9 @@ GameObject:
   - component: {fileID: 1317105960}
   - component: {fileID: 1317105959}
   - component: {fileID: 1317105958}
+  - component: {fileID: 1317105961}
   m_Layer: 5
-  m_Name: OpponentSquare
+  m_Name: OpponentSquare1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10099,7 +10127,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1317105959}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1317105961}
+        m_TargetAssemblyTypeName: CameraSwitch, Assembly-CSharp
+        m_MethodName: onClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1317105959
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10138,6 +10178,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1317105956}
   m_CullTransparentMesh: 1
+--- !u!114 &1317105961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1317105956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b995eee86858054591e95d1ffa6ef3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerNum: 1
+  myCamera: {fileID: 1196416094}
 --- !u!1 &1328724197
 GameObject:
   m_ObjectHideFlags: 0
@@ -10838,8 +10892,9 @@ GameObject:
   - component: {fileID: 1414270192}
   - component: {fileID: 1414270191}
   - component: {fileID: 1414270190}
+  - component: {fileID: 1414270193}
   m_Layer: 5
-  m_Name: OpponentSquare (2)
+  m_Name: OpponentSquare3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10911,7 +10966,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1414270191}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1414270193}
+        m_TargetAssemblyTypeName: CameraSwitch, Assembly-CSharp
+        m_MethodName: onClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1414270191
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10950,6 +11017,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1414270188}
   m_CullTransparentMesh: 1
+--- !u!114 &1414270193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1414270188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b995eee86858054591e95d1ffa6ef3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerNum: 3
+  myCamera: {fileID: 241021391}
 --- !u!1 &1415848104
 GameObject:
   m_ObjectHideFlags: 0
@@ -18349,8 +18430,9 @@ GameObject:
   - component: {fileID: 2136312033}
   - component: {fileID: 2136312032}
   - component: {fileID: 2136312031}
+  - component: {fileID: 2136312034}
   m_Layer: 5
-  m_Name: OpponentSquare (1)
+  m_Name: OpponentSquare2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -18422,7 +18504,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2136312032}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2136312034}
+        m_TargetAssemblyTypeName: CameraSwitch, Assembly-CSharp
+        m_MethodName: onClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2136312032
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18461,6 +18555,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2136312029}
   m_CullTransparentMesh: 1
+--- !u!114 &2136312034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2136312029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b995eee86858054591e95d1ffa6ef3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerNum: 2
+  myCamera: {fileID: 1599672667}
 --- !u!1 &2137462753
 GameObject:
   m_ObjectHideFlags: 0
