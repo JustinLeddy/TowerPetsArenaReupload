@@ -19,7 +19,7 @@ public class LeftPanel : MonoBehaviour
             }
 
         }
-        UpdateLeftBar(nicknames, new int[] { 0, 100, 25, 75 }, 100);
+        UpdateLeftBar(nicknames, new int[] { 0, 25, 50, 100 }, 100);
     }
 
     // Update is called once per frame
