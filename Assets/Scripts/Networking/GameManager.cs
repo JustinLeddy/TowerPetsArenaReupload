@@ -10,10 +10,14 @@ using System.Collections.Generic;
 using System.Linq;
 using ExitGames.Client.Photon.StructWrapping;
 using UnityEditor;
+using Photon.Pun.UtilityScripts;
+using Unity.Mathematics;
 
 
 public class GameManager : MonoBehaviourPunCallbacks
 {
+
+    public int[] matchups = {-1,-1,-1,-1};
 
     void Start() {
         PhotonNetwork.CurrentRoom.IsOpen = false;
@@ -38,6 +42,13 @@ public class GameManager : MonoBehaviourPunCallbacks
         {
             Debug.LogFormat("OnPlayerLeftRoom IsMasterClient {0}", PhotonNetwork.IsMasterClient); // called before OnPlayerLeftRoom
         }
+    }
+
+    public override void OnPlayerEnteredRoom(Player newPlayer)
+    {
+        //right here we assign everything we need to
+        PhotonNetwork.LocalPlayer.GetPlayerNumber();
+
     }
 
     #endregion
@@ -88,4 +99,20 @@ public class GameManager : MonoBehaviourPunCallbacks
     }
 
     #endregion
+
+    
+    public void setMatchups(int playerNum) {
+        //for now lets just hard lock it for testing
+        matchups[0] = 1;
+        matchups[1] = 0;
+        matchups[2] = 3;
+        matchups[3] = 2;
+
+        //more complex matchup system here \/\/\/\/\/\
+    }
+
+    public int getMatchup(int playerNum) {
+        return matchups[playerNum];
+    }
+
 }

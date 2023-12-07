@@ -1,11 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
+using Photon.Pun;
+using Photon.Pun.UtilityScripts;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class BattleHandler : MonoBehaviour
+public class BattleHandler : MonoBehaviourPun
 {
     [SerializeField] private GameObject phaseText;
     bool battling = false;
@@ -19,21 +21,32 @@ public class BattleHandler : MonoBehaviour
     [SerializeField] public GameObject OtterTroop;
     [SerializeField] public GameObject ArmadilloTroop;
     [SerializeField] public GameObject SheepTroop;
+
+    [SerializeField] private GameManager gameManager;
     private ArrayList remainingArmy;
+    private int pathNum = 0;
 
     private Dictionary<string, GameObject> troopTypes;
     // Start is called before the first frame update
     void Start()
     {
         troopTypes = new Dictionary<string, GameObject> { { "Cow", cowTroop }, { "Pig", pigTroop }, { "PigInBlanket", PIBTroop }, { "Elephant", elephantTroop }, { "Otter", OtterTroop }, { "Armadillo", ArmadilloTroop }, { "Porcupine", PorcupineTroop }, { "Sheep", SheepTroop } };
+              
     }
 
     // Update is called once per frame
     void Update()
     {
+        //set pathNum if its not been set yet
+        
+
         lastPlaced += Time.deltaTime;
         if (phaseText.GetComponent<TextMeshProUGUI>().text.Equals("Battle"))
         {
+            if(pathNum == -1) {
+                pathNum = gameManager.getMatchup(PhotonNetwork.LocalPlayer.GetPlayerNumber());
+            }
+            
             battling = true;
             if (remainingArmy.Count > 0 && lastPlaced > 1)
             {
@@ -43,7 +56,11 @@ public class BattleHandler : MonoBehaviour
                 Debug.Log(g.gameObject.name);
                 GameObject toMake;
                 troopTypes.TryGetValue(g.gameObject.name, out toMake);
-                Instantiate(toMake);
+                
+                //Instantiate(toMake);
+                PhotonNetwork.Instantiate(toMake.name.Substring(0,toMake.name.Length-1) + pathNum, new Vector3(0,0,0), Quaternion.identity,0);
+                //set path to local player's matchup
+
                 remainingArmy.RemoveAt(0);
                 playerVariables.playerArmy.RemoveAt(0);
                 Destroy(g);
@@ -56,4 +73,15 @@ public class BattleHandler : MonoBehaviour
             remainingArmy = (ArrayList)playerVariables.playerArmy.Clone();
         }
     }
+
+    //helper methods
+    void scheduleRoundRobin() {
+        //get all living players
+
+        //assign them a number from 0-3 that is not their own number
+
+        //alert the player to update their army's pathing value.
+
+    }
+
 }

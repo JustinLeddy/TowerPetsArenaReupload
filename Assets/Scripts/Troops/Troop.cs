@@ -2,14 +2,18 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using Photon.Pun;
+using Unity.Mathematics;
+using Photon.Pun.UtilityScripts;
 
 //MonoBehaviour to attach to Troop objects, but complicated(though hopefully easier to relate back to game)
-public class Troop : MonoBehaviour, IComparable<Troop>
+public class Troop : MonoBehaviourPun, IComparable<Troop>
 {
     //Public fields
     [SerializeField]
     public PlayerVariables playerVariables;
-
+    
+    PhotonView photonView;
     //Troop Fields
     [SerializeField] int hp = 100;
     public int attackDamage = 1;
@@ -17,8 +21,12 @@ public class Troop : MonoBehaviour, IComparable<Troop>
     private int maxhp; //set in start function to match hp
 
     //Movement Fields
-    public string pathTag = "PathToPlayer";
+    public string pathTag;
     public float speed = 1.0f;
+
+    [SerializeField]
+    private GameObject waypoints;
+
     private Waypoints path;
     private int waypointIndex = 0;
 
@@ -44,7 +52,7 @@ public class Troop : MonoBehaviour, IComparable<Troop>
 
     public Troop GetTroop()
     {
-        print("getting troop");
+        Debug.Log("getting troop " + this.name);
         return this;
     }
 
@@ -148,6 +156,7 @@ public class Troop : MonoBehaviour, IComparable<Troop>
         damage_display.GetComponent<Renderer>().enabled = false;
     }
 
+    [PunRPC]
     public void TroopDeath(float launch_factor)
     {
         print("Dead troop");
@@ -156,27 +165,28 @@ public class Troop : MonoBehaviour, IComparable<Troop>
         show_death_time_start = Time.time;//set time for cleanup
     }
 
+    [PunRPC]
     public void RemoveDead()
     {
         if (GetHealth() <= 0)
         {
             //this.gameObject.transform.position = new Vector3(500, 500, 500); //Warp dead troop
-            print("cleanup");
-            Destroy(gameObject); //remove object
+            Debug.Log(this.name + " died.");
+            PhotonNetwork.Destroy(gameObject); //remove object
         }
     }
 
     //A
     void Start()
     {
+        path = waypoints.GetComponent<Waypoints>();
+        photonView = PhotonView.Get(this);
         maxhp = hp;
         damage_display = this.gameObject.transform.GetChild(0).gameObject;
         damage_display.GetComponent<Renderer>().enabled = false;
         //print("Damage Display:");
         //print(damage_display);
         original_speed = speed;
-        path = GameObject.FindGameObjectWithTag(pathTag).GetComponent<Waypoints>();
-
         transform.position = path.waypoints[waypointIndex].position;
     }
 
