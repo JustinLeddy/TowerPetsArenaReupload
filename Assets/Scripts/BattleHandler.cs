@@ -24,14 +24,15 @@ public class BattleHandler : MonoBehaviourPun
 
     [SerializeField] private GameManager gameManager;
     private ArrayList remainingArmy;
-    private int pathNum = 0;
+    private int pathNum = -1;
+    private bool pathSet;
 
     private Dictionary<string, GameObject> troopTypes;
     // Start is called before the first frame update
     void Start()
     {
         troopTypes = new Dictionary<string, GameObject> { { "Cow", cowTroop }, { "Pig", pigTroop }, { "PigInBlanket", PIBTroop }, { "Elephant", elephantTroop }, { "Otter", OtterTroop }, { "Armadillo", ArmadilloTroop }, { "Porcupine", PorcupineTroop }, { "Sheep", SheepTroop } };
-              
+        pathSet = false;
     }
 
     // Update is called once per frame
@@ -43,8 +44,11 @@ public class BattleHandler : MonoBehaviourPun
         lastPlaced += Time.deltaTime;
         if (phaseText.GetComponent<TextMeshProUGUI>().text.Equals("Battle"))
         {
-            if(pathNum == -1) {
+            if(!pathSet) {
+                gameManager.setMatchups();
                 pathNum = gameManager.getMatchup(PhotonNetwork.LocalPlayer.GetPlayerNumber());
+                Debug.LogFormat("Set pathNum to {0} for player number {1}",pathNum, PhotonNetwork.LocalPlayer.GetPlayerNumber());
+                pathSet = true;
             }
             
             battling = true;
@@ -53,9 +57,11 @@ public class BattleHandler : MonoBehaviourPun
                 lastPlaced = 0;
                 object[] array = remainingArmy.ToArray();
                 GameObject g = (GameObject)array[0];
-                Debug.Log(g.gameObject.name);
+                //Debug.Log(g.gameObject.name);
                 GameObject toMake;
                 troopTypes.TryGetValue(g.gameObject.name, out toMake);
+                
+                Debug.Log("Instantiating troop " + toMake.name.Substring(0,toMake.name.Length-1) + pathNum);
                 
                 //Instantiate(toMake);
                 PhotonNetwork.Instantiate(toMake.name.Substring(0,toMake.name.Length-1) + pathNum, new Vector3(0,0,0), Quaternion.identity,0);
@@ -70,6 +76,7 @@ public class BattleHandler : MonoBehaviourPun
         else
         {
             battling = false;
+            pathSet = false;
             remainingArmy = (ArrayList)playerVariables.playerArmy.Clone();
         }
     }

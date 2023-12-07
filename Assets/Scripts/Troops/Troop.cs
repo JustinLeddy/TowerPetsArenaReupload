@@ -24,9 +24,6 @@ public class Troop : MonoBehaviourPun, IComparable<Troop>
     public string pathTag;
     public float speed = 1.0f;
 
-    [SerializeField]
-    private GameObject waypoints;
-
     private Waypoints path;
     private int waypointIndex = 0;
 
@@ -179,7 +176,8 @@ public class Troop : MonoBehaviourPun, IComparable<Troop>
     //A
     void Start()
     {
-        path = waypoints.GetComponent<Waypoints>();
+        path = GameObject.FindGameObjectWithTag(pathTag).GetComponent<Waypoints>();
+        Debug.LogFormat("Troop: {0} is proceeding along path {1}", this.name, path.name);
         photonView = PhotonView.Get(this);
         maxhp = hp;
         damage_display = this.gameObject.transform.GetChild(0).gameObject;
@@ -212,7 +210,7 @@ public class Troop : MonoBehaviourPun, IComparable<Troop>
                 print("after attack");
                 print(playerVariables.health);                
 
-                Destroy(gameObject);
+                PhotonNetwork.Destroy(gameObject);
             }
         }
 

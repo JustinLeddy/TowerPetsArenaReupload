@@ -183,7 +183,6 @@ MonoBehaviour:
   cost: 150
   pathTag: Path0
   speed: 0.7
-  waypoints: {fileID: 2292306790850352251, guid: 8a21fc82dde071946b1eb333a33128fc, type: 3}
   damage_display_duration: 0.35
   death_display_duration: 3.2
   isStealthy: 0

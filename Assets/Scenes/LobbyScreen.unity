@@ -637,7 +637,7 @@ MonoBehaviour:
   joiningFriend: 0
   leaderUserId: 
   expectedUsers: []
-  maxPlayersPerRoom: 2
+  maxPlayersPerRoom: 4
   lobbyManager: {fileID: 1283362660}
 --- !u!4 &144188716
 Transform:

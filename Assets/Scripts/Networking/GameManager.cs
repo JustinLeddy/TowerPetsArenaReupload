@@ -12,14 +12,16 @@ using ExitGames.Client.Photon.StructWrapping;
 using UnityEditor;
 using Photon.Pun.UtilityScripts;
 using Unity.Mathematics;
+using UnityEngine.Events;
+using Unity.VisualScripting;
 
 
 public class GameManager : MonoBehaviourPunCallbacks
 {
-
-    public int[] matchups = {-1,-1,-1,-1};
+    public int[] matchups = new int[4];
 
     void Start() {
+        PlayerNumbering.OnPlayerNumberingChanged += OnPlayerNumberingChangedHandler;
         PhotonNetwork.CurrentRoom.IsOpen = false;
     }
 
@@ -49,6 +51,11 @@ public class GameManager : MonoBehaviourPunCallbacks
         //right here we assign everything we need to
         PhotonNetwork.LocalPlayer.GetPlayerNumber();
 
+    }
+
+    private void OnPlayerNumberingChangedHandler() {
+        Debug.Log("OnPlayerNumberChanged() called: Initialized Matchups");
+        this.setMatchups();
     }
 
     #endregion
@@ -101,14 +108,20 @@ public class GameManager : MonoBehaviourPunCallbacks
     #endregion
 
     
-    public void setMatchups(int playerNum) {
+    public void setMatchups() {
+        try {
+            this.matchups[0] = 1;
+        } catch(Exception e) {
+            matchups = new int[4];
+        }
         //for now lets just hard lock it for testing
-        matchups[0] = 1;
-        matchups[1] = 0;
-        matchups[2] = 3;
-        matchups[3] = 2;
+        this.matchups[0] = 1;
+        this.matchups[1] = 0;
+        this.matchups[2] = 3;
+        this.matchups[3] = 2;
 
-        //more complex matchup system here \/\/\/\/\/\
+        //TODO: more complex matchup system here \/\/\/\/\/
+
     }
 
     public int getMatchup(int playerNum) {
