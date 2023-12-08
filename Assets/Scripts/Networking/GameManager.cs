@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 
 using Photon.Pun;
 using Photon.Realtime;
+using Photon.Pun.UtilityScripts;
 using System.Collections.Generic;
 using System.Linq;
 using ExitGames.Client.Photon.StructWrapping;
@@ -14,11 +15,10 @@ using UnityEditor;
 
 public class GameManager : MonoBehaviourPunCallbacks
 {
-
-    void Start() {
+    void Start()
+    {
         PhotonNetwork.CurrentRoom.IsOpen = false;
     }
-
     #region Photon Callbacks
 
     /// <summary>
@@ -28,7 +28,7 @@ public class GameManager : MonoBehaviourPunCallbacks
     {
         SceneManager.LoadScene("LobbyScreen");
     }
-    
+
     //any behaviour for when an other player leaves the lobby goes here.
     public override void OnPlayerLeftRoom(Player other)
     {
@@ -52,22 +52,26 @@ public class GameManager : MonoBehaviourPunCallbacks
 
     //Returns a list of object type PhotonNetwork.Player
     // see https://doc-api.photonengine.com/en/pun/current/class_photon_1_1_realtime_1_1_player.html
-    public List<Player> getAllPlayers(){
+    public List<Player> getAllPlayers()
+    {
         List<Player> players = new List<Player>();
-        Dictionary<int,Player> playerDict = PhotonNetwork.CurrentRoom.Players;
+        Dictionary<int, Player> playerDict = PhotonNetwork.CurrentRoom.Players;
 
-        foreach(KeyValuePair<int,Player> player in playerDict) {
+        foreach (KeyValuePair<int, Player> player in playerDict)
+        {
             players.Add(player.Value);
         }
 
         return players;
     }
 
-    public bool isMyClient() {
+    public bool isMyClient()
+    {
         return PhotonNetwork.LocalPlayer.IsLocal;
     }
 
-    public bool clientIsMaster() {
+    public bool clientIsMaster()
+    {
         return PhotonNetwork.LocalPlayer.IsMasterClient;
     }
 

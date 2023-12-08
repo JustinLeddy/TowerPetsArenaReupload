@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Photon.Pun;
+using Photon.Pun.UtilityScripts;
 using UnityEngine;
 
 public class PlacementSystem : MonoBehaviour
@@ -44,19 +46,22 @@ public class PlacementSystem : MonoBehaviour
         gridVisualization.SetActive(false);
     }
 
-    public void StartPlacement(int ID)
+    public void StartPlacement(string ID)
     {
-        StopPlacement();
-        outlineSelection.SetActive(false);
-        gridVisualization.SetActive(true);
-        buildingState = new PlacementState(ID,
-                                           grid,
-                                           preview,
-                                           database,
-                                           gridData,
-                                           objectPlacer);
-        inputManager.OnClicked += PlaceStructure;
-        inputManager.OnExit += StopPlacement;
+        if (PhotonNetwork.LocalPlayer.GetPlayerNumber() == Int32.Parse(ID.Substring(1, 1)))
+        {
+            StopPlacement();
+            outlineSelection.SetActive(false);
+            gridVisualization.SetActive(true);
+            buildingState = new PlacementState(Int32.Parse(ID.Substring(0, 1)),
+                                               grid,
+                                               preview,
+                                               database,
+                                               gridData,
+                                               objectPlacer);
+            inputManager.OnClicked += PlaceStructure;
+            inputManager.OnExit += StopPlacement;
+        }
     }
 
     public void StartRemoving()
@@ -65,7 +70,7 @@ public class PlacementSystem : MonoBehaviour
         Transform tower = outlineSelection.GetComponent<OutlineSelection>().selection;
         Vector3Int gridPosition = grid.WorldToCell(tower.position);
         //Update resources
-        playerVariables.resources += tower.parent.GetChild(1).GetComponent<IUpgradable>().getSellValue(); 
+        playerVariables.resources += tower.parent.GetChild(1).GetComponent<IUpgradable>().getSellValue();
         goldCounter.GetComponentInChildren<GoldCounter>().UpdateDisplay();
         outlineSelection.GetComponent<OutlineSelection>().DisableTowerPanel();
         buildingState = new RemovingState(grid, preview, gridData, objectPlacer);
