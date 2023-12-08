@@ -38,6 +38,7 @@ public class Troop : MonoBehaviourPun, IComparable<Troop>
     bool slowed = false;
     float original_speed;
 
+
     //Accessor Methods
 
     //gets this troops priority value
