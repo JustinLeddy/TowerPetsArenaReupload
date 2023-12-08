@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Photon.Pun;
 using Photon.Realtime;
 using TMPro;
+using UnityEditor.Search;
 using UnityEngine;
 
 public class CameraSwitch : MonoBehaviour
@@ -10,6 +11,8 @@ public class CameraSwitch : MonoBehaviour
     [SerializeField] private int playerNum;
     [SerializeField] public Camera myCamera;
     [SerializeField] public GameObject topBarText;
+    [SerializeField] public GameObject topBarActualHealth;
+    [SerializeField] GameObject gameManager;
 
     private string[] nicknames;
     // Start is called before the first frame update
@@ -35,5 +38,12 @@ public class CameraSwitch : MonoBehaviour
         myCamera.enabled = true;
         Debug.Log("Switching camera to: " + playerNum);
         topBarText.GetComponent<TextMeshProUGUI>().text = nicknames[playerNum - 1];
+
+        //update health value
+        int health = gameManager.GetComponent<GameManager>().getHealth(playerNum - 1);
+        Vector3 scale = topBarActualHealth.transform.localScale;
+        topBarActualHealth.transform.localScale = new Vector3((float) health / 100, scale.y, scale.z); 
+    
+        
     }
 }

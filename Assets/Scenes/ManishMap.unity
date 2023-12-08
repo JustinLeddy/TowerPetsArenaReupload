@@ -2584,6 +2584,8 @@ MonoBehaviour:
   playerNum: 4
   myCamera: {fileID: 1547204974}
   topBarText: {fileID: 1705063665}
+  topBarActualHealth: {fileID: 1788153986}
+  gameManager: {fileID: 8003783363590436812}
 --- !u!1 &337045949
 GameObject:
   m_ObjectHideFlags: 0
@@ -6711,7 +6713,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   username: {fileID: 961167609}
   opponent: {fileID: 1705063667}
+  actualPlayerHealth: {fileID: 1743737858}
   gameManager: {fileID: 8003783363590436813}
+  actualOpponentHealth: {fileID: 1788153986}
 --- !u!1 &834726866
 GameObject:
   m_ObjectHideFlags: 0
@@ -10399,6 +10403,8 @@ MonoBehaviour:
   playerNum: 1
   myCamera: {fileID: 1196416094}
   topBarText: {fileID: 1705063665}
+  topBarActualHealth: {fileID: 1788153986}
+  gameManager: {fileID: 8003783363590436812}
 --- !u!1 &1325756425
 GameObject:
   m_ObjectHideFlags: 0
@@ -11322,6 +11328,8 @@ MonoBehaviour:
   playerNum: 3
   myCamera: {fileID: 2116816146}
   topBarText: {fileID: 1705063665}
+  topBarActualHealth: {fileID: 1788153986}
+  gameManager: {fileID: 8003783363590436812}
 --- !u!1 &1425149149
 GameObject:
   m_ObjectHideFlags: 0
@@ -18859,6 +18867,8 @@ MonoBehaviour:
   playerNum: 2
   myCamera: {fileID: 2011118179}
   topBarText: {fileID: 1705063665}
+  topBarActualHealth: {fileID: 1788153986}
+  gameManager: {fileID: 8003783363590436812}
 --- !u!1 &2144942804
 GameObject:
   m_ObjectHideFlags: 0

@@ -139,8 +139,6 @@ public class GameManager : MonoBehaviourPunCallbacks
 
         //TODO: more complex matchup system here \/\/\/\/\/
 
-        //update UI components
-        bottomBar.GetComponent<BottomBar>().updateOpponentByPlayerNum(PhotonNetwork.LocalPlayer.GetPlayerNumber());
     }
 
     public int getMatchup(int playerNum)
@@ -169,6 +167,17 @@ public class GameManager : MonoBehaviourPunCallbacks
         //update UI values
         leftBar.GetComponent<LeftPanel>().UpdateLeftBar(nicknames,health,100);
 
+        //update health bar local
+        if(playerNum == PhotonNetwork.LocalPlayer.GetPlayerNumber() && playerNum != -1) {
+            bottomBar.GetComponent<BottomBar>().updatePlayerHealth(new_health);    
+        }
     }
 
+    public int getHealth(int playerNum) {
+        if(playerNum == -1) {
+            return 0;
+        } else {
+            return health[playerNum];
+        }
+    }
 }

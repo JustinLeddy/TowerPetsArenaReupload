@@ -14,35 +14,26 @@ public class BottomBar : MonoBehaviour
     private TMPro.TextMeshProUGUI opponent;
 
     [SerializeField]
+    private GameObject actualPlayerHealth;
+
+    [SerializeField]
     private GameManager gameManager;
 
     [SerializeField]
-    
+    private GameObject actualOpponentHealth;
     // Start is called before the first frame update
     void Start()
     {
         //set username
         username.SetText(PhotonNetwork.LocalPlayer.NickName);
 
+        //set player health to 100
+        updatePlayerHealth(100);
     }
 
-    void Update() {
+    public void updatePlayerHealth(int new_health){
+        Vector3 scale = actualPlayerHealth.transform.localScale;
+        actualPlayerHealth.transform.localScale = new Vector3((float) new_health / 100, scale.y, scale.z); 
+    }   
 
-
-    }
-
-    public void updateOpponentByPlayerNum(int playerNum) {
-
-        int opponentNum = gameManager.getMatchup(playerNum);
-        Player[] players = PhotonNetwork.PlayerListOthers;
-        foreach(Player player in players) {
-            if(player.GetPlayerNumber() == opponentNum) {
-                opponent.SetText(player.NickName);
-                break;
-            }
-        }
-
-        //update health bar
-
-    }
 }
