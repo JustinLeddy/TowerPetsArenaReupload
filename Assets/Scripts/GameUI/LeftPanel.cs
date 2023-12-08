@@ -19,13 +19,13 @@ public class LeftPanel : MonoBehaviour
             }
 
         }
-        UpdateLeftBar(nicknames, new int[] { 0, 25, 50, 100 }, 100);
+        UpdateLeftBar(nicknames, new int[] { 100, 100, 100, 100 }, 100);
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        //get player health values
     }
 
     public void UpdateLeftBar(string[] names, int[] healthVals, int maxHealth)
