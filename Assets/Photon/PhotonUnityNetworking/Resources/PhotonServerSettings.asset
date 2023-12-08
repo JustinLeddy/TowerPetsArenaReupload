@@ -36,6 +36,11 @@ MonoBehaviour:
   RpcList:
   - ClickRpc
   - DestroyRpc
+  - RemoveDead
+  - updatePath
+  - TroopDeath
+  - updateHealth
+  - setMatchups
   DisableAutoOpenWizard: 1
   ShowSettings: 1
   DevRegionSetOnce: 1

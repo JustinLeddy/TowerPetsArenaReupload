@@ -3,7 +3,18 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - Building
+  - PathToPlayer
+  - Training
+  - Troop
+  - Selectable
+  - Tower
+  - Path1
+  - Path2
+  - Path3
+  - Path4
+  - Path0
   layers:
   - Default
   - TransparentFX
