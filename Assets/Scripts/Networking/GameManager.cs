@@ -20,8 +20,8 @@ using Unity.VisualScripting;
 public class GameManager : MonoBehaviourPunCallbacks
 {
     public int[] matchups = new int[4];
-
-    void Start() {
+    void Start()
+    {
         PlayerNumbering.OnPlayerNumberingChanged += OnPlayerNumberingChangedHandler;
         PhotonNetwork.CurrentRoom.IsOpen = false;
     }
@@ -53,7 +53,8 @@ public class GameManager : MonoBehaviourPunCallbacks
 
     }
 
-    private void OnPlayerNumberingChangedHandler() {
+    private void OnPlayerNumberingChangedHandler()
+    {
         Debug.Log("OnPlayerNumberChanged() called: Initialized Matchups");
         this.setMatchups();
     }
@@ -111,11 +112,15 @@ public class GameManager : MonoBehaviourPunCallbacks
 
     #endregion
 
-    
-    public void setMatchups() {
-        try {
+
+    public void setMatchups()
+    {
+        try
+        {
             this.matchups[0] = 1;
-        } catch(Exception e) {
+        }
+        catch (Exception e)
+        {
             matchups = new int[4];
         }
         //for now lets just hard lock it for testing
@@ -128,7 +133,8 @@ public class GameManager : MonoBehaviourPunCallbacks
 
     }
 
-    public int getMatchup(int playerNum) {
+    public int getMatchup(int playerNum)
+    {
         return matchups[playerNum];
     }
 

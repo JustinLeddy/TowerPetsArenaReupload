@@ -2583,6 +2583,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerNum: 4
   myCamera: {fileID: 1547204974}
+  topBarText: {fileID: 1705063665}
 --- !u!1 &337045949
 GameObject:
   m_ObjectHideFlags: 0
@@ -10418,6 +10419,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerNum: 1
   myCamera: {fileID: 1196416094}
+  topBarText: {fileID: 1705063665}
 --- !u!1 &1325756425
 GameObject:
   m_ObjectHideFlags: 0
@@ -11340,6 +11342,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerNum: 3
   myCamera: {fileID: 2116816146}
+  topBarText: {fileID: 1705063665}
 --- !u!1 &1425149149
 GameObject:
   m_ObjectHideFlags: 0
@@ -18876,6 +18879,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerNum: 2
   myCamera: {fileID: 2011118179}
+  topBarText: {fileID: 1705063665}
 --- !u!1 &2144942804
 GameObject:
   m_ObjectHideFlags: 0
