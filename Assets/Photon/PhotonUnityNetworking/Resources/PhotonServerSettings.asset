@@ -41,6 +41,7 @@ MonoBehaviour:
   - TroopDeath
   - updateHealth
   - setMatchups
+  - remoteKillTroop
   DisableAutoOpenWizard: 1
   ShowSettings: 1
   DevRegionSetOnce: 1

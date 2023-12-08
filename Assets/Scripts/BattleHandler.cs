@@ -27,6 +27,8 @@ public class BattleHandler : MonoBehaviourPun
     private int pathNum = -1;
     private bool pathSet;
 
+    private bool updatedHealth = false;
+
     private Dictionary<string, GameObject> troopTypes;
     // Start is called before the first frame update
     void Start()
@@ -40,11 +42,11 @@ public class BattleHandler : MonoBehaviourPun
     {
         //set pathNum if its not been set yet
         
-
         lastPlaced += Time.deltaTime;
         if (phaseText.GetComponent<TextMeshProUGUI>().text.Equals("Battle"))
         {
             if(!pathSet) {
+                updatedHealth = false;
                 gameManager.setMatchups();
                 pathNum = gameManager.getMatchup(PhotonNetwork.LocalPlayer.GetPlayerNumber());
                 Debug.LogFormat("Set pathNum to {0} for player number {1}",pathNum, PhotonNetwork.LocalPlayer.GetPlayerNumber());
@@ -73,8 +75,19 @@ public class BattleHandler : MonoBehaviourPun
             }
 
         }
+        else if(phaseText.GetComponent<TextMeshProUGUI>().text.Equals("Building")) {
+            battling = false;
+            pathSet = false;
+            remainingArmy = (ArrayList)playerVariables.playerArmy.Clone();
+            
+            if(PhotonNetwork.LocalPlayer.GetPlayerNumber() != -1 && !updatedHealth) {
+                updatedHealth = true;
+                gameManager.photonView.RPC("updateHealth", RpcTarget.All,PhotonNetwork.LocalPlayer.GetPlayerNumber(), playerVariables.health);
+            }
+        }
         else
         {
+            updatedHealth = false;
             battling = false;
             pathSet = false;
             remainingArmy = (ArrayList)playerVariables.playerArmy.Clone();

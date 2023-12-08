@@ -14,7 +14,10 @@ public class BottomBar : MonoBehaviour
     private TMPro.TextMeshProUGUI opponent;
 
     [SerializeField]
-    GameManager gameManager;
+    private GameManager gameManager;
+
+    [SerializeField]
+    
     // Start is called before the first frame update
     void Start()
     {
@@ -23,19 +26,23 @@ public class BottomBar : MonoBehaviour
 
     }
 
+    void Update() {
+
+
+    }
+
     public void updateOpponentByPlayerNum(int playerNum) {
 
         int opponentNum = gameManager.getMatchup(playerNum);
-        if(opponentNum != -1) {
-            Player[] players = PhotonNetwork.PlayerListOthers;
-            foreach(Player player in players) {
-                if(player.GetPlayerNumber() == opponentNum) {
-                    opponent.SetText(player.NickName);
-                    break;
-                }
+        Player[] players = PhotonNetwork.PlayerListOthers;
+        foreach(Player player in players) {
+            if(player.GetPlayerNumber() == opponentNum) {
+                opponent.SetText(player.NickName);
+                break;
             }
-        } else {
-            opponent.SetText("Matching...");
         }
+
+        //update health bar
+
     }
 }

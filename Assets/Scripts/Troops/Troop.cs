@@ -5,15 +5,17 @@ using System;
 using Photon.Pun;
 using Unity.Mathematics;
 using Photon.Pun.UtilityScripts;
+using ExitGames.Client.Photon.StructWrapping;
 
 //MonoBehaviour to attach to Troop objects, but complicated(though hopefully easier to relate back to game)
 public class Troop : MonoBehaviourPun, IComparable<Troop>
 {
-    //Public fields
-    [SerializeField]
-    public PlayerVariables playerVariables;
-    
+    //privates
     PhotonView photonView;
+
+    //Public fields
+    public PlayerVariables playerVariables;
+
     //Troop Fields
     [SerializeField] int hp = 100;
     public int attackDamage = 1;
@@ -176,6 +178,7 @@ public class Troop : MonoBehaviourPun, IComparable<Troop>
     //A
     void Start()
     {
+        playerVariables = GameObject.Find("PlayerVariables").GetComponent<PlayerVariables>();
         path = GameObject.FindGameObjectWithTag(pathTag).GetComponent<Waypoints>();
         Debug.LogFormat("Troop: {0} is proceeding along path {1}", this.name, path.name);
         photonView = PhotonView.Get(this);
@@ -204,13 +207,20 @@ public class Troop : MonoBehaviourPun, IComparable<Troop>
             else
             {
                 //damage health based on total attack
+
                 print("before attack");
                 print(playerVariables.health);
                 playerVariables.health = playerVariables.health - this.attackDamage;
                 print("after attack");
-                print(playerVariables.health);                
+                print(playerVariables.health);    
 
-                PhotonNetwork.Destroy(gameObject);
+                //if its mine, we kill it
+                if(gameObject.GetComponent<PhotonView>().IsMine) {
+                    PhotonNetwork.Destroy(gameObject);
+                } else {
+                    //if its not mine, we tell others to kill it
+                    gameObject.GetPhotonView().RPC("remoteKillTroop", RpcTarget.Others);
+                }
             }
         }
 
@@ -227,6 +237,14 @@ public class Troop : MonoBehaviourPun, IComparable<Troop>
         }
         if (Time.time >= show_death_time_start + death_display_duration)
         {
+            RemoveDead();
+        }
+    }
+
+    [PunRPC]
+    public void remoteKillTroop() {
+        if(gameObject.GetPhotonView().IsMine) {
+            TroopDeath(2.5f);
             RemoveDead();
         }
     }

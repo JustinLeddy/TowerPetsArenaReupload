@@ -11,7 +11,6 @@ using System.Collections.Generic;
 using System.Linq;
 using ExitGames.Client.Photon.StructWrapping;
 using UnityEditor;
-using Photon.Pun.UtilityScripts;
 using Unity.Mathematics;
 using UnityEngine.Events;
 using Unity.VisualScripting;
@@ -19,7 +18,16 @@ using Unity.VisualScripting;
 
 public class GameManager : MonoBehaviourPunCallbacks
 {
-    public int[] matchups = new int[4];
+    [SerializeField]
+    private GameObject bottomBar;
+
+    [SerializeField]
+    private GameObject topBar;
+
+    [SerializeField]
+    private GameObject leftBar;
+    private int[] matchups = new int[4];
+    private int[] health = {100,100,100,100};
 
     void Start() {
         PlayerNumbering.OnPlayerNumberingChanged += OnPlayerNumberingChangedHandler;
@@ -126,10 +134,35 @@ public class GameManager : MonoBehaviourPunCallbacks
 
         //TODO: more complex matchup system here \/\/\/\/\/
 
+        //update UI components
+        bottomBar.GetComponent<BottomBar>().updateOpponentByPlayerNum(PhotonNetwork.LocalPlayer.GetPlayerNumber());
     }
 
     public int getMatchup(int playerNum) {
         return matchups[playerNum];
+    }
+
+    [PunRPC]
+    public void updateHealth(int playerNum, int new_health){
+        Debug.LogFormat("Updating player number {0} to health {1}", playerNum,new_health);
+        //update background value
+        health[playerNum] = new_health;
+
+        //grab nicknames
+        Player[] playerlist = PhotonNetwork.PlayerList;
+        string[] nicknames = new string[4];
+        for(int i = 0; i < 4; i++) {
+            if(i >= playerlist.Length) {
+                nicknames[i] = "Bro" + i;
+            } else {
+                nicknames[i] = playerlist[i].NickName;
+            }
+
+        }
+
+        //update UI values
+        leftBar.GetComponent<LeftPanel>().UpdateLeftBar(nicknames,health,100);
+
     }
 
 }
