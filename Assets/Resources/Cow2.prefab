@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 7296699170391493942}
   - component: {fileID: -8728471458934230165}
   - component: {fileID: -7470579073966712920}
+  - component: {fileID: -4489068456527392653}
   m_Layer: 0
   m_Name: Cow2
   m_TagString: Troop
@@ -179,6 +180,22 @@ MonoBehaviour:
   m_SynchronizeRotation: 1
   m_SynchronizeScale: 0
   m_UseLocal: 1
+--- !u!114 &-4489068456527392653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2963093806203661344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b8c4a61274f60b4ea5fb4299cfdbf14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShowLayerWeightsInspector: 1
+  ShowParameterInspector: 1
+  m_SynchronizeParameters: []
+  m_SynchronizeLayers: []
 --- !u!1 &6866562857378656447
 GameObject:
   m_ObjectHideFlags: 0

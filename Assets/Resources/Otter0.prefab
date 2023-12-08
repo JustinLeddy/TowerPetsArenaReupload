@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 8866675157991369828}
   - component: {fileID: -1248798990335821449}
   - component: {fileID: -6622114045048838636}
+  - component: {fileID: -573976195282379748}
   m_Layer: 0
   m_Name: Otter0
   m_TagString: Troop
@@ -180,6 +181,22 @@ MonoBehaviour:
   m_SynchronizeRotation: 1
   m_SynchronizeScale: 0
   m_UseLocal: 1
+--- !u!114 &-573976195282379748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 793033609992780666}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b8c4a61274f60b4ea5fb4299cfdbf14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShowLayerWeightsInspector: 1
+  ShowParameterInspector: 1
+  m_SynchronizeParameters: []
+  m_SynchronizeLayers: []
 --- !u!1 &1793825767518801252
 GameObject:
   m_ObjectHideFlags: 0
