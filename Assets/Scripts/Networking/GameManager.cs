@@ -10,12 +10,18 @@ using System.Collections.Generic;
 using System.Linq;
 using ExitGames.Client.Photon.StructWrapping;
 using UnityEditor;
+using Photon.Pun.UtilityScripts;
+using Unity.Mathematics;
+using UnityEngine.Events;
+using Unity.VisualScripting;
 
 
 public class GameManager : MonoBehaviourPunCallbacks
 {
+    public int[] matchups = new int[4];
 
     void Start() {
+        PlayerNumbering.OnPlayerNumberingChanged += OnPlayerNumberingChangedHandler;
         PhotonNetwork.CurrentRoom.IsOpen = false;
     }
 
@@ -38,6 +44,18 @@ public class GameManager : MonoBehaviourPunCallbacks
         {
             Debug.LogFormat("OnPlayerLeftRoom IsMasterClient {0}", PhotonNetwork.IsMasterClient); // called before OnPlayerLeftRoom
         }
+    }
+
+    public override void OnPlayerEnteredRoom(Player newPlayer)
+    {
+        //right here we assign everything we need to
+        PhotonNetwork.LocalPlayer.GetPlayerNumber();
+
+    }
+
+    private void OnPlayerNumberingChangedHandler() {
+        Debug.Log("OnPlayerNumberChanged() called: Initialized Matchups");
+        this.setMatchups();
     }
 
     #endregion
@@ -88,4 +106,26 @@ public class GameManager : MonoBehaviourPunCallbacks
     }
 
     #endregion
+
+    
+    public void setMatchups() {
+        try {
+            this.matchups[0] = 1;
+        } catch(Exception e) {
+            matchups = new int[4];
+        }
+        //for now lets just hard lock it for testing
+        this.matchups[0] = 1;
+        this.matchups[1] = 0;
+        this.matchups[2] = 3;
+        this.matchups[3] = 2;
+
+        //TODO: more complex matchup system here \/\/\/\/\/
+
+    }
+
+    public int getMatchup(int playerNum) {
+        return matchups[playerNum];
+    }
+
 }

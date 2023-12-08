@@ -20,6 +20,8 @@ public class PlayerVariables : MonoBehaviour
     public int health {get; set;} = 100;
     [SerializeField]
     public int income {get; set;} = 200;
+
+    public int cameraNumber;
     private List<IEffectTrigger> resource_towers = new List<IEffectTrigger>();
 
     private string nickname;
