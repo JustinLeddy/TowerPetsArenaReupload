@@ -66,7 +66,7 @@ public class BattleHandler : MonoBehaviourPun
                 Debug.Log("Instantiating troop " + toMake.name.Substring(0,toMake.name.Length-1) + pathNum);
                 
                 //Instantiate(toMake);
-                PhotonNetwork.Instantiate(toMake.name.Substring(0,toMake.name.Length-1) + pathNum, new Vector3(0,0,0), Quaternion.identity,0);
+                PhotonNetwork.Instantiate(toMake.name.Substring(0,toMake.name.Length-1) + pathNum, new Vector3(0,0,0), Quaternion.AngleAxis(0,new Vector3(0,0,0)),0);
                 //set path to local player's matchup
 
                 remainingArmy.RemoveAt(0);

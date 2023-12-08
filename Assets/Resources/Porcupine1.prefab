@@ -77,6 +77,7 @@ GameObject:
   - component: {fileID: 7785075930888339862}
   - component: {fileID: -3823024537015699542}
   - component: {fileID: 208354516892751427}
+  - component: {fileID: -3240667464429400546}
   m_Layer: 0
   m_Name: Porcupine1
   m_TagString: Troop
@@ -183,7 +184,6 @@ MonoBehaviour:
   cost: 150
   pathTag: Path1
   speed: 0.7
-  waypoints: {fileID: 4038771923727662347, guid: 368db89e7fed718478c63b4d1614ab59, type: 3}
   damage_display_duration: 0.35
   death_display_duration: 3.2
   isStealthy: 0
@@ -242,6 +242,22 @@ MonoBehaviour:
   m_SynchronizeRotation: 1
   m_SynchronizeScale: 0
   m_UseLocal: 1
+--- !u!114 &-3240667464429400546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2019737465627121288}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b8c4a61274f60b4ea5fb4299cfdbf14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShowLayerWeightsInspector: 1
+  ShowParameterInspector: 1
+  m_SynchronizeParameters: []
+  m_SynchronizeLayers: []
 --- !u!1 &2739569755348120072
 GameObject:
   m_ObjectHideFlags: 0

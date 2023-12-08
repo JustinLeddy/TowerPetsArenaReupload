@@ -197,6 +197,10 @@ public class Troop : MonoBehaviourPun, IComparable<Troop>
         //moves the troop along its path
         transform.position = Vector3.MoveTowards(transform.position, path.waypoints[waypointIndex].position, speed * Time.deltaTime);
 
+        Vector3 dir = path.waypoints[waypointIndex].position - transform.position;
+        float angle = Mathf.Atan2(dir.y,dir.x) * Mathf.Rad2Deg;
+        transform.rotation = Quaternion.AngleAxis(angle,Vector3.forward);
+        
         //checks if we've reached a waypoint, if so, go to the next one
         if (Vector3.Distance(transform.position, path.waypoints[waypointIndex].position) < 0.1f)
         {

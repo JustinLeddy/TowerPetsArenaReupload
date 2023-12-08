@@ -61,7 +61,8 @@ public class GameManager : MonoBehaviourPunCallbacks
 
     }
 
-    private void OnPlayerNumberingChangedHandler() {
+    private void OnPlayerNumberingChangedHandler()
+    {
         Debug.Log("OnPlayerNumberChanged() called: Initialized Matchups");
         this.setMatchups();
     }
@@ -119,11 +120,15 @@ public class GameManager : MonoBehaviourPunCallbacks
 
     #endregion
 
-    
-    public void setMatchups() {
-        try {
+
+    public void setMatchups()
+    {
+        try
+        {
             this.matchups[0] = 1;
-        } catch(Exception e) {
+        }
+        catch (Exception e)
+        {
             matchups = new int[4];
         }
         //for now lets just hard lock it for testing
@@ -138,7 +143,8 @@ public class GameManager : MonoBehaviourPunCallbacks
         bottomBar.GetComponent<BottomBar>().updateOpponentByPlayerNum(PhotonNetwork.LocalPlayer.GetPlayerNumber());
     }
 
-    public int getMatchup(int playerNum) {
+    public int getMatchup(int playerNum)
+    {
         return matchups[playerNum];
     }
 
