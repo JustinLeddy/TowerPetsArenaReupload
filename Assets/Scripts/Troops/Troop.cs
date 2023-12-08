@@ -10,9 +10,6 @@ using ExitGames.Client.Photon.StructWrapping;
 //MonoBehaviour to attach to Troop objects, but complicated(though hopefully easier to relate back to game)
 public class Troop : MonoBehaviourPun, IComparable<Troop>
 {
-    //privates
-    PhotonView photonView;
-
     //Public fields
     public PlayerVariables playerVariables;
 
@@ -158,6 +155,8 @@ public class Troop : MonoBehaviourPun, IComparable<Troop>
     [PunRPC]
     public void TroopDeath(float launch_factor)
     {
+        AudioSource source = gameObject.GetComponent<AudioSource>();
+        source.Play();
         print("Dead troop");
         //InflictSlow(0);
         this.gameObject.GetComponent<Rigidbody>().AddForce(launch_factor, launch_factor * 5, launch_factor, ForceMode.Impulse);
@@ -181,7 +180,6 @@ public class Troop : MonoBehaviourPun, IComparable<Troop>
         playerVariables = GameObject.Find("PlayerVariables").GetComponent<PlayerVariables>();
         path = GameObject.FindGameObjectWithTag(pathTag).GetComponent<Waypoints>();
         Debug.LogFormat("Troop: {0} is proceeding along path {1}", this.name, path.name);
-        photonView = PhotonView.Get(this);
         maxhp = hp;
         damage_display = this.gameObject.transform.GetChild(0).gameObject;
         damage_display.GetComponent<Renderer>().enabled = false;

@@ -27,12 +27,17 @@ public class GameManager : MonoBehaviourPunCallbacks
     [SerializeField]
     private GameObject leftBar;
     private int[] matchups = new int[4];
-    private int[] health = {100,100,100,100};
+    private int[] health = {100,100,0,0};
+    [SerializeField] GameObject victory;
+    [SerializeField] GameObject defeat;
 
     void Start() {
         PlayerNumbering.OnPlayerNumberingChanged += OnPlayerNumberingChangedHandler;
         PhotonNetwork.CurrentRoom.IsOpen = false;
+        victory.SetActive(false);
+        defeat.SetActive(false);
     }
+
     #region Photon Callbacks
 
     /// <summary>
@@ -104,23 +109,6 @@ public class GameManager : MonoBehaviourPunCallbacks
 
     #endregion
 
-
-    #region Private Methods
-
-    void LoadArena()
-    {
-        if (!PhotonNetwork.IsMasterClient)
-        {
-            Debug.LogError("PhotonNetwork : Trying to Load a level but we are not the master Client");
-            return;
-        }
-        Debug.LogFormat("PhotonNetwork : Loading arena : {0}", PhotonNetwork.CurrentRoom.PlayerCount);
-        PhotonNetwork.LoadLevel("ManishMap");
-    }
-
-    #endregion
-
-
     public void setMatchups()
     {
         try
@@ -145,6 +133,15 @@ public class GameManager : MonoBehaviourPunCallbacks
     {
         return matchups[playerNum];
     }
+
+    public int getHealth(int playerNum) {
+        if(playerNum == -1) {
+            return 0;
+        } else {
+            return health[playerNum];
+        }
+    }
+    #region RPCs
 
     [PunRPC]
     public void updateHealth(int playerNum, int new_health){
@@ -171,13 +168,42 @@ public class GameManager : MonoBehaviourPunCallbacks
         if(playerNum == PhotonNetwork.LocalPlayer.GetPlayerNumber() && playerNum != -1) {
             bottomBar.GetComponent<BottomBar>().updatePlayerHealth(new_health);    
         }
-    }
 
-    public int getHealth(int playerNum) {
-        if(playerNum == -1) {
-            return 0;
+        //print health values
+        Debug.LogFormat("Player Healths: {0}, {1}, {2}, {3}", health[0], health[1], health[2], health[3]);
+
+        if(health[PhotonNetwork.LocalPlayer.GetPlayerNumber()] <= 0) {
+            Debug.Log("You've been defeated");
+            defeat.SetActive(true);
+            //play defeat
+            defeat.GetComponent<AudioSource>().Play();
+            StartCoroutine(EndProtocol());
         } else {
-            return health[playerNum];
+            //check if everyone else is dead
+            int deadCount = 0;
+            for(int i = 0; i < 4; i++) {
+                if(i != PhotonNetwork.LocalPlayer.GetPlayerNumber() && health[i] <= 0) {
+                    deadCount++;
+                }
+            }
+            if(deadCount == 3) {
+                Debug.Log("You've won!");
+                
+                victory.SetActive(true);
+                //play victory
+                victory.GetComponent<AudioSource>().Play();
+                StartCoroutine(EndProtocol());
+            }
         }
     }
+
+    IEnumerator EndProtocol()
+    {
+        yield return new WaitForSeconds(8);
+        PhotonNetwork.LeaveRoom();
+        PhotonNetwork.LoadLevel("ManishMap");
+    }
+
+    #endregion
+
 }

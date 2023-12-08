@@ -32,6 +32,9 @@ public class BottomBar : MonoBehaviour
     }
 
     public void updatePlayerHealth(int new_health){
+        if(new_health < 0) {
+            new_health = 0;
+        }
         Vector3 scale = actualPlayerHealth.transform.localScale;
         actualPlayerHealth.transform.localScale = new Vector3((float) new_health / 100, scale.y, scale.z); 
     }   

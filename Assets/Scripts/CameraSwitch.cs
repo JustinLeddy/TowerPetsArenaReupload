@@ -41,6 +41,9 @@ public class CameraSwitch : MonoBehaviour
 
         //update health value
         int health = gameManager.GetComponent<GameManager>().getHealth(playerNum - 1);
+        if(health < 0) {
+            health = 0;
+        }
         Vector3 scale = topBarActualHealth.transform.localScale;
         topBarActualHealth.transform.localScale = new Vector3((float) health / 100, scale.y, scale.z); 
     

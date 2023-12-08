@@ -33,8 +33,11 @@ public class LeftPanel : MonoBehaviour
         int numOpponents = gameObject.transform.childCount;
         for (int i = 0; i < numOpponents; i++)
         {
-            gameObject.transform.GetChild(i).GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().SetText(names[i]);
+            if(healthVals[i] < 0) {
+                healthVals[i] = 0;
+            }
 
+            gameObject.transform.GetChild(i).GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().SetText(names[i]);
             Vector3 scale = gameObject.transform.GetChild(i).GetChild(2).GetChild(1).transform.localScale;
             gameObject.transform.GetChild(i).GetChild(2).GetChild(1).transform.localScale= new Vector3((float) healthVals[i] / maxHealth, scale.y, scale.z);
             
