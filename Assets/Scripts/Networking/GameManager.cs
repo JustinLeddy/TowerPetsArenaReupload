@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 
 using Photon.Pun;
 using Photon.Realtime;
+using Photon.Pun.UtilityScripts;
 using System.Collections.Generic;
 using System.Linq;
 using ExitGames.Client.Photon.StructWrapping;
@@ -19,12 +20,11 @@ using Unity.VisualScripting;
 public class GameManager : MonoBehaviourPunCallbacks
 {
     public int[] matchups = new int[4];
-
-    void Start() {
+    void Start()
+    {
         PlayerNumbering.OnPlayerNumberingChanged += OnPlayerNumberingChangedHandler;
         PhotonNetwork.CurrentRoom.IsOpen = false;
     }
-
     #region Photon Callbacks
 
     /// <summary>
@@ -34,7 +34,7 @@ public class GameManager : MonoBehaviourPunCallbacks
     {
         SceneManager.LoadScene("LobbyScreen");
     }
-    
+
     //any behaviour for when an other player leaves the lobby goes here.
     public override void OnPlayerLeftRoom(Player other)
     {
@@ -53,7 +53,8 @@ public class GameManager : MonoBehaviourPunCallbacks
 
     }
 
-    private void OnPlayerNumberingChangedHandler() {
+    private void OnPlayerNumberingChangedHandler()
+    {
         Debug.Log("OnPlayerNumberChanged() called: Initialized Matchups");
         this.setMatchups();
     }
@@ -70,22 +71,26 @@ public class GameManager : MonoBehaviourPunCallbacks
 
     //Returns a list of object type PhotonNetwork.Player
     // see https://doc-api.photonengine.com/en/pun/current/class_photon_1_1_realtime_1_1_player.html
-    public List<Player> getAllPlayers(){
+    public List<Player> getAllPlayers()
+    {
         List<Player> players = new List<Player>();
-        Dictionary<int,Player> playerDict = PhotonNetwork.CurrentRoom.Players;
+        Dictionary<int, Player> playerDict = PhotonNetwork.CurrentRoom.Players;
 
-        foreach(KeyValuePair<int,Player> player in playerDict) {
+        foreach (KeyValuePair<int, Player> player in playerDict)
+        {
             players.Add(player.Value);
         }
 
         return players;
     }
 
-    public bool isMyClient() {
+    public bool isMyClient()
+    {
         return PhotonNetwork.LocalPlayer.IsLocal;
     }
 
-    public bool clientIsMaster() {
+    public bool clientIsMaster()
+    {
         return PhotonNetwork.LocalPlayer.IsMasterClient;
     }
 
@@ -107,11 +112,15 @@ public class GameManager : MonoBehaviourPunCallbacks
 
     #endregion
 
-    
-    public void setMatchups() {
-        try {
+
+    public void setMatchups()
+    {
+        try
+        {
             this.matchups[0] = 1;
-        } catch(Exception e) {
+        }
+        catch (Exception e)
+        {
             matchups = new int[4];
         }
         //for now lets just hard lock it for testing
@@ -124,7 +133,8 @@ public class GameManager : MonoBehaviourPunCallbacks
 
     }
 
-    public int getMatchup(int playerNum) {
+    public int getMatchup(int playerNum)
+    {
         return matchups[playerNum];
     }
 
