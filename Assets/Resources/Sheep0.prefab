@@ -119,7 +119,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerVariables: {fileID: 3990117130663016922, guid: 0d6c2fc06f110944aaa2617cbf029682, type: 3}
   hp: 200
-  attackDamage: 5
+  attackDamage: 200
   cost: 18
   pathTag: Path0
   speed: 1

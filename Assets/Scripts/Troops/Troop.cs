@@ -156,9 +156,8 @@ public class Troop : MonoBehaviourPun, IComparable<Troop>
     [PunRPC]
     public void TroopDeath(float launch_factor)
     {
-        AudioSource source = gameObject.GetComponent<AudioSource>();
-        source.Play();
-        print("Dead troop");
+        gameObject.GetComponent<AudioSource>().Play();
+        
         //InflictSlow(0);
         this.gameObject.GetComponent<Rigidbody>().AddForce(launch_factor, launch_factor * 5, launch_factor, ForceMode.Impulse);
         show_death_time_start = Time.time;//set time for cleanup
